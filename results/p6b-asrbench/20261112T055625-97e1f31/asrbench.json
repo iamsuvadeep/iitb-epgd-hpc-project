@@ -1,0 +1,1064 @@
+{
+  "run_id": "20261112T055625-97e1f31",
+  "exp_id": "p6b-asrbench",
+  "device": "cuda",
+  "load": {
+    "load_s": 3.06,
+    "model": "openai/whisper-large-v3-turbo",
+    "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "dtype": "torch.float16",
+    "attn_implementation": "sdpa",
+    "n_mels": 128,
+    "window_frames": 3000,
+    "weights_bytes": 1617756160,
+    "memory_allocated_bytes": 1627187200
+  },
+  "group_sample_ids": {
+    "short": [
+      "test-000015",
+      "test-000168",
+      "test-000241",
+      "test-000055",
+      "test-000086",
+      "test-000101",
+      "test-000102",
+      "test-000119",
+      "test-000153",
+      "test-000067",
+      "test-000091",
+      "test-000213",
+      "test-000072",
+      "test-000138",
+      "test-000225",
+      "test-000092"
+    ],
+    "long": [
+      "test-000098",
+      "test-000061",
+      "test-000070",
+      "test-000152",
+      "test-000037",
+      "test-000141",
+      "test-000018",
+      "test-000205",
+      "test-000095",
+      "test-000167",
+      "test-000017",
+      "test-000244",
+      "test-000022",
+      "test-000040",
+      "test-000209",
+      "test-000007"
+    ]
+  },
+  "group_audio_seconds": {
+    "short": [
+      3.96,
+      3.96,
+      4.02,
+      4.14,
+      4.38,
+      4.5,
+      4.56,
+      4.56,
+      4.56,
+      4.62,
+      4.8,
+      4.8,
+      4.86,
+      4.94,
+      4.98,
+      5.04
+    ],
+    "long": [
+      15.6,
+      16.44,
+      16.5,
+      16.62,
+      17.46,
+      17.52,
+      17.7,
+      18.9,
+      19.02,
+      19.56,
+      19.98,
+      20.74,
+      20.76,
+      21.72,
+      23.76,
+      29.3
+    ]
+  },
+  "groups": {
+    "short": [
+      {
+        "batch_size": 1,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 241.03332599997884,
+            "features_ms": 22.63660800008438,
+            "encoder_ms": 149.1280059814453,
+            "generated_tokens": 12,
+            "input_shape": [
+              1,
+              128,
+              3000
+            ],
+            "decoder_ms": 69.26871201844915,
+            "utt_per_s": 4.148803887807978,
+            "encoder_ms_per_utt": 149.1280059814453,
+            "texts": [
+              "Aerosmith have canceled their remaining concerts on their tour."
+            ]
+          },
+          {
+            "compute_ms": 238.75083500001892,
+            "features_ms": 21.4425140000003,
+            "encoder_ms": 146.3731231689453,
+            "generated_tokens": 12,
+            "input_shape": [
+              1,
+              128,
+              3000
+            ],
+            "decoder_ms": 70.93519783107331,
+            "utt_per_s": 4.188467026722318,
+            "encoder_ms_per_utt": 146.3731231689453,
+            "texts": null
+          },
+          {
+            "compute_ms": 238.1719750001139,
+            "features_ms": 20.665950000193334,
+            "encoder_ms": 147.39138793945312,
+            "generated_tokens": 12,
+            "input_shape": [
+              1,
+              128,
+              3000
+            ],
+            "decoder_ms": 70.11463706046743,
+            "utt_per_s": 4.198646797128511,
+            "encoder_ms_per_utt": 147.39138793945312,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 238.75083500001892,
+          "min": 238.1719750001139,
+          "max": 241.03332599997884
+        },
+        "features_ms": {
+          "median": 21.4425140000003,
+          "min": 20.665950000193334,
+          "max": 22.63660800008438
+        },
+        "encoder_ms": {
+          "median": 147.39138793945312,
+          "min": 146.3731231689453,
+          "max": 149.1280059814453
+        },
+        "encoder_ms_per_utt": {
+          "median": 147.39138793945312,
+          "min": 146.3731231689453,
+          "max": 149.1280059814453
+        },
+        "decoder_ms": {
+          "median": 70.11463706046743,
+          "min": 69.26871201844915,
+          "max": 70.93519783107331
+        },
+        "utt_per_s": {
+          "median": 4.188467026722318,
+          "min": 4.148803887807978,
+          "max": 4.198646797128511
+        },
+        "generated_tokens": {
+          "median": 12,
+          "min": 12,
+          "max": 12
+        }
+      },
+      {
+        "batch_size": 2,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 446.5620510000008,
+            "features_ms": 39.30852799999229,
+            "encoder_ms": 303.6372985839844,
+            "generated_tokens": 27,
+            "input_shape": [
+              2,
+              128,
+              3000
+            ],
+            "decoder_ms": 103.61622441602412,
+            "utt_per_s": 4.478660906186129,
+            "encoder_ms_per_utt": 151.8186492919922,
+            "texts": [
+              "Aerosmith have canceled their remaining concerts on their tour.",
+              "Thus, the pencil was good friend to many people when it came out."
+            ]
+          },
+          {
+            "compute_ms": 436.9071860000986,
+            "features_ms": 38.613510999994105,
+            "encoder_ms": 303.3804931640625,
+            "generated_tokens": 27,
+            "input_shape": [
+              2,
+              128,
+              3000
+            ],
+            "decoder_ms": 94.91318183604199,
+            "utt_per_s": 4.577631277503293,
+            "encoder_ms_per_utt": 151.69024658203125,
+            "texts": null
+          },
+          {
+            "compute_ms": 441.96579999993446,
+            "features_ms": 39.11871499985864,
+            "encoder_ms": 307.8082580566406,
+            "generated_tokens": 27,
+            "input_shape": [
+              2,
+              128,
+              3000
+            ],
+            "decoder_ms": 95.0388269434352,
+            "utt_per_s": 4.5252370206027175,
+            "encoder_ms_per_utt": 153.9041290283203,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 441.96579999993446,
+          "min": 436.9071860000986,
+          "max": 446.5620510000008
+        },
+        "features_ms": {
+          "median": 39.11871499985864,
+          "min": 38.613510999994105,
+          "max": 39.30852799999229
+        },
+        "encoder_ms": {
+          "median": 303.6372985839844,
+          "min": 303.3804931640625,
+          "max": 307.8082580566406
+        },
+        "encoder_ms_per_utt": {
+          "median": 151.8186492919922,
+          "min": 151.69024658203125,
+          "max": 153.9041290283203
+        },
+        "decoder_ms": {
+          "median": 95.0388269434352,
+          "min": 94.91318183604199,
+          "max": 103.61622441602412
+        },
+        "utt_per_s": {
+          "median": 4.5252370206027175,
+          "min": 4.478660906186129,
+          "max": 4.577631277503293
+        },
+        "generated_tokens": {
+          "median": 27,
+          "min": 27,
+          "max": 27
+        }
+      },
+      {
+        "batch_size": 4,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 774.1644069999438,
+            "features_ms": 44.267401000070095,
+            "encoder_ms": 629.0397338867188,
+            "generated_tokens": 54,
+            "input_shape": [
+              4,
+              128,
+              3000
+            ],
+            "decoder_ms": 100.85727211315498,
+            "utt_per_s": 5.166861152272388,
+            "encoder_ms_per_utt": 157.2599334716797,
+            "texts": [
+              "Aerosmith have canceled their remaining concerts on their tour.",
+              "Thus, the pencil was good friend to many people when it came out.",
+              "For the spring box, it ended a five match losing streak.",
+              "Lions are the most social cats living in large groups called prides."
+            ]
+          },
+          {
+            "compute_ms": 789.7159950000514,
+            "features_ms": 54.338196999879074,
+            "encoder_ms": 629.5151977539062,
+            "generated_tokens": 54,
+            "input_shape": [
+              4,
+              128,
+              3000
+            ],
+            "decoder_ms": 105.86260024626608,
+            "utt_per_s": 5.06511204702108,
+            "encoder_ms_per_utt": 157.37879943847656,
+            "texts": null
+          },
+          {
+            "compute_ms": 780.7048660001783,
+            "features_ms": 55.54572300002292,
+            "encoder_ms": 623.5770874023438,
+            "generated_tokens": 54,
+            "input_shape": [
+              4,
+              128,
+              3000
+            ],
+            "decoder_ms": 101.58205559781163,
+            "utt_per_s": 5.1235750847735675,
+            "encoder_ms_per_utt": 155.89427185058594,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 780.7048660001783,
+          "min": 774.1644069999438,
+          "max": 789.7159950000514
+        },
+        "features_ms": {
+          "median": 54.338196999879074,
+          "min": 44.267401000070095,
+          "max": 55.54572300002292
+        },
+        "encoder_ms": {
+          "median": 629.0397338867188,
+          "min": 623.5770874023438,
+          "max": 629.5151977539062
+        },
+        "encoder_ms_per_utt": {
+          "median": 157.2599334716797,
+          "min": 155.89427185058594,
+          "max": 157.37879943847656
+        },
+        "decoder_ms": {
+          "median": 101.58205559781163,
+          "min": 100.85727211315498,
+          "max": 105.86260024626608
+        },
+        "utt_per_s": {
+          "median": 5.1235750847735675,
+          "min": 5.06511204702108,
+          "max": 5.166861152272388
+        },
+        "generated_tokens": {
+          "median": 54,
+          "min": 54,
+          "max": 54
+        }
+      },
+      {
+        "batch_size": 8,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 1593.2208609999634,
+            "features_ms": 155.56106700000782,
+            "encoder_ms": 1295.1094970703125,
+            "generated_tokens": 120,
+            "input_shape": [
+              8,
+              128,
+              3000
+            ],
+            "decoder_ms": 142.55029692964308,
+            "utt_per_s": 5.0212749505294,
+            "encoder_ms_per_utt": 161.88868713378906,
+            "texts": [
+              "Aerosmith have canceled their remaining concerts on their tour.",
+              "Thus, the pencil was good friend to many people when it came out.",
+              "For the spring box, it ended a five match losing streak.",
+              "Lions are the most social cats living in large groups called prides.",
+              "This seems sensible because the Earth doesn't feel as if it's moving, does it?",
+              "Do not deface the site by marking or scratching graffiti into structures.",
+              "This is called a Chemicals PH. You can make an indicator using red cabbage juice.",
+              "The Shanggang zone, however, works somewhat like one country in this respect."
+            ]
+          },
+          {
+            "compute_ms": 1608.9724490000208,
+            "features_ms": 155.2321290000691,
+            "encoder_ms": 1311.150146484375,
+            "generated_tokens": 120,
+            "input_shape": [
+              8,
+              128,
+              3000
+            ],
+            "decoder_ms": 142.59017351557668,
+            "utt_per_s": 4.972117456064592,
+            "encoder_ms_per_utt": 163.89376831054688,
+            "texts": null
+          },
+          {
+            "compute_ms": 1609.9844000000303,
+            "features_ms": 152.5959180000882,
+            "encoder_ms": 1313.29638671875,
+            "generated_tokens": 120,
+            "input_shape": [
+              8,
+              128,
+              3000
+            ],
+            "decoder_ms": 144.0920952811921,
+            "utt_per_s": 4.968992246135956,
+            "encoder_ms_per_utt": 164.16204833984375,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 1608.9724490000208,
+          "min": 1593.2208609999634,
+          "max": 1609.9844000000303
+        },
+        "features_ms": {
+          "median": 155.2321290000691,
+          "min": 152.5959180000882,
+          "max": 155.56106700000782
+        },
+        "encoder_ms": {
+          "median": 1311.150146484375,
+          "min": 1295.1094970703125,
+          "max": 1313.29638671875
+        },
+        "encoder_ms_per_utt": {
+          "median": 163.89376831054688,
+          "min": 161.88868713378906,
+          "max": 164.16204833984375
+        },
+        "decoder_ms": {
+          "median": 142.59017351557668,
+          "min": 142.55029692964308,
+          "max": 144.0920952811921
+        },
+        "utt_per_s": {
+          "median": 4.972117456064592,
+          "min": 4.968992246135956,
+          "max": 5.0212749505294
+        },
+        "generated_tokens": {
+          "median": 120,
+          "min": 120,
+          "max": 120
+        }
+      },
+      {
+        "batch_size": 16,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 3502.3173810000117,
+            "features_ms": 349.572242000022,
+            "encoder_ms": 2918.19091796875,
+            "generated_tokens": 226,
+            "input_shape": [
+              16,
+              128,
+              3000
+            ],
+            "decoder_ms": 234.55422103123965,
+            "utt_per_s": 4.568403790815652,
+            "encoder_ms_per_utt": 182.38693237304688,
+            "texts": [
+              "Aerosmith have canceled their remaining concerts on their tour.",
+              "Thus, the pencil was good friend to many people when it came out.",
+              "For the spring box, it ended a five match losing streak.",
+              "Lions are the most social cats living in large groups called prides.",
+              "This seems sensible because the Earth doesn't feel as if it's moving, does it?",
+              "Do not deface the site by marking or scratching graffiti into structures.",
+              "This is called a Chemicals PH. You can make an indicator using red cabbage juice.",
+              "The Shanggang zone, however, works somewhat like one country in this respect.",
+              "The governor's office and 19 of the injured were police officers.",
+              "The find also grabs insight into the evolution of feathers and birds.",
+              "For the night, between 150 and 200 copies were made, now known as Dunlap broadsides.",
+              "These couples may choose to make an adoption plan for their baby.",
+              "One bomb exploded outside the Governor's General's office.",
+              "Think of the skiing route as of a similar hiking route.",
+              "He referred to the rumors as political chatter and silliness.",
+              "Television reports show white smoke coming from the plant."
+            ]
+          },
+          {
+            "compute_ms": 3536.7978009999206,
+            "features_ms": 325.8792019998964,
+            "encoder_ms": 2972.599609375,
+            "generated_tokens": 226,
+            "input_shape": [
+              16,
+              128,
+              3000
+            ],
+            "decoder_ms": 238.3189896250242,
+            "utt_per_s": 4.523866192032944,
+            "encoder_ms_per_utt": 185.7874755859375,
+            "texts": null
+          },
+          {
+            "compute_ms": 3588.6918859998787,
+            "features_ms": 332.80165399992256,
+            "encoder_ms": 3015.696533203125,
+            "generated_tokens": 226,
+            "input_shape": [
+              16,
+              128,
+              3000
+            ],
+            "decoder_ms": 240.1936987968311,
+            "utt_per_s": 4.458449069539468,
+            "encoder_ms_per_utt": 188.4810333251953,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 3536.7978009999206,
+          "min": 3502.3173810000117,
+          "max": 3588.6918859998787
+        },
+        "features_ms": {
+          "median": 332.80165399992256,
+          "min": 325.8792019998964,
+          "max": 349.572242000022
+        },
+        "encoder_ms": {
+          "median": 2972.599609375,
+          "min": 2918.19091796875,
+          "max": 3015.696533203125
+        },
+        "encoder_ms_per_utt": {
+          "median": 185.7874755859375,
+          "min": 182.38693237304688,
+          "max": 188.4810333251953
+        },
+        "decoder_ms": {
+          "median": 238.3189896250242,
+          "min": 234.55422103123965,
+          "max": 240.1936987968311
+        },
+        "utt_per_s": {
+          "median": 4.523866192032944,
+          "min": 4.458449069539468,
+          "max": 4.568403790815652
+        },
+        "generated_tokens": {
+          "median": 226,
+          "min": 226,
+          "max": 226
+        },
+        "wer_sanity": 0.05759162303664921
+      }
+    ],
+    "long": [
+      {
+        "batch_size": 1,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 285.0836600000548,
+            "features_ms": 16.484965000017837,
+            "encoder_ms": 96.78864288330078,
+            "generated_tokens": 32,
+            "input_shape": [
+              1,
+              128,
+              3000
+            ],
+            "decoder_ms": 171.8100521167362,
+            "utt_per_s": 3.507742253624104,
+            "encoder_ms_per_utt": 96.78864288330078,
+            "texts": [
+              "USA Gymnastics supports the United States Olympic Committee's letter and accepts the absolute need of the Olympic family to promote a safe environment for all of our athletes."
+            ]
+          },
+          {
+            "compute_ms": 368.4911039999861,
+            "features_ms": 11.399627999935547,
+            "encoder_ms": 184.3493194580078,
+            "generated_tokens": 32,
+            "input_shape": [
+              1,
+              128,
+              3000
+            ],
+            "decoder_ms": 172.74215654204272,
+            "utt_per_s": 2.7137697196620456,
+            "encoder_ms_per_utt": 184.3493194580078,
+            "texts": null
+          },
+          {
+            "compute_ms": 399.97268799993435,
+            "features_ms": 14.165158999958294,
+            "encoder_ms": 207.66607666015625,
+            "generated_tokens": 32,
+            "input_shape": [
+              1,
+              128,
+              3000
+            ],
+            "decoder_ms": 178.1414523398198,
+            "utt_per_s": 2.5001707116566023,
+            "encoder_ms_per_utt": 207.66607666015625,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 368.4911039999861,
+          "min": 285.0836600000548,
+          "max": 399.97268799993435
+        },
+        "features_ms": {
+          "median": 14.165158999958294,
+          "min": 11.399627999935547,
+          "max": 16.484965000017837
+        },
+        "encoder_ms": {
+          "median": 184.3493194580078,
+          "min": 96.78864288330078,
+          "max": 207.66607666015625
+        },
+        "encoder_ms_per_utt": {
+          "median": 184.3493194580078,
+          "min": 96.78864288330078,
+          "max": 207.66607666015625
+        },
+        "decoder_ms": {
+          "median": 172.74215654204272,
+          "min": 171.8100521167362,
+          "max": 178.1414523398198
+        },
+        "utt_per_s": {
+          "median": 2.7137697196620456,
+          "min": 2.5001707116566023,
+          "max": 3.507742253624104
+        },
+        "generated_tokens": {
+          "median": 32,
+          "min": 32,
+          "max": 32
+        }
+      },
+      {
+        "batch_size": 2,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 611.6989289998855,
+            "features_ms": 22.438808000060817,
+            "encoder_ms": 346.5209045410156,
+            "generated_tokens": 76,
+            "input_shape": [
+              2,
+              128,
+              3000
+            ],
+            "decoder_ms": 242.7392164588091,
+            "utt_per_s": 3.269582314407443,
+            "encoder_ms_per_utt": 173.2604522705078,
+            "texts": [
+              "USA Gymnastics supports the United States Olympic Committee's letter and accepts the absolute need of the Olympic family to promote a safe environment for all of our athletes.",
+              "Most interpretations of technological determinism share two general ideas, that the development of technology itself follows a path largely beyond cultural or political influence, and that technology in turn has effects on society that are inherent rather than socially conditioned."
+            ]
+          },
+          {
+            "compute_ms": 609.5056029998887,
+            "features_ms": 22.09307899988744,
+            "encoder_ms": 347.7381591796875,
+            "generated_tokens": 76,
+            "input_shape": [
+              2,
+              128,
+              3000
+            ],
+            "decoder_ms": 239.6743648203137,
+            "utt_per_s": 3.2813480141221367,
+            "encoder_ms_per_utt": 173.86907958984375,
+            "texts": null
+          },
+          {
+            "compute_ms": 615.6720520000363,
+            "features_ms": 22.298432000070534,
+            "encoder_ms": 346.6395568847656,
+            "generated_tokens": 76,
+            "input_shape": [
+              2,
+              128,
+              3000
+            ],
+            "decoder_ms": 246.73406311520012,
+            "utt_per_s": 3.2484826840895518,
+            "encoder_ms_per_utt": 173.3197784423828,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 611.6989289998855,
+          "min": 609.5056029998887,
+          "max": 615.6720520000363
+        },
+        "features_ms": {
+          "median": 22.298432000070534,
+          "min": 22.09307899988744,
+          "max": 22.438808000060817
+        },
+        "encoder_ms": {
+          "median": 346.6395568847656,
+          "min": 346.5209045410156,
+          "max": 347.7381591796875
+        },
+        "encoder_ms_per_utt": {
+          "median": 173.3197784423828,
+          "min": 173.2604522705078,
+          "max": 173.86907958984375
+        },
+        "decoder_ms": {
+          "median": 242.7392164588091,
+          "min": 239.6743648203137,
+          "max": 246.73406311520012
+        },
+        "utt_per_s": {
+          "median": 3.269582314407443,
+          "min": 3.2484826840895518,
+          "max": 3.2813480141221367
+        },
+        "generated_tokens": {
+          "median": 76,
+          "min": 76,
+          "max": 76
+        }
+      },
+      {
+        "batch_size": 4,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 1027.4453309998535,
+            "features_ms": 59.506654999950115,
+            "encoder_ms": 684.0028076171875,
+            "generated_tokens": 169,
+            "input_shape": [
+              4,
+              128,
+              3000
+            ],
+            "decoder_ms": 283.93586838271585,
+            "utt_per_s": 3.8931511773063576,
+            "encoder_ms_per_utt": 171.00070190429688,
+            "texts": [
+              "USA Gymnastics supports the United States Olympic Committee's letter and accepts the absolute need of the Olympic family to promote a safe environment for all of our athletes.",
+              "Most interpretations of technological determinism share two general ideas, that the development of technology itself follows a path largely beyond cultural or political influence, and that technology in turn has effects on society that are inherent rather than socially conditioned.",
+              "While it is often an inaccurate stereotype, the best way to get along in Paris is to still be on your best behavior. Acting like somebody who is a bien-élevé, well brought up. It would make getting about considerably easier.",
+              "Towards the end of the Middle Ages, Western Europe began to develop their own style. One of the biggest developments of that time, as a result of the Crusades, people began to use buttons to fasten their clothes."
+            ]
+          },
+          {
+            "compute_ms": 1038.8616090001506,
+            "features_ms": 77.61539600005563,
+            "encoder_ms": 681.4058227539062,
+            "generated_tokens": 169,
+            "input_shape": [
+              4,
+              128,
+              3000
+            ],
+            "decoder_ms": 279.8403902461887,
+            "utt_per_s": 3.8503684854133637,
+            "encoder_ms_per_utt": 170.35145568847656,
+            "texts": null
+          },
+          {
+            "compute_ms": 1010.2930509999624,
+            "features_ms": 61.402559000043766,
+            "encoder_ms": 669.8915405273438,
+            "generated_tokens": 169,
+            "input_shape": [
+              4,
+              128,
+              3000
+            ],
+            "decoder_ms": 278.99895147257484,
+            "utt_per_s": 3.95924726596991,
+            "encoder_ms_per_utt": 167.47288513183594,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 1027.4453309998535,
+          "min": 1010.2930509999624,
+          "max": 1038.8616090001506
+        },
+        "features_ms": {
+          "median": 61.402559000043766,
+          "min": 59.506654999950115,
+          "max": 77.61539600005563
+        },
+        "encoder_ms": {
+          "median": 681.4058227539062,
+          "min": 669.8915405273438,
+          "max": 684.0028076171875
+        },
+        "encoder_ms_per_utt": {
+          "median": 170.35145568847656,
+          "min": 167.47288513183594,
+          "max": 171.00070190429688
+        },
+        "decoder_ms": {
+          "median": 279.8403902461887,
+          "min": 278.99895147257484,
+          "max": 283.93586838271585
+        },
+        "utt_per_s": {
+          "median": 3.8931511773063576,
+          "min": 3.8503684854133637,
+          "max": 3.95924726596991
+        },
+        "generated_tokens": {
+          "median": 169,
+          "min": 169,
+          "max": 169
+        }
+      },
+      {
+        "batch_size": 8,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 1958.569566000051,
+            "features_ms": 162.0210500000212,
+            "encoder_ms": 1403.260986328125,
+            "generated_tokens": 363,
+            "input_shape": [
+              8,
+              128,
+              3000
+            ],
+            "decoder_ms": 393.28752967190485,
+            "utt_per_s": 4.08461365829259,
+            "encoder_ms_per_utt": 175.40762329101562,
+            "texts": [
+              "USA Gymnastics supports the United States Olympic Committee's letter and accepts the absolute need of the Olympic family to promote a safe environment for all of our athletes.",
+              "Most interpretations of technological determinism share two general ideas, that the development of technology itself follows a path largely beyond cultural or political influence, and that technology in turn has effects on society that are inherent rather than socially conditioned.",
+              "While it is often an inaccurate stereotype, the best way to get along in Paris is to still be on your best behavior. Acting like somebody who is a bien-élevé, well brought up. It would make getting about considerably easier.",
+              "Towards the end of the Middle Ages, Western Europe began to develop their own style. One of the biggest developments of that time, as a result of the Crusades, people began to use buttons to fasten their clothes.",
+              "Since 1966, the Sundarbans have been in a wildlife sanctuary and it is estimated there are now 400 Royal Bengal Tigers and about 30,000 spotted deer in the area.",
+              "Because the dinosaur feathers do not have a well-developed shaft called the rachis, but do have other features of heathers, barbs, and barbells, the researchers inferred the rachis was likely a later evolutionary development than these other features.",
+              "There are still many men and women alive who survived their time here, and many more who had loved ones who were murdered or worked to death to their Jews or non-Jews alike.",
+              "Five minutes into the display, a wind starts rolling in. About a minute later, the wind is reaching 70 kilometers per hour. Then the rain comes, but so hard and so large that it slaps your skin like a needle. Then hail fell from the sky, people panicking and screaming and running over each other."
+            ]
+          },
+          {
+            "compute_ms": 1927.8715609998471,
+            "features_ms": 159.06062199996995,
+            "encoder_ms": 1376.8355712890625,
+            "generated_tokens": 363,
+            "input_shape": [
+              8,
+              128,
+              3000
+            ],
+            "decoder_ms": 391.9753677108147,
+            "utt_per_s": 4.149654033928993,
+            "encoder_ms_per_utt": 172.1044464111328,
+            "texts": null
+          },
+          {
+            "compute_ms": 1909.510674999865,
+            "features_ms": 154.3824489999679,
+            "encoder_ms": 1358.32080078125,
+            "generated_tokens": 363,
+            "input_shape": [
+              8,
+              128,
+              3000
+            ],
+            "decoder_ms": 396.80742521864704,
+            "utt_per_s": 4.18955500209527,
+            "encoder_ms_per_utt": 169.79010009765625,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 1927.8715609998471,
+          "min": 1909.510674999865,
+          "max": 1958.569566000051
+        },
+        "features_ms": {
+          "median": 159.06062199996995,
+          "min": 154.3824489999679,
+          "max": 162.0210500000212
+        },
+        "encoder_ms": {
+          "median": 1376.8355712890625,
+          "min": 1358.32080078125,
+          "max": 1403.260986328125
+        },
+        "encoder_ms_per_utt": {
+          "median": 172.1044464111328,
+          "min": 169.79010009765625,
+          "max": 175.40762329101562
+        },
+        "decoder_ms": {
+          "median": 393.28752967190485,
+          "min": 391.9753677108147,
+          "max": 396.80742521864704
+        },
+        "utt_per_s": {
+          "median": 4.149654033928993,
+          "min": 4.08461365829259,
+          "max": 4.18955500209527
+        },
+        "generated_tokens": {
+          "median": 363,
+          "min": 363,
+          "max": 363
+        }
+      },
+      {
+        "batch_size": 16,
+        "oom": false,
+        "repeats": [
+          {
+            "compute_ms": 3651.9226929999604,
+            "features_ms": 322.1499210001184,
+            "encoder_ms": 2763.315185546875,
+            "generated_tokens": 752,
+            "input_shape": [
+              16,
+              128,
+              3000
+            ],
+            "decoder_ms": 566.457586452967,
+            "utt_per_s": 4.381253751802838,
+            "encoder_ms_per_utt": 172.7071990966797,
+            "texts": [
+              "USA Gymnastics supports the United States Olympic Committee's letter and accepts the absolute need of the Olympic family to promote a safe environment for all of our athletes.",
+              "Most interpretations of technological determinism share two general ideas, that the development of technology itself follows a path largely beyond cultural or political influence, and that technology in turn has effects on society that are inherent rather than socially conditioned.",
+              "While it is often an inaccurate stereotype, the best way to get along in Paris is to still be on your best behavior. Acting like somebody who is a bien-élevé, well brought up. It would make getting about considerably easier.",
+              "Towards the end of the Middle Ages, Western Europe began to develop their own style. One of the biggest developments of that time, as a result of the Crusades, people began to use buttons to fasten their clothes.",
+              "Since 1966, the Sundarbans have been in a wildlife sanctuary and it is estimated there are now 400 Royal Bengal Tigers and about 30,000 spotted deer in the area.",
+              "Because the dinosaur feathers do not have a well-developed shaft called the rachis, but do have other features of heathers, barbs, and barbells, the researchers inferred the rachis was likely a later evolutionary development than these other features.",
+              "There are still many men and women alive who survived their time here, and many more who had loved ones who were murdered or worked to death to their Jews or non-Jews alike.",
+              "Five minutes into the display, a wind starts rolling in. About a minute later, the wind is reaching 70 kilometers per hour. Then the rain comes, but so hard and so large that it slaps your skin like a needle. Then hail fell from the sky, people panicking and screaming and running over each other.",
+              "Greenland was settled sparsely. In the Norse sagas they say that Erik the Red was exiled from Iceland for murder and when traveling further west found Greenland and named it Greenland.",
+              "Current Senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers away from Buenos Aires.",
+              "It isn't alone though, experimentation. And an experiment is a test that is used to eliminate one or more of the possible hypotheses, asking questions and making observations also guide scientific research.",
+              "The word civilization comes from the Latin civilis, meaning civil, related to the Latin civis, meaning citizen, and civitas, meaning city or city-state, and that also somehow defines the size of a society.",
+              "Europe is a continent that is relatively small but with many independent countries. Under normal circumstances, traveling through multiple countries would mean having to go through visa applications and passport control multiple times.",
+              "Entertainment news website TMZ understands the photographer stopped his vehicle on the other side of Sepulveda Boulevard and attempted to take pictures of the police stopped before crossing the road and continuing, prompting the California Highway Patrol police officer conducting the traffic stop to order him back across twice.",
+              "However, these plans were rendered obsolete nearly overnight when over 80,000 soldiers from the Soviet Union Red Army entered and created the Bulacarussian and Ukrainian Fronts after invading the eastern regions of Poland in violation of the Riga Peace Treaty, the Soviet-Polish Non-Aggression Pact, and other international treaties both bilateral and multilateral.",
+              "Their formal behavior is not as steady as large caves on Earth that often maintain a fairly constant temperature, but is consistent with these being deep holes in the ground, said Glenn Cushing of the United States Geological Survey, Astrogeology team, and of Northern Arizona University, located in Flagstaff, Arizona."
+            ]
+          },
+          {
+            "compute_ms": 3621.37374200006,
+            "features_ms": 331.90374000014344,
+            "encoder_ms": 2724.322998046875,
+            "generated_tokens": 752,
+            "input_shape": [
+              16,
+              128,
+              3000
+            ],
+            "decoder_ms": 565.1470039530413,
+            "utt_per_s": 4.418212849569984,
+            "encoder_ms_per_utt": 170.2701873779297,
+            "texts": null
+          },
+          {
+            "compute_ms": 3604.6607539999513,
+            "features_ms": 341.74035899991395,
+            "encoder_ms": 2678.697265625,
+            "generated_tokens": 752,
+            "input_shape": [
+              16,
+              128,
+              3000
+            ],
+            "decoder_ms": 584.2231293750374,
+            "utt_per_s": 4.438697866989404,
+            "encoder_ms_per_utt": 167.4185791015625,
+            "texts": null
+          }
+        ],
+        "compute_ms": {
+          "median": 3621.37374200006,
+          "min": 3604.6607539999513,
+          "max": 3651.9226929999604
+        },
+        "features_ms": {
+          "median": 331.90374000014344,
+          "min": 322.1499210001184,
+          "max": 341.74035899991395
+        },
+        "encoder_ms": {
+          "median": 2724.322998046875,
+          "min": 2678.697265625,
+          "max": 2763.315185546875
+        },
+        "encoder_ms_per_utt": {
+          "median": 170.2701873779297,
+          "min": 167.4185791015625,
+          "max": 172.7071990966797
+        },
+        "decoder_ms": {
+          "median": 566.457586452967,
+          "min": 565.1470039530413,
+          "max": 584.2231293750374
+        },
+        "utt_per_s": {
+          "median": 4.418212849569984,
+          "min": 4.381253751802838,
+          "max": 4.438697866989404
+        },
+        "generated_tokens": {
+          "median": 752,
+          "min": 752,
+          "max": 752
+        },
+        "wer_sanity": 0.058823529411764705
+      }
+    ]
+  },
+  "sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "repeats": 3,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 684,
+    "achieved_hz": 9.988601434204114,
+    "window_samples": 568,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 86.09507042253522,
+    "mem_util_mean_pct": 31.492957746478872,
+    "mem_used_peak_mb": 3681.1875,
+    "power_mean_w": 63.616117957746546,
+    "sm_clock_mean_mhz": 805.6161971830986,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 79.0,
+    "temp_peak_c": 85.0,
+    "throttle_share": {
+      "sw_power_cap": 0.9577464788732394
+    }
+  },
+  "definitions": "per (group, B), median and min–max over repeats: ``compute_ms`` (the whole call: features + encoder +\ndecoder), ``encoder_ms``, ``encoder_ms_per_utt`` = encoder / B, ``decoder_ms`` = compute − features − encoder, and\n``utt_per_s`` = B / compute."
+}

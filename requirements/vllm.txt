@@ -1,0 +1,17 @@
+# The vLLM server's own stack (ARCH 6 v1.5, ADR-012): a SEPARATE venv (.venv-vllm), used only by the vLLM server process
+# (`llmserve serve` on a vllm backend execs `.venv-vllm/bin/python -m vllm.entrypoints.openai.api_server`). The load
+# generator, telemetry, metrics, quality and analysis stay in .venv (requirements/cuda.txt).
+#   uv venv --python 3.11 .venv-vllm && uv pip install --python .venv-vllm/bin/python -r requirements/vllm.txt
+# These are the versions of the P4 probe that passed on the T4 with LLM-S (results/kaggle-logs/vllm-probe-20261110T064948.txt:
+# the log's "resolved" block lists exactly these seven packages; torch resolves to the PyPI wheel built for CUDA 12.4,
+# "torch 2.5.1+cu124 cuda 12.4" in the same log). Their dependencies are resolved by uv from vLLM's own requirements: the
+# FULL freeze of the resolved venv is written to the batch's env log (results/kaggle-logs/<batch>-env.txt) and
+# every run's meta.json records the key versions (`server_versions`).
+# Why 0.7.3: the last vLLM release built on torch 2.5.1, the torch of this project (and of the baseline and O1 runs).
+vllm==0.7.3
+torch==2.5.1
+transformers==4.49.0
+tokenizers==0.21.4
+xformers==0.0.28.post3
+triton==3.1.0
+setuptools==84.2.1

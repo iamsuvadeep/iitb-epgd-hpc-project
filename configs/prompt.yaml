@@ -1,0 +1,18 @@
+# Shared prompt (SPEC 4.3): the system prompt + 2 fixed few-shot pairs form the shared prefix.
+# Few-shot pairs come from the FLEURS dev split. IDs are fixed here; build-workload --split dev checks that
+# the texts still match the dev manifest. Chosen by hand (docs/notes/P1-foundations.md): 15-16 English words
+# (near the dev median), no quotes/brackets, Hindi reference ends with the danda, different topics.
+# Decoding is fixed by the SPEC: greedy, max_new_tokens 256, stop at EOS.
+system_prompt: You are a professional English→Hindi translator. Output only the Hindi translation.
+few_shot_split: dev
+few_shot:
+- fleurs_id: 1511
+  sample_id: dev-000001
+  en: Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.
+  hi: जल्द ही, दंगा संबंधी उपकरणों से लैस अधिकारियों ने अहाते में प्रवेश किया और कैदियों को आंसू गैस की मदद से काबू में कर लिया।
+- fleurs_id: 1531
+  sample_id: dev-000020
+  en: The East African Islands are in the Indian Ocean off the eastern coast of Africa.
+  hi: पूर्वी अफ्रीकी द्वीप, अफ्रीका के पूर्वी तट के परे हिंद महासागर में हैं।
+max_new_tokens: 256
+temperature: 0.0

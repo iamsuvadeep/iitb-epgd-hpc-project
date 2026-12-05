@@ -1,0 +1,15 @@
+# P6-AC0(b) client A/B server (harness only, never a model result): a vLLM-like fake continuous batcher on the M1.
+# Each request's first token 60 ms after it arrives (own timer); then one global engine step every 28 ms + 1.0 ms per active stream
+# releases one token to every active stream at once (the burst pattern of vLLM; P5 note section 7). Output lengths 30-110 tokens per
+# sample (deterministic hash of the prompt), mean ~70 like the LLM-S outputs (P3 reference n_out 69.0). Predicted at 8 req/s:
+# ~36 concurrent streams, step ~64 ms, ~560 chunks/s (a prediction from N = lambda x 70 x (28 + 1.0 N) ms).
+name: fake
+host: 127.0.0.1
+port: 8161
+prefill_ms: 60
+per_token_ms: 28
+engine: stepped
+step_ms_per_seq: 1.0
+output_tokens: 110
+length_mode: hash
+output_tokens_min: 30

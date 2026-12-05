@@ -1,0 +1,81 @@
+serving hf_sequential on http://127.0.0.1:8110
+INFO:     Started server process [1005]
+INFO:     Waiting for application startup.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.93s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.14s/it]
+hf_sequential: loaded meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 on cuda (3213 M params, 5.98 GiB, torch.float16) in 8.0 s, warm-up 0.9 s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8110 (Press CTRL+C to quit)
+req done: wait 0.012 s, n_in 226, n_new 58, gen 2.401 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 50, gen 2.033 s, finish stop
+req done: wait 0.000 s, n_in 229, n_new 55, gen 2.255 s, finish stop
+req done: wait 0.000 s, n_in 227, n_new 46, gen 1.910 s, finish stop
+req done: wait 0.000 s, n_in 238, n_new 95, gen 3.734 s, finish stop
+req done: wait 0.000 s, n_in 271, n_new 170, gen 6.843 s, finish stop
+req done: wait 0.000 s, n_in 218, n_new 35, gen 1.520 s, finish stop
+req done: wait 0.000 s, n_in 237, n_new 76, gen 3.132 s, finish stop
+req done: wait 2.538 s, n_in 236, n_new 76, gen 3.051 s, finish stop
+req done: wait 0.000 s, n_in 259, n_new 146, gen 5.857 s, finish stop
+req done: wait 0.000 s, n_in 223, n_new 41, gen 1.714 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 59, gen 2.400 s, finish stop
+req done: wait 0.000 s, n_in 238, n_new 61, gen 2.521 s, finish stop
+req done: wait 0.000 s, n_in 222, n_new 36, gen 1.463 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 64, gen 2.551 s, finish stop
+req done: wait 0.000 s, n_in 241, n_new 75, gen 2.961 s, finish stop
+req done: wait 0.000 s, n_in 219, n_new 29, gen 1.229 s, finish stop
+req done: wait 0.000 s, n_in 245, n_new 106, gen 4.241 s, finish stop
+req done: wait 0.000 s, n_in 234, n_new 64, gen 2.604 s, finish stop
+req done: wait 0.000 s, n_in 239, n_new 72, gen 2.909 s, finish stop
+req done: wait 0.000 s, n_in 232, n_new 58, gen 2.322 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 54, gen 2.199 s, finish stop
+req done: wait 0.000 s, n_in 230, n_new 43, gen 1.802 s, finish stop
+req done: wait 0.000 s, n_in 239, n_new 69, gen 2.860 s, finish stop
+req done: wait 0.000 s, n_in 240, n_new 71, gen 2.905 s, finish stop
+req done: wait 0.000 s, n_in 237, n_new 50, gen 2.104 s, finish stop
+req done: wait 0.000 s, n_in 237, n_new 78, gen 3.179 s, finish stop
+req done: wait 0.023 s, n_in 236, n_new 61, gen 2.452 s, finish stop
+req done: wait 0.000 s, n_in 234, n_new 91, gen 3.678 s, finish stop
+req done: wait 0.000 s, n_in 231, n_new 43, gen 1.759 s, finish stop
+req done: wait 0.000 s, n_in 244, n_new 89, gen 3.612 s, finish stop
+req done: wait 0.000 s, n_in 239, n_new 95, gen 3.804 s, finish stop
+req done: wait 0.000 s, n_in 224, n_new 38, gen 1.601 s, finish stop
+req done: wait 0.000 s, n_in 234, n_new 86, gen 3.497 s, finish stop
+req done: wait 2.539 s, n_in 235, n_new 82, gen 3.248 s, finish stop
+req done: wait 0.000 s, n_in 249, n_new 96, gen 3.886 s, finish stop
+req done: wait 0.000 s, n_in 221, n_new 37, gen 1.578 s, finish stop
+req done: wait 0.392 s, n_in 245, n_new 81, gen 3.309 s, finish stop
+req done: wait 0.000 s, n_in 227, n_new 46, gen 1.908 s, finish stop
+req done: wait 0.000 s, n_in 239, n_new 104, gen 4.098 s, finish stop
+req done: wait 0.000 s, n_in 222, n_new 34, gen 1.427 s, finish stop
+req done: wait 0.000 s, n_in 234, n_new 67, gen 2.720 s, finish stop
+req done: wait 0.000 s, n_in 241, n_new 87, gen 3.539 s, finish stop
+req done: wait 0.000 s, n_in 226, n_new 48, gen 1.952 s, finish stop
+req done: wait 0.000 s, n_in 222, n_new 60, gen 2.421 s, finish stop
+req done: wait 0.000 s, n_in 238, n_new 77, gen 3.146 s, finish stop
+req done: wait 0.000 s, n_in 235, n_new 88, gen 3.585 s, finish stop
+req done: wait 0.000 s, n_in 229, n_new 65, gen 2.663 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 56, gen 2.308 s, finish stop
+req done: wait 0.000 s, n_in 220, n_new 37, gen 1.550 s, finish stop
+req done: wait 0.000 s, n_in 236, n_new 58, gen 2.300 s, finish stop
+req done: wait 0.000 s, n_in 227, n_new 47, gen 1.889 s, finish stop
+req done: wait 0.000 s, n_in 232, n_new 55, gen 2.169 s, finish stop
+req done: wait 1.639 s, n_in 228, n_new 60, gen 2.418 s, finish stop
+req done: wait 0.000 s, n_in 240, n_new 119, gen 4.798 s, finish stop
+req done: wait 0.000 s, n_in 253, n_new 126, gen 5.000 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 80, gen 3.268 s, finish stop
+req done: wait 0.000 s, n_in 242, n_new 77, gen 3.127 s, finish stop
+req done: wait 0.000 s, n_in 250, n_new 100, gen 4.032 s, finish stop
+req done: wait 3.889 s, n_in 231, n_new 48, gen 1.977 s, finish stop
+req done: wait 0.499 s, n_in 242, n_new 106, gen 4.171 s, finish stop
+req done: wait 0.000 s, n_in 231, n_new 56, gen 2.249 s, finish stop
+req done: wait 0.000 s, n_in 244, n_new 87, gen 3.508 s, finish stop
+req done: wait 0.000 s, n_in 250, n_new 109, gen 4.380 s, finish stop
+req done: wait 0.000 s, n_in 232, n_new 54, gen 2.251 s, finish stop
+req done: wait 0.000 s, n_in 237, n_new 79, gen 3.151 s, finish stop
+req done: wait 0.000 s, n_in 233, n_new 78, gen 3.074 s, finish stop
+req done: wait 0.000 s, n_in 252, n_new 80, gen 3.325 s, finish stop
+req done: wait 0.000 s, n_in 217, n_new 31, gen 1.293 s, finish stop
+req done: wait 0.000 s, n_in 224, n_new 49, gen 2.022 s, finish stop
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1005]

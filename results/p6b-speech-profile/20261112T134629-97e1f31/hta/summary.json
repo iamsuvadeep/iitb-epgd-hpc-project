@@ -1,0 +1,7 @@
+{
+  "trace_files": [
+    "670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz"
+  ],
+  "hta": "error: TypeError: Invalid value '[116597 116605 116611 ... 162027 162033 162037]' for dtype 'int16'",
+  "hta_version": "0.5.0"
+}

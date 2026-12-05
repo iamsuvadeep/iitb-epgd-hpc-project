@@ -1,0 +1,5 @@
+# LLM-S fallback (SPEC 4.4) if Llama access or compatibility fails. Switching after P3 needs a CR.
+id: Qwen/Qwen2.5-3B-Instruct
+revision: null
+role: llm_s
+dtype: float16

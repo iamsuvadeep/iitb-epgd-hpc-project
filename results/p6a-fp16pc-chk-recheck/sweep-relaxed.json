@@ -1,0 +1,167 @@
+{
+  "exp_id": "p6a-fp16pc-chk-recheck",
+  "config_path": "configs/experiments/p6/p6a-fp16pc-chk-recheck.yaml",
+  "started_utc": "2026-11-11T20:31:10.378351+00:00",
+  "finished_utc": "2026-11-11T20:31:10.378838+00:00",
+  "sweep": {
+    "start_rps": 18.0,
+    "n_requests": null,
+    "window_s": 60.0,
+    "min_measured": 200,
+    "seed": 1,
+    "max_bisect_steps": 3,
+    "rel_tol": 0.1,
+    "early_stop_ttft_factor": 5.0,
+    "tier": "strict",
+    "bracket_rps": [
+      18.0,
+      20.0
+    ],
+    "also_relaxed": true,
+    "max_rps": null
+  },
+  "slo": "text_relaxed",
+  "tier": "relaxed",
+  "censored": null,
+  "capacity_rps": 9.0,
+  "capacity_users": 90.0,
+  "bracket_rps": [
+    9.0,
+    10.12
+  ],
+  "bracket_users": [
+    90.0,
+    101.19999999999999
+  ],
+  "points": [
+    {
+      "rate_rps": 9.0,
+      "users": 90.0,
+      "n_runs": 3,
+      "meets": true,
+      "success_rate": 1.0,
+      "ttft_p95_s": 0.22120468039999996,
+      "tpot_p95_s": 0.08754219592096774,
+      "run_ids": [
+        "20261111T201312-84aad9b",
+        "20261111T202215-84aad9b",
+        "20261111T202428-84aad9b"
+      ]
+    },
+    {
+      "rate_rps": 10.12,
+      "users": 101.19999999999999,
+      "n_runs": 3,
+      "meets": false,
+      "success_rate": 1.0,
+      "ttft_p95_s": 0.2767513886,
+      "tpot_p95_s": 0.11753833625453464,
+      "run_ids": [
+        "20261111T202001-84aad9b",
+        "20261111T202640-84aad9b",
+        "20261111T202855-84aad9b"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "rate_rps": 9.0,
+      "users": 90.0,
+      "phase": "recheck",
+      "repeat": 0,
+      "run_id": "20261111T201312-84aad9b",
+      "meets": true,
+      "meets_strict": true,
+      "meets_relaxed": true,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.21284251939999999,
+      "tpot_p95_s": 0.08757285427457895,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 9.0,
+      "users": 90.0,
+      "phase": "recheck",
+      "repeat": 1,
+      "run_id": "20261111T202215-84aad9b",
+      "meets": true,
+      "meets_strict": true,
+      "meets_relaxed": true,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.22120468039999996,
+      "tpot_p95_s": 0.08754219592096774,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 9.0,
+      "users": 90.0,
+      "phase": "recheck",
+      "repeat": 2,
+      "run_id": "20261111T202428-84aad9b",
+      "meets": true,
+      "meets_strict": true,
+      "meets_relaxed": true,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.22435953069999995,
+      "tpot_p95_s": 0.08643225941808823,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 10.12,
+      "users": 101.19999999999999,
+      "phase": "recheck",
+      "repeat": 0,
+      "run_id": "20261111T202001-84aad9b",
+      "meets": false,
+      "meets_strict": false,
+      "meets_relaxed": false,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.26474893525,
+      "tpot_p95_s": 0.11277343229051173,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 10.12,
+      "users": 101.19999999999999,
+      "phase": "recheck",
+      "repeat": 1,
+      "run_id": "20261111T202640-84aad9b",
+      "meets": false,
+      "meets_strict": false,
+      "meets_relaxed": false,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.27738997665,
+      "tpot_p95_s": 0.11774499285319988,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 10.12,
+      "users": 101.19999999999999,
+      "phase": "recheck",
+      "repeat": 2,
+      "run_id": "20261111T202855-84aad9b",
+      "meets": false,
+      "meets_strict": false,
+      "meets_relaxed": false,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.2767513886,
+      "tpot_p95_s": 0.11753833625453464,
+      "success_rate": 1.0
+    }
+  ],
+  "note": null,
+  "recheck": {
+    "initial_bracket_rps": [
+      9.0,
+      10.12
+    ],
+    "outcome": "bracket held"
+  },
+  "shared_runs_with": "sweep.json"
+}

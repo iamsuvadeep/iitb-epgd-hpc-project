@@ -1,0 +1,8 @@
+# Baseline backend (SPEC 6.1) on the Kaggle T4: LLM-S FP16, transformers generate, one request at a time.
+# sdpa = torch scaled_dot_product_attention (memory-efficient kernel on sm75; FlashAttention-2 needs sm80).
+name: hf_sequential
+host: 127.0.0.1
+port: 8110
+model: configs/models/llm_s.yaml
+device: cuda
+attn_implementation: sdpa

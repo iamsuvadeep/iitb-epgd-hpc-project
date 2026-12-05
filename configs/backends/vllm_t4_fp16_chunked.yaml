@@ -1,0 +1,17 @@
+# O2/O3 (P5 session 2): vLLM 0.7.3 (V0, own venv), Llama-3.2-3B-Instruct, FP16, prefix caching OFF, chunked prefill ON (max_num_batched_tokens 512).
+# Optional ablation, last in the batch: the same chunked-prefill change WITHOUT prefix caching, where each prefill is ~5x longer (no cached
+# prefix), so the stall chunking removes is largest.
+# Values shared by every P5 vLLM config (so each pair differs in ONE thing): max_model_len 2048, max_num_seqs 256,
+# gpu_memory_utilization 0.90, CUDA graphs on, pure greedy (see backends/vllm_launcher.py and docs/notes/P5-engine-quant.md §4).
+name: vllm
+host: 127.0.0.1
+port: 8135
+model: configs/models/llm_s.yaml
+device: cuda
+python: .venv-vllm/bin/python
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.90
+enable_prefix_caching: false
+enable_chunked_prefill: true
+max_num_batched_tokens: 512

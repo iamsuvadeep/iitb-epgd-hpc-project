@@ -1,0 +1,16 @@
+# P7-AC5 O4(d): the P6 co-location LLM configuration (best LLM-S, gpu_memory_utilization 0.70) pinned to GPU 0. Only
+# `gpus` differs from vllm_t4_fp16_pc_chunked_coloc.yaml, so the split and co-located speech runs differ only in
+# where the ASR server runs (gmu stays 0.70 in both: one change at a time).
+name: vllm
+host: 127.0.0.1
+port: 8133
+model: configs/models/llm_s.yaml
+device: cuda
+gpus: [0]
+python: .venv-vllm/bin/python
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.70
+enable_prefix_caching: true
+enable_chunked_prefill: true
+max_num_batched_tokens: 512

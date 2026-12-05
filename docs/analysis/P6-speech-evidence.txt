@@ -1,0 +1,252 @@
+P6 speech-layer evidence (docs/analysis/p6_speech.py). Card GPU-ad3468ad (device 0 of 2 T4s), code 97e1f31,
+batch p6b 2026-11-12 05:44-13:51 UTC. Medians and percentiles as defined in each section.
+
+==============================================================================================================
+1. Inventory: run directories, card, code, send-lag validity
+==============================================================================================================
+  series                     runs cards            code       dirty send-lag valid lag P99 max ms
+  p6b-roofs                     2 GPU-ad3468ad     97e1f31        0            n/a              -
+  p6b-asrbench                  1 GPU-ad3468ad     97e1f31        0            n/a              -
+  p6b-speech-svc                3 GPU-ad3468ad     97e1f31        0            3/3           0.03
+  p6b-text-svc                  3 GPU-ad3468ad     97e1f31        0            3/3           0.03
+  p6b-speech-lowload            3 GPU-ad3468ad     97e1f31        0            3/3           1.57
+  p6b-speech-sweep-none        11 GPU-ad3468ad     97e1f31        0          11/11           2.16
+  p6b-speech-sweep-dyn8        11 GPU-ad3468ad     97e1f31        0          11/11           3.32
+  p6b-text-coloc-recheck       14 GPU-ad3468ad     97e1f31        0          14/14           5.26
+  p6b-speech-profile            3 GPU-ad3468ad     97e1f31        0            3/3           3.43
+
+==============================================================================================================
+2. Quality (P6-AC2): WER on the 265 test utterances; end-to-end chrF++ (ASR -> LLM) vs text; SPEC 5.4 guard
+==============================================================================================================
+  P3 reference p3-baseline-svc/20261109T184653-9bc91b5: n_out mean 69.01, cap-hit 0.0000
+  series/run                                 WER meas chrF++ meas BLEU meas    n n_out mean  d n_out  cap-hit
+  p6b-speech-svc/20261112T055740-97e1f31         5.87       41.20     15.06  265      69.74   +1.06%   0.0038
+  p6b-speech-svc/20261112T061458-97e1f31         5.87       41.20     15.06  265      69.74   +1.06%   0.0038
+  p6b-speech-svc/20261112T063157-97e1f31         5.87       41.20     15.06  265      69.74   +1.06%   0.0038
+  p6b-text-svc/20261112T064854-97e1f31              -       42.88     18.23  265      68.92   -0.13%   0.0000
+  p6b-text-svc/20261112T070404-97e1f31              -       42.88     18.23  265      68.92   -0.13%   0.0000
+  p6b-text-svc/20261112T071911-97e1f31              -       42.88     18.23  265      68.92   -0.13%   0.0000
+  WER normaliser: openai/whisper-large-v3-turbo@41f01f3fe87f28c78e2fbf8b568835947dd65ed9/normalizer.json; versions {'sacrebleu': '2.6.0', 'jiwer': '4.0.0'}
+  ASR transcripts identical across the 3 speech-svc runs: 265/265 measured samples
+
+==============================================================================================================
+3. Per-stage latency, ms, P50/P95 per run (summary.json -> speech.stages_ms; F8)
+==============================================================================================================
+  zero load: p6b-speech-svc (back to back, 3 runs)
+    run                             upload gateway_other     asr_queue   asr_compute   asr_encoder   asr_gateway      llm_ttft        decode   ttft_speech
+    20261112T055740-97e1f31       2/     2      2/     4      0/     0    362/   448    187/   190    367/   454     45/    48   2576/  4856    415/   504
+    20261112T061458-97e1f31       2/     2      2/     5      0/     0    365/   455    186/   190    371/   464     46/    48   2560/  4996    420/   516
+    20261112T063157-97e1f31       2/     2      2/     5      0/     0    365/   464    186/   190    371/   472     46/    49   2554/  5041    418/   524
+    20261112T055740-97e1f31: TPOT P50 41.1 ms, P95 42.5 ms; mean SM clock 471 MHz
+    20261112T061458-97e1f31: TPOT P50 40.8 ms, P95 42.0 ms; mean SM clock 479 MHz
+    20261112T063157-97e1f31: TPOT P50 40.8 ms, P95 42.0 ms; mean SM clock 478 MHz
+  below capacity: p6b-speech-sweep-none at 0.125 req/s
+    run                             upload gateway_other     asr_queue   asr_compute   asr_encoder   asr_gateway      llm_ttft        decode   ttft_speech
+    20261112T081830-97e1f31       2/     2      3/     5      0/     2    429/  1024    206/   397    436/  1127     48/    80   2864/  5706    487/  1216
+  at capacity: p6b-speech-sweep-none at 0.1875 req/s
+    run                             upload gateway_other     asr_queue   asr_compute   asr_encoder   asr_gateway      llm_ttft        decode   ttft_speech
+    20261112T085005-97e1f31       1/     2      3/     5      0/   334    482/  1049    216/   406    490/  1328     49/    85   2843/  5180    548/  1388
+    20261112T093003-97e1f31       1/     2      3/     6      0/   350    471/  1062    206/   418    477/  1385     48/   112   2866/  5859    525/  1446
+    20261112T095127-97e1f31       1/     2      3/     5      0/   343    486/  1055    266/   417    494/  1334     49/   109   2882/  5694    546/  1395
+  first failing point: p6b-speech-sweep-none at 0.2188 req/s
+    run                             upload gateway_other     asr_queue   asr_compute   asr_encoder   asr_gateway      llm_ttft        decode   ttft_speech
+    20261112T091133-97e1f31       1/     2      3/     5      0/   484    654/  1060    307/   420    663/  1464     54/   118   2708/  5184    749/  1547
+    20261112T101250-97e1f31       1/     2      3/     5      0/   468    680/  1064    307/   410    708/  1401     54/   125   2721/  5095    774/  1478
+    20261112T103119-97e1f31       1/     2      3/     5      0/   496    659/  1060    304/   405    670/  1444     52/   134   2675/  5318    736/  1520
+  overload: p6b-speech-lowload, offered 0.5 req/s, achieved 0.418 req/s (median of 3 runs) = 2.23 x capacity
+    run                             upload gateway_other     asr_queue   asr_compute   asr_encoder   asr_gateway      llm_ttft        decode   ttft_speech
+    20261112T073420-97e1f31       2/     2      3/     7      0/  1560    760/  1003    325/   393    870/  2295     73/   145   2745/  4750    945/  2379
+    20261112T073816-97e1f31       1/     2      3/     5      0/  1533    765/  1002    323/   391    868/  2303     74/   141   2759/  4724    945/  2388
+    20261112T074211-97e1f31       1/     2      3/     6      0/  1551    753/  1009    324/   403    858/  2290     73/   144   2714/  4694    921/  2398
+
+==============================================================================================================
+4. Capacity sweeps (P6-AC4; SPEC 7.3 with the 60 s window rule)
+==============================================================================================================
+  p6b-speech-sweep-none/sweep.json: tier strict, capacity 0.1875 req/s = 1.875 users, bracket [0.1875, 0.2188] req/s, note None, recheck None
+      rate phase    run_id                   n_meas  P95 TTFT  P95 TPOT    TTFT 1st/2nd lagP99  clk   W   T early verdict
+     0.125 start    20261112T081830-97e1f31     200     1.216      61.5   1.318/1.113     1.23  591  45  77    no PASS
+    0.1875 bisect   20261112T085005-97e1f31     200     1.388      60.6   1.424/1.369     1.24  610  49  77    no PASS
+    0.1875 confirm  20261112T093003-97e1f31     200     1.446      76.5   1.509/1.377     1.22  600  49  77    no PASS
+    0.1875 confirm  20261112T095127-97e1f31     200     1.395      81.2   1.469/1.276     1.28  597  50  77    no PASS
+    0.2188 bisect   20261112T091133-97e1f31     200     1.547      66.7   1.558/1.417     1.37  622  51  77    no FAIL
+    0.2188 confirm  20261112T101250-97e1f31     200     1.478      61.4   1.555/1.475     1.20  616  51  77    no PASS
+    0.2188 confirm  20261112T103119-97e1f31     200     1.520      63.8   1.544/1.429     1.18  621  51  77    no FAIL
+      0.25 start    20261112T080203-97e1f31     200     1.515      60.8   1.762/1.485     1.22  644  53  77    no FAIL
+       0.5 start    20261112T075310-97e1f31     200     2.167      54.5   2.403/2.002     1.26  771  61  77    no FAIL
+         1 start    20261112T074802-97e1f31     200     3.973      57.8   4.596/3.123     2.08  938  65  77    no FAIL
+         2 start    20261112T074611-97e1f31     200     9.967      57.5   9.967/-         2.16  938  65  80   yes FAIL
+    (TTFT = TTFT_speech for speech series; clk = mean SM clock MHz, W = mean power, T = mean °C, from gpu.csv over the measured window)
+  p6b-speech-sweep-dyn8/sweep.json: tier strict, capacity None req/s = None users, bracket [None, 0.25] req/s, note 'bracket lower point failed on confirmation', recheck None
+      rate phase    run_id                   n_meas  P95 TTFT  P95 TPOT    TTFT 1st/2nd lagP99  clk   W   T early verdict
+      0.25 start    20261112T110706-97e1f31     200     1.486      67.8   1.486/1.415     1.22  631  53  77    no PASS
+      0.25 confirm  20261112T120252-97e1f31     200     1.515      60.9   1.516/1.464     1.18  642  53  77    no FAIL
+      0.25 confirm  20261112T121920-97e1f31     200     1.503      61.3   1.497/1.503     1.24  640  53  77    no FAIL
+    0.2812 bisect   20261112T114812-97e1f31     200     1.514      60.6   1.514/1.484     1.31  649  54  77    no FAIL
+    0.2812 confirm  20261112T123548-97e1f31     200     1.535      53.7   1.535/1.481     1.72  659  54  77    no FAIL
+    0.2812 confirm  20261112T125033-97e1f31     200     1.501      57.2   1.520/1.455     1.21  656  54  77    no FAIL
+    0.3125 bisect   20261112T113453-97e1f31     200     1.588      55.6   1.593/1.530     1.19  667  55  77    no FAIL
+     0.375 bisect   20261112T112330-97e1f31     200     1.689      58.9   1.694/1.634     1.17  699  58  77    no FAIL
+       0.5 start    20261112T105815-97e1f31     200     1.960      53.5   2.199/1.740     1.29  763  61  77    no FAIL
+         1 start    20261112T105311-97e1f31     200     2.680      61.2   2.813/2.472     2.64  915  65  77    no FAIL
+         2 start    20261112T104954-97e1f31     200     5.972      82.5   5.929/6.249     3.32  852  66  78    no FAIL
+    (TTFT = TTFT_speech for speech series; clk = mean SM clock MHz, W = mean power, T = mean °C, from gpu.csv over the measured window)
+  p6b-text-coloc-recheck/sweep.json: tier strict, capacity 11.38 req/s = 113.80000000000001 users, bracket [11.38, 12.65] req/s, note None, recheck upper point passed: searched upward
+      rate phase    run_id                   n_meas  P95 TTFT  P95 TPOT    TTFT 1st/2nd lagP99  clk   W   T early verdict
+         9 recheck  20261112T130525-97e1f31     540     0.189      73.8   0.195/0.178     1.89  676  65  78    no PASS
+         9 recheck  20261112T130742-97e1f31     540     0.191      73.7   0.186/0.195     2.00  682  65  78    no PASS
+         9 recheck  20261112T130959-97e1f31     540     0.191      73.2   0.188/0.196     2.24  672  65  78    no PASS
+     10.12 recheck  20261112T131217-97e1f31     608     0.211      77.9   0.204/0.218     2.23  676  65  78    no PASS
+     10.12 recheck  20261112T131437-97e1f31     608     0.221      79.8   0.200/0.238     2.35  681  65  78    no PASS
+     10.12 recheck  20261112T131656-97e1f31     608     0.215      79.0   0.201/0.224     2.10  683  65  78    no PASS
+     11.38 bisect   20261112T132548-97e1f31     683     0.256      97.4   0.230/0.277     2.89  678  65  79    no PASS
+     11.38 confirm  20261112T132806-97e1f31     683     0.267      97.9   0.245/0.289     3.14  676  65  78    no PASS
+     11.38 confirm  20261112T133023-97e1f31     683     0.249      95.9   0.220/0.264     2.65  678  65  78    no PASS
+     12.65 bisect   20261112T132326-97e1f31     759     0.303     125.5   0.300/0.307     2.26  665  65  78    no FAIL
+     12.65 confirm  20261112T133241-97e1f31     759     0.325     129.6   0.306/0.330     3.48  663  65  78    no FAIL
+     12.65 confirm  20261112T133503-97e1f31     759     0.309     125.1   0.281/0.327     2.75  670  65  78    no FAIL
+     15.18 bisect   20261112T132100-97e1f31     911     0.540     218.5   0.540/0.541     3.68  675  65  78    no FAIL
+     20.24 double   20261112T131915-97e1f31    1215     2.110     249.5   1.801/3.593     5.26  667  64  79   yes FAIL
+    (TTFT = TTFT_speech for speech series; clk = mean SM clock MHz, W = mean power, T = mean °C, from gpu.csv over the measured window)
+  p6b-text-coloc-recheck/sweep-relaxed.json: tier relaxed, capacity 11.38 req/s = 113.80000000000001 users, bracket [11.38, 12.65] req/s, note None, recheck bracket held
+      rate phase    run_id                   n_meas  P95 TTFT  P95 TPOT    TTFT 1st/2nd lagP99  clk   W   T early verdict
+     11.38 recheck  20261112T132548-97e1f31     683     0.256      97.4   0.230/0.277     2.89  678  65  79    no PASS
+     11.38 recheck  20261112T132806-97e1f31     683     0.267      97.9   0.245/0.289     3.14  676  65  78    no PASS
+     11.38 recheck  20261112T133023-97e1f31     683     0.249      95.9   0.220/0.264     2.65  678  65  78    no PASS
+     12.65 recheck  20261112T132326-97e1f31     759     0.303     125.5   0.300/0.307     2.26  665  65  78    no FAIL
+     12.65 recheck  20261112T133241-97e1f31     759     0.325     129.6   0.306/0.330     3.48  663  65  78    no FAIL
+     12.65 recheck  20261112T133503-97e1f31     759     0.309     125.1   0.281/0.327     2.75  670  65  78    no FAIL
+    (TTFT = TTFT_speech for speech series; clk = mean SM clock MHz, W = mean power, T = mean °C, from gpu.csv over the measured window)
+  p6b-speech-sweep-none: 11 runs, sweep wall time 07:46:11 -> 10:49:49 UTC
+  p6b-speech-sweep-dyn8: 11 runs, sweep wall time 10:49:54 -> 13:05:20 UTC
+  same card: text 113.8 users / speech 1.875 users = 61x
+
+==============================================================================================================
+5. ASR compute alone vs overlapped by another request's LLM work (analysis/speech.py; client clock)
+==============================================================================================================
+  overlapped = any part of the ASR call's interval [t_asr_event - compute, t_asr_event] covered by another request's [t_asr_event, t_last]
+  set                                                     n share ovl | alone: n  compute P50/P95 enc P50 | ovl: n  compute P50/P95 enc P50   cov | queue P95
+  p6b-speech-svc (zero load)                            795      0.00 |      795     364/458          186 |      0       -/-              -     - |       0.1
+  p6b-speech-sweep-none @ 0.125 (1 run)                 200      0.38 |      124     382/463          202 |     76     820/1127         362  0.94 |       1.6
+  p6b-speech-sweep-none @ 0.1875 (3 runs)               600      0.51 |      296     368/463          198 |    304     820/1122         354  0.92 |     350.0
+  p6b-speech-sweep-none @ 0.2188 (3 runs)               600      0.53 |      280     370/461          198 |    320     821/1103         350  0.98 |     494.3
+  p6b-speech-sweep-none @ 0.25 (1 run)                  200      0.58 |       84     380/463          196 |    116     804/1104         342  0.94 |     667.9
+  p6b-speech-sweep-none @ 0.5 (1 run)                   200      0.85 |       30     362/433          170 |    170     810/1048         325  0.95 |    1194.7
+  p6b-speech-sweep-none @ 1 (1 run)                     200      0.98 |        3     370/387          165 |    197     789/1058         315  1.00 |    3015.4
+  p6b-speech-sweep-none @ 2 (1 run)                       7      1.00 |        0       -/-              - |      7     853/909          333  1.00 |    8931.7
+  p6b-speech-sweep-dyn8 @ 0.25 (3 runs)                 600      0.57 |      256     370/469          194 |    344     815/1170         346  0.95 |     462.2
+  p6b-speech-sweep-dyn8 @ 0.2812 (3 runs)               600      0.62 |      227     358/462          192 |    373     803/1203         347  0.94 |     506.2
+  p6b-speech-sweep-dyn8 @ 0.3125 (1 run)                199      0.65 |       70     355/435          194 |    129     797/1232         345  0.96 |     587.1
+  p6b-speech-sweep-dyn8 @ 0.375 (1 run)                 200      0.73 |       53     355/423          177 |    147     819/1220         341  0.98 |     733.8
+  p6b-speech-sweep-dyn8 @ 0.5 (1 run)                   200      0.83 |       33     346/423          166 |    167     820/1340         339  0.95 |     760.9
+  p6b-speech-sweep-dyn8 @ 1 (1 run)                     200      0.98 |        4     368/405          161 |    196     895/1761         322  0.99 |    1066.9
+  p6b-speech-sweep-dyn8 @ 2 (1 run)                     200      1.00 |        0       -/-              - |    200    2385/3622        1658  1.00 |    2565.7
+  p6b-speech-lowload @ 0.5 (3 runs)                     150      0.81 |       28     380/459          192 |    122     823/1022         332  0.97 |    1567.7
+  pooled p6b-speech-sweep-none at 0.125-0.25 req/s (8 runs): alone n 784 compute P50 371 P95 463 ms; overlapped n 816 P50 818 P95 1114 ms; ratio of P50 2.20, of P95 2.41
+  same pooled set, ASR compute by coverage bin:
+    coverage 0 (alone)    n  784  compute P50   371  P95   463 ms
+    coverage (0, 0.5]     n   36  compute P50   451  P95   549 ms
+    coverage (0.5, 0.999] n   82  compute P50   743  P95   993 ms
+    coverage (0.999, 1]   n  698  compute P50   835  P95  1116 ms
+
+==============================================================================================================
+6. ASR dynamic(8) vs batch 1 at equal offered rates (P6-AC5); medians over the runs at each rate
+==============================================================================================================
+    rate cfg   runs P95 TTFT_sp s ASR queue P95 ASR compute P50/P95 ASR batch mean P95 TPOT ms success
+    0.25 none     1         1.515           668       680/1051                1.00        60.8   1.000
+    0.25 dyn8     3         1.503           455       670/1106                1.02        61.3   1.000
+     0.5 none     1         2.167          1195       781/1043                1.00        54.5   1.000
+     0.5 dyn8     1         1.960           761       764/1296                1.13        53.5   1.000
+       1 none     1         3.973          3015       786/1056                1.00        57.8   1.000
+       1 dyn8     1         2.680          1067       879/1761                1.47        61.2   1.000
+       2 none     1         9.967          8932       853/909                 1.00        57.5   0.035
+       2 dyn8     1         5.972          2566      2385/3622                4.97        82.5   1.000
+
+==============================================================================================================
+7. asrbench (p6b-asrbench, Whisper large-v3-turbo FP16 alone on the GPU): medians over 3 repeats
+==============================================================================================================
+  run p6b-asrbench/20261112T055625-97e1f31; window_frames 3000; weights 1.62 GB; attn sdpa
+  group short: 16 utterances, audio 3.96-5.04 s, mean 4.54 s
+  group long: 16 utterances, audio 15.60-29.30 s, mean 19.47 s
+  group    B compute ms features  encoder  enc/utt  decoder  dec/utt  utt/s gen tok    input shape
+  short    1      238.8     21.4    147.4    147.4     70.1     70.1   4.19 {'median': 12, 'min': 12, 'max': 12} [1, 128, 3000]
+  short    2      442.0     39.1    303.6    151.8     95.0     47.5   4.53 {'median': 27, 'min': 27, 'max': 27} [2, 128, 3000]
+  short    4      780.7     54.3    629.0    157.3    101.6     25.4   5.12 {'median': 54, 'min': 54, 'max': 54} [4, 128, 3000]
+  short    8     1609.0    155.2   1311.2    163.9    142.6     17.8   4.97 {'median': 120, 'min': 120, 'max': 120} [8, 128, 3000]
+  short   16     3536.8    332.8   2972.6    185.8    238.3     14.9   4.52 {'median': 226, 'min': 226, 'max': 226} [16, 128, 3000]
+  long     1      368.5     14.2    184.3    184.3    172.7    172.7   2.71 {'median': 32, 'min': 32, 'max': 32} [1, 128, 3000]
+  long     2      611.7     22.3    346.6    173.3    242.7    121.4   3.27 {'median': 76, 'min': 76, 'max': 76} [2, 128, 3000]
+  long     4     1027.4     61.4    681.4    170.4    279.8     70.0   3.89 {'median': 169, 'min': 169, 'max': 169} [4, 128, 3000]
+  long     8     1927.9    159.1   1376.8    172.1    393.3     49.2   4.15 {'median': 363, 'min': 363, 'max': 363} [8, 128, 3000]
+  long    16     3621.4    331.9   2724.3    170.3    566.5     35.4   4.42 {'median': 752, 'min': 752, 'max': 752} [16, 128, 3000]
+  telemetry: {"sm_clock_mean_mhz": 805.6161971830986, "power_mean_w": 63.616117957746546, "temp_mean_c": 79.0, "gpu_util_mean_pct": 86.09507042253522}
+
+==============================================================================================================
+8. H7 part 2: the encoder input of every speech request (asr_timing.input_shape); encoder time vs audio length
+==============================================================================================================
+  6451 requests with ASR timing in all p6b speech runs; (mel bins, frames) per request: {(128, 3000): 6451}
+  p6b-speech-svc (3 runs, measured, n 795): encoder ms vs audio s: least-squares slope -0.01 ms per audio second, mean 186.3 ms; audio <= 6 s: n 114 P50 186.0 ms; >= 15 s: n 63 P50 186.9 ms
+  (the zero-load speech-svc encoder times include the T4's clock state between requests: compare with asrbench, section 7, which runs back to back)
+
+==============================================================================================================
+9. H7 part 1: GPU busy time per process (vLLM, ASR) from the p6b-speech-profile traces (3 req/s, saturated)
+==============================================================================================================
+  HTA 0.5.0, pandas 3.1.1: HTA's TraceAnalysis fails on these traces (hta/summary.json): it writes row indices into an 'index_correlation' column it created as int16, and pandas refuses the upcast once a trace has > 32 767 events. So the breakdown below is computed from the trace JSON (trace_analysis.two_process_busy).
+  run 20261112T133729-97e1f31: achieved 1.115 req/s, P95 TTFT_speech 102.9 s, mean SM clock 979 MHz, GPU util 97.1 %
+    same clock base: True; vLLM window 1877 ms, busy 1652 ms = 88.0 %; ASR window 1863 ms, busy 846 ms = 45.4 %; sum of fractions 133 %
+    LLM share of the two recorded busy times, vLLM / (vLLM + ASR): 66.1 % (the measure the p6b prediction named; each busy time is an upper bound, see the common window)
+    windows do not overlap (ASR window first; gap 5.9 ms)
+    vLLM top kernels (share of its busy time): void cutlass::Kernel2<cutlass_75_wmma_tensorop_f 92.5 %; void vllm::paged_attention_v2_kernel<unsigned sh 2.7 %; std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c 1.1 %; void vllm::act_and_mul_kernel<c10::Half, &(c10:: 0.9 %
+    ASR top kernels (share of its busy time): fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchM 25.8 %; turing_fp16_s1688gemm_fp16_128x256_ldg8_relu_f2f 14.6 %; turing_fp16_s1688gemm_fp16_256x128_ldg8_relu_f2f 14.0 %; turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f 11.3 %
+    vLLM forwards in its window: 54; (kind, decode rows): {('decode', 2): 45, ('decode', 4): 9}; decode forward span P50 33.6 ms, GEMM time P50 27.8 ms
+  run 20261112T134200-97e1f31: achieved 1.123 req/s, P95 TTFT_speech 101.9 s, mean SM clock 965 MHz, GPU util 97.3 %
+    same clock base: True; vLLM window 1981 ms, busy 1805 ms = 91.1 %; ASR window 1884 ms, busy 878 ms = 46.6 %; sum of fractions 138 %
+    LLM share of the two recorded busy times, vLLM / (vLLM + ASR): 67.3 % (the measure the p6b prediction named; each busy time is an upper bound, see the common window)
+    common window 134.9 ms (ASR window first): vLLM busy 117.3, ASR busy 15.7, both at once 13.4, vLLM only 103.9, ASR only 2.3, idle 15.2 ms; ASR busy recorded while vLLM also busy: 85 %
+    vLLM top kernels (share of its busy time): std::enable_if<!(false), void>::type internal::g 56.6 %; void cutlass::Kernel2<cutlass_75_wmma_tensorop_f 34.3 %; void vllm::paged_attention_v2_kernel<unsigned sh 3.3 %; std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c 1.3 %
+    ASR top kernels (share of its busy time): fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchM 26.1 %; turing_fp16_s1688gemm_fp16_128x256_ldg8_relu_f2f 14.6 %; turing_fp16_s1688gemm_fp16_256x128_ldg8_relu_f2f 14.1 %; turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f 12.6 %
+    vLLM forwards in its window: 44; (kind, decode rows): {('decode', 1): 23, ('decode', 2): 2, ('decode', 4): 19}; decode forward span P50 38.3 ms, GEMM time P50 31.3 ms
+  run 20261112T134629-97e1f31: achieved 1.128 req/s, P95 TTFT_speech 100.8 s, mean SM clock 965 MHz, GPU util 97.3 %
+    same clock base: True; vLLM window 1944 ms, busy 1742 ms = 89.6 %; ASR window 1756 ms, busy 839 ms = 47.8 %; sum of fractions 137 %
+    LLM share of the two recorded busy times, vLLM / (vLLM + ASR): 67.5 % (the measure the p6b prediction named; each busy time is an upper bound, see the common window)
+    common window 38.8 ms (ASR window first): vLLM busy 35.0, ASR busy 2.7, both at once 2.4, vLLM only 32.7, ASR only 0.3, idle 3.4 ms; ASR busy recorded while vLLM also busy: 89 %
+    vLLM top kernels (share of its busy time): std::enable_if<!(false), void>::type internal::g 55.2 %; void cutlass::Kernel2<cutlass_75_wmma_tensorop_f 35.6 %; void vllm::paged_attention_v2_kernel<unsigned sh 3.4 %; std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c 1.3 %
+    ASR top kernels (share of its busy time): fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchM 25.5 %; turing_fp16_s1688gemm_fp16_256x128_ldg8_relu_f2f 14.6 %; turing_fp16_s1688gemm_fp16_128x256_ldg8_relu_f2f 13.4 %; turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f 10.3 %
+    vLLM forwards in its window: 49; (kind, decode rows): {('decode', 1): 27, ('decode', 2): 1, ('decode', 4): 21}; decode forward span P50 38.0 ms, GEMM time P50 29.6 ms
+
+==============================================================================================================
+10. H7 part 1, second view: per-request time on the GPU at zero load (p6b-speech-svc, back to back: one process at a time)
+==============================================================================================================
+  ASR = asr_timing.compute_ms (features + encoder + decoder call); LLM = t_last - t_asr_event (prefill + decode on vLLM, client clock)
+  20261112T055740-97e1f31: n 265; ASR P50 0.362 s, LLM P50 2.621 s; LLM share of the summed time 88.7 %
+  20261112T061458-97e1f31: n 265; ASR P50 0.365 s, LLM P50 2.605 s; LLM share of the summed time 88.5 %
+  20261112T063157-97e1f31: n 265; ASR P50 0.365 s, LLM P50 2.605 s; LLM share of the summed time 88.5 %
+  all 3 runs: LLM share 88.5 % of the time one or the other process held the GPU (wall time, launch gaps included)
+  at capacity 20261112T085005-97e1f31: mean active LLM streams 0.56, mean active ASR calls 0.11 (time-weighted over the run)
+  at capacity 20261112T093003-97e1f31: mean active LLM streams 0.58, mean active ASR calls 0.11 (time-weighted over the run)
+  at capacity 20261112T095127-97e1f31: mean active LLM streams 0.59, mean active ASR calls 0.11 (time-weighted over the run)
+
+==============================================================================================================
+11. The card (GPU-ad3468ad): roofs at both ends of the batch, and telemetry at the key points
+==============================================================================================================
+  roofs 20261112T055613-97e1f31: copy 235.3 GB/s, read 268.3 GB/s, matmul TFLOP/s 2048: 36.1, 4096: 19.4, 8192: 20.5
+  roofs 20261112T135058-97e1f31: copy 235.0 GB/s, read 268.2 GB/s, matmul TFLOP/s 2048: 41.6, 4096: 19.4, 8192: 20.5
+  p6b-text-svc/20261112T064854-97e1f31: util 97 %, SM clock 403 MHz, power 66.5 W, temp 77.0 °C, throttle {'sw_power_cap': 1.0}
+  p6b-text-svc/20261112T070404-97e1f31: util 97 %, SM clock 406 MHz, power 66.4 W, temp 77.0 °C, throttle {'sw_power_cap': 1.0}
+  p6b-text-svc/20261112T071911-97e1f31: util 96 %, SM clock 411 MHz, power 66.4 W, temp 77.0 °C, throttle {'sw_power_cap': 1.0}
+  p6b-speech-svc/20261112T055740-97e1f31: util 96 %, SM clock 471 MHz, power 66.3 W, temp 77.0 °C, throttle {'sw_power_cap': 0.9902687673772012}
+  p6b-speech-svc/20261112T061458-97e1f31: util 95 %, SM clock 479 MHz, power 66.2 W, temp 77.0 °C, throttle {'sw_power_cap': 0.9911597068744911}
+  p6b-speech-svc/20261112T063157-97e1f31: util 95 %, SM clock 478 MHz, power 66.2 W, temp 77.0 °C, throttle {'sw_power_cap': 0.9888449918661399}
+  p6b-speech-lowload/20261112T073420-97e1f31: util 69 %, SM clock 756 MHz, power 56.2 W, temp 76.6 °C, throttle {'sw_power_cap': 0.697324414715719}
+  p6b-speech-lowload/20261112T073816-97e1f31: util 70 %, SM clock 749 MHz, power 56.3 W, temp 76.9 °C, throttle {'sw_power_cap': 0.704602510460251}
+  p6b-speech-lowload/20261112T074211-97e1f31: util 70 %, SM clock 753 MHz, power 56.4 W, temp 76.8 °C, throttle {'sw_power_cap': 0.703765690376569}
+  text svc TPOT P50 41.4 ms (batch 1, gmu 0.70, chunked, prefix on)
+  KV cache at gmu 0.70 (vLLM log, 20261112T064854-97e1f31): # cuda blocks: 1729, # CPU blocks: 2340
+
+==============================================================================================================
+12. ILLUSTRATION (ADR-014, not a model): best LLM-S configuration's strict capacity vs the card's clock
+==============================================================================================================
+  clock = median over the capacity-point runs of the telemetry's mean SM clock over the measured window (figures.sweep_busy_clock), the same value F3/F5 print
+  session                        series                         card           users   MHz users/MHz     W    °C
+  P5 session 2 (v1.5 protocol)   p5b-fp16pc-chk-sweep-strict    GPU-6326f303   180.0   925     0.195  66.6  73.2
+  p6a (60 s windows)             p6a-fp16pc-chk-recheck         GPU-f7cdccaf    90.0   535     0.168  65.0  77.7
+  p6b (60 s windows, gmu 0.70)   p6b-text-coloc-recheck         GPU-ad3468ad   113.8   678     0.168  65.2  78.4

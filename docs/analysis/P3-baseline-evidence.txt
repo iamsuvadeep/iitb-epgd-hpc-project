@@ -1,0 +1,113 @@
+
+## Roofs (results/p3-roofs)
+20261109T184640-9bc91b5: copy 239.2 GB/s, read 269.7 GB/s, matmul TFLOP/s by n {'2048': 42.56, '4096': 23.89, '8192': 24.17}
+  device 0 while gpu_util >= 99 % (matmul phase): 36 samples, SM clock p50 675 MHz (min 525, max 1560), power p50 69.0 W
+20261109T212113-0e2c0cc: copy 235.6 GB/s, read 269.4 GB/s, matmul TFLOP/s by n {'2048': 43.35, '4096': 20.97, '8192': 21.64}
+  device 0 while gpu_util >= 99 % (matmul phase): 40 samples, SM clock p50 600 MHz (min 570, max 1470), power p50 66.3 W
+roofs used below (same session as batch A, run 20261109T184640-9bc91b5): copy 239.2 GB/s, read 269.7 GB/s, matmul burst (n=2048) 42.56, sustained (n=8192) 24.17 TFLOP/s
+
+## Service-time runs (results/p3-baseline-svc) and H1
+weights: 3212749824 params, 6425499648 bytes FP16 (backend /stats, run 20261109T184653-9bc91b5)
+H1 prediction (copy roof): 6.425 GB / 239.2 GB/s = 26.9 ms per token; measured TPOT P50 (median of 3 runs [39.08, 39.2, 38.92] ms) = 39.08 ms -> ratio 1.455
+H1 prediction (read roof): 6.425 GB / 269.7 GB/s = 23.8 ms per token; measured TPOT P50 (median of 3 runs [39.08, 39.2, 38.92] ms) = 39.08 ms -> ratio 1.640
+TTFT P50 by run [0.1089, 0.1087, 0.1091] s; E2E P50 by run [2.59, 2.599, 2.559] s
+telemetry device 0, run 20261109T184653-9bc91b5 (whole run, 7929 samples): gpu_util p50 90 %, power p50 67.0 W, SM clock p50 1125 MHz (p10 1050, p90 1200), memory used max 6877 MB; samples with util > 0: 0.999
+  summary.json gpu block of the same run (averages devices ['0', '1']): util mean 45.0 %, SM clock mean 705 MHz <- diluted by the idle second T4 (fixed for later runs)
+
+## Prefill (TTFT) prediction
+prompt tokens mean 234.8566 (results/workload/fleurs_en_hi_test.stats.json, llm_s); FLOPs ~ 2 x params x tokens = 1.51 TFLOP
+  compute time at burst roof 35 ms, at sustained roof 62 ms; weight read 27 ms; arithmetic intensity 235 FLOP/byte vs ridge 178 (burst) / 101 (sustained)
+
+## Low-load runs (results/p3-baseline-lowload)
+  20261109T192728-9bc91b5: decode time (last - first token) vs service-time S - F of the same sample: median +2.5 % (p10 -0.4, p90 +4.0)
+20261109T192728-9bc91b5: P95 TTFT 1.239 s, P50 TTFT 0.1438 s; 44 measured requests found the server idle, 6 arrived while busy; idle-server TTFT minus service-time F of the same sample: median +35.0 ms (p10 +8.0, p90 +36.8); SM clock p50 over the run 585 MHz, gpu_util>0 share 0.132
+  20261109T195417-9bc91b5: decode time (last - first token) vs service-time S - F of the same sample: median +1.1 % (p10 -0.6, p90 +3.8)
+20261109T195417-9bc91b5: P95 TTFT 1.211 s, P50 TTFT 0.1438 s; 45 measured requests found the server idle, 5 arrived while busy; idle-server TTFT minus service-time F of the same sample: median +35.2 ms (p10 -0.9, p90 +36.9); SM clock p50 over the run 585 MHz, gpu_util>0 share 0.132
+  20261109T202106-9bc91b5: decode time (last - first token) vs service-time S - F of the same sample: median +3.0 % (p10 +1.2, p90 +5.4)
+20261109T202106-9bc91b5: P95 TTFT 1.273 s, P50 TTFT 0.1441 s; 44 measured requests found the server idle, 6 arrived while busy; idle-server TTFT minus service-time F of the same sample: median +34.9 ms (p10 +8.0, p90 +36.7); SM clock p50 over the run 585 MHz, gpu_util>0 share 0.133
+
+## Profiled runs (results/p3-baseline-profile)
+20261109T204759-9bc91b5: window 3.024 s, 39 decode tokens -> 77.5 ms per token with the profiler on
+  kernel busy 0.427 of GPU span (32.8 ms kernel time per token); HTA temporal: idle 59.48 %, compute 40.52 %; HTA idle breakdown {'host_wait': 0.98, 'kernel_wait': 0.02, 'other': 0.0}
+  63219 kernels = 1621 per token; median kernel 2.8 us, median gap 22.2 us; cudaLaunchKernel CPU mean 8.3 us
+  FP16 gemv: 7683 launches (197.0 per token), 26.23 ms per token -> 245 GB/s if each token's gemvs read all weights once (1.02 x copy roof, 0.91 x read roof); share of kernel time 0.799
+  per-request median inter-token gap: requests finished before the window 9 -> 39.4 ms; requests started after the window 30 -> 49.8 ms
+  telemetry device 0: gpu_util p50 68 % over the run (svc runs: ~90 %)
+20261109T205122-9bc91b5: window 3.020 s, 40 decode tokens -> 75.5 ms per token with the profiler on
+  kernel busy 0.437 of GPU span (32.8 ms kernel time per token); HTA temporal: idle 58.44 %, compute 41.56 %; HTA idle breakdown {'host_wait': 0.98, 'kernel_wait': 0.02, 'other': 0.0}
+  64840 kernels = 1621 per token; median kernel 2.8 us, median gap 21.7 us; cudaLaunchKernel CPU mean 8.0 us
+  FP16 gemv: 7880 launches (197.0 per token), 26.22 ms per token -> 245 GB/s if each token's gemvs read all weights once (1.02 x copy roof, 0.91 x read roof); share of kernel time 0.799
+  per-request median inter-token gap: requests finished before the window 9 -> 39.2 ms; requests started after the window 30 -> 50.0 ms
+  telemetry device 0: gpu_util p50 67 % over the run (svc runs: ~90 %)
+20261109T205448-9bc91b5: window 2.994 s, 39 decode tokens -> 76.8 ms per token with the profiler on
+  kernel busy 0.430 of GPU span (32.8 ms kernel time per token); HTA temporal: idle 59.19 %, compute 40.81 %; HTA idle breakdown {'host_wait': 0.98, 'kernel_wait': 0.02, 'other': 0.0}
+  63219 kernels = 1621 per token; median kernel 2.8 us, median gap 21.6 us; cudaLaunchKernel CPU mean 8.2 us
+  FP16 gemv: 7683 launches (197.0 per token), 26.23 ms per token -> 245 GB/s if each token's gemvs read all weights once (1.02 x copy roof, 0.91 x read roof); share of kernel time 0.800
+  per-request median inter-token gap: requests finished before the window 9 -> 39.3 ms; requests started after the window 30 -> 49.0 ms
+  telemetry device 0: gpu_util p50 69 % over the run (svc runs: ~90 %)
+
+## Queueing: M/G/1 prediction from the measured service times (a PREDICTION)
+per-sample S over 265 test samples: mean 2.767 s, P50 2.575, P95 4.586, max 6.766; E[S^2] 8.607 s^2; mean residual E[S^2]/(2E[S]) 1.556 s; F mean 0.1102 s
+P(residual > 0.89 s) = 0.679
+M/G/1 steady-state capacity (P(TTFT > 1 s) <= 5 %): lambda = 0.0258 req/s = 0.258 users, rho 0.071; P95 TTFT there 1.000 s
+replay capacity, UNcalibrated (back-to-back inputs, the same inputs as the M/G/1 model above): 0.0251 req/s, rho 0.069
+replay capacity, calibrated (SPEC 7.5 v1.3, reported; finite 265-request trace, seed 1): 0.0243 req/s, rho 0.067; 20-seed spread of P95 TTFT at that rate: p10 0.180, p50 0.599, p90 1.286 s; share of seeds meeting the TTFT SLO 0.7
+M/G/1 at lambda 0.0251: rho 0.069, P(wait > 0) = rho, P(TTFT > 1 s) 0.049, P95 TTFT 0.945 s
+M/G/1 at lambda 0.05: rho 0.138, P(wait > 0) = rho, P(TTFT > 1 s) 0.099, P95 TTFT 2.138 s
+
+## Output length and cap-hit (AC4, SPEC 5.4 reference)
+service-time runs ['20261109T184653-9bc91b5', '20261109T190025-9bc91b5', '20261109T191357-9bc91b5']: n_out mean 69.01, P50 64.0, P95 115.8; cap-hit 0.0 (rule finish_reason, max_new_tokens 256); identical in all 3: True
+reference Hindi under the Llama tokenizer: mean 67.0113, P50 63.0, P95 109.4 -> output/reference mean ratio 1.030
+quality (measured, 265 test samples): chrF++ 42.92, BLEU 18.20; identical in all 3: True
+greedy determinism: output texts identical across the 3 service-time runs: True
+
+## Validation (b): why replay under-predicted (CR-001)
+replay.json end-to-end (b): runs ['20261109T212127-0e2c0cc'], predicted P95 TTFT uncalibrated 0.617 s (the spec v1.2 check: FAIL), calibrated 0.722 s; measured 0.887 s, tolerance 0.200 s, passed True
+20261109T212127-0e2c0cc: P95 TTFT measured 0.8875 s; replay with service-time-run inputs 0.6166 s; replay with this run's own service times 0.8879 s
+  measured requests that queued: replay 6, real 6, same set True
+  service time real/svc: median 1.057, mean 1.057; on idle-server starts: S +0.150 s, F +0.037 s (medians)
+    queued #34 test-000089: wait replay 1.436 s, real 1.616 s; TTFT replay 1.546, real 1.757
+    queued #53 test-000082: wait replay 1.106 s, real 1.296 s; TTFT replay 1.215, real 1.443
+    queued #59 test-000130: wait replay 3.642 s, real 3.878 s; TTFT replay 3.751, real 4.016
+    queued #72 test-000201: wait replay 0.490 s, real 0.729 s; TTFT replay 0.598, real 0.870
+    queued #82 test-000203: wait replay 0.866 s, real 1.087 s; TTFT replay 0.974, real 1.221
+    queued #90 test-000001: wait replay 2.312 s, real 2.501 s; TTFT replay 2.418, real 2.637
+busy SM clock on device 0 (NVML samples with gpu_util >= 50 %), and the GPU UUIDs of each session:
+  p3-baseline-svc/20261109T184653-9bc91b5: SM clock p50 1125 MHz, power p50 67.0 W (7921 samples); TPOT P50 39.1 ms
+  p3-baseline-lowload/20261109T192728-9bc91b5: SM clock p50 1170 MHz, power p50 66.8 W (1976 samples); TPOT P50 39.9 ms
+  p3-baseline-validation/20261109T212127-0e2c0cc: SM clock p50 735 MHz, power p50 64.9 W (3443 samples); TPOT P50 40.8 ms
+  results/kaggle-logs/p3a-env.txt: [('0', 'GPU-32471e19'), ('1', 'GPU-ebb2a9d0')]
+  results/kaggle-logs/p3b-env.txt: [('0', 'GPU-5e2fea6d'), ('1', 'GPU-a24b046b')]
+
+## Open-loop service time vs back-to-back service time, per real run (CR-001)
+p3-baseline-lowload/20261109T192728-9bc91b5: service time x1.031, first token +35 ms, decode part x1.025 (medians over measured requests, vs back-to-back per-sample medians)
+p3-baseline-lowload/20261109T195417-9bc91b5: service time x1.020, first token +36 ms, decode part x1.011 (medians over measured requests, vs back-to-back per-sample medians)
+p3-baseline-lowload/20261109T202106-9bc91b5: service time x1.039, first token +35 ms, decode part x1.030 (medians over measured requests, vs back-to-back per-sample medians)
+p3-baseline-validation/20261109T212127-0e2c0cc: service time x1.057, first token +37 ms, decode part x1.044 (medians over measured requests, vs back-to-back per-sample medians)
+calibration from (a) only (median of the 3 low-load runs, same card as the service-time runs): S x1.031, F +35 ms
+PREDICTIONS with UNIFORM scaling of every request (the CR-001 proposal as raised; superseded by the state-dependent calibration of spec v1.3, whose results are in the next section; not measurements):
+  back-to-back inputs as measured     : validation (b) P95 TTFT 0.617 s vs measured 0.887 s (error -0.271 s); capacity 0.0251 req/s = 0.251 users
+  calibrated by (a)                   : validation (b) P95 TTFT 0.757 s vs measured 0.887 s (error -0.131 s); capacity 0.0240 req/s = 0.240 users
+  scaled to the (b) run's own drift   : validation (b) P95 TTFT 0.846 s vs measured 0.887 s (error -0.042 s); capacity 0.0233 req/s = 0.233 users
+
+## Spec v1.3 trace replay (results/p3-baseline-replay/replay.json, regenerated by `llmserve replay`)
+git commit d13c5ac (dirty False); outcome validated; label: trace-replay (calibrated), validated
+calibration (step 2a) from p3-baseline-lowload idle starts only: k_S 1.0311, d_F +35.0 ms
+  20261109T192728-9bc91b5: 44 idle starts, 6 queued; k_S 1.0311, d_F +35.0 ms
+  20261109T195417-9bc91b5: 45 idle starts, 5 queued; k_S 1.0206, d_F +35.2 ms
+  20261109T202106-9bc91b5: 44 idle starts, 6 queued; k_S 1.0398, d_F +34.9 ms
+(i) structure check, each run replayed with its own S_real/F_real (MUST, +-5 % or 0.05 s); per-request S error of the step-1 inputs vs S_real (median (pred - real)/real), uncalibrated -> calibrated:
+  20261109T192728-9bc91b5: predicted 1.2391 s vs measured 1.2390 s (tol 0.062) PASS; same queued set True; idle n=44: -3.0 % -> +0.0 %; queued n=6: -2.0 % (unchanged by design)
+  20261109T195417-9bc91b5: predicted 1.2104 s vs measured 1.2106 s (tol 0.061) PASS; same queued set True; idle n=45: -2.0 % -> +1.0 %; queued n=5: +0.1 % (unchanged by design)
+  20261109T202106-9bc91b5: predicted 1.2731 s vs measured 1.2732 s (tol 0.064) PASS; same queued set True; idle n=44: -3.8 % -> -0.8 %; queued n=6: -2.8 % (unchanged by design)
+  20261109T212127-0e2c0cc: predicted 0.8869 s vs measured 0.8875 s (tol 0.050) PASS; same queued set True; idle n=94: -5.3 % -> -2.4 %; queued n=6: -6.6 % (unchanged by design)
+(ii) end to end (a, calibration source): runs ['20261109T192728-9bc91b5', '20261109T195417-9bc91b5', '20261109T202106-9bc91b5'], rate 0.05; predicted 1.247 s (uncalibrated 1.155) vs measured 1.239 s; error +0.008 s (+0.6 %), tolerance 0.248 s: PASS
+(ii) end to end (b): runs ['20261109T212127-0e2c0cc'], rate 0.025; predicted 0.722 s (uncalibrated 0.617) vs measured 0.887 s; error -0.165 s (-18.6 %), tolerance 0.200 s: PASS; WARNING run trace text-r0.025-n120-s1-ec374b59 differs from the planned text-r0.024-n120-s1-ec374b59
+(iii) capacity: calibrated 0.02430 req/s (0.243 users); uncalibrated 0.02511; with (b)'s own factors (k_S 1.0560, d_F +36.2 ms) 0.02353; range 0.02353-0.02511 req/s, largest deviation 3.3 % (limit 10 %)
+20-seed spread of P95 TTFT at the calibrated capacity: p10 0.180, p50 0.599, p90 1.286 s; share of seeds meeting the TTFT SLO 0.7
+fake-backend harness check (M1, results/p3-fake-replay/replay.json): k_S 1.0071, d_F +2.2 ms; (b) predicted 0.996 s vs measured 0.963 s; outcome validated
+
+## Timeline of run (b) vs the idle-clock explanation (SPEC 7.5 v1.3 disclosure)
+20261109T212127-0e2c0cc: run start 2026-11-09T21:21:27Z, end 2026-11-09T22:46:15Z; first measured request (i=20) sent 788.8 s after the first request, i.e. after 21:34 UTC (a lower bound: the server load time before the first send is not added)
+commit 020aab6: 2026-11-10T02:59:17+05:30 P3: analysis note draft (validation b pending), evidence script + output, PROGRESS batch A GPU-h
+commit 9aa6177: 2026-11-10T04:55:45+05:30 P3: merge Kaggle batch B (second-session roofs, validation b run, probe log); replay re-run: validation (b) FAIL; vLLM probe adds setuptools

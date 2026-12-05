@@ -1,0 +1,130 @@
+
+## Cards and roofs (SPEC 7.2: every comparison names its card)
+p4-roofs/20261110T064938-7af9183: card GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e; copy 235.4 GB/s, sustained FP16 21.4 TFLOP/s, burst 41.8
+p4-roofs/20261110T083305-afff406: card GPU-a0ffb577-1964-81b8-0a55-82ed78a23957; copy 235.2 GB/s, sustained FP16 21.0 TFLOP/s, burst 42.2
+p4-batchbench: 1 runs on ['GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e']
+p4-baseline-validation-relaxed: 1 runs on ['GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e']
+p4-o1-bringup: 3 runs on ['GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e']
+p4-o1-dyn16-sweep: 11 runs on ['GPU-a0ffb577-1964-81b8-0a55-82ed78a23957']
+p4-o1-dyn16-censored: 3 runs on ['GPU-a0ffb577-1964-81b8-0a55-82ed78a23957']
+p4-o1-dyn16-profile: 3 runs on ['GPU-a0ffb577-1964-81b8-0a55-82ed78a23957']
+p4-o1-static16-sweep: 8 runs on ['GPU-a0ffb577-1964-81b8-0a55-82ed78a23957']
+p4-o1-static16-censored: 3 runs on ['GPU-a0ffb577-1964-81b8-0a55-82ed78a23957']
+P3 baseline inputs (service times p3-baseline-svc, calibration p3-baseline-lowload) ran on card A of P3; see results/kaggle-logs/p3a-env.txt and the P3 note
+
+## Batch-size lever (AC2, H1, H2): results/p4-batchbench
+run 20261110T065224-7af9183, roofs same card GPU-0c2ab7e1 (roofs run p4-roofs/20261110T064938-7af9183)
+B | step ms (median, min-max) | roofline ms (pred.) | ratio | decode tok/s | useful tok/s | waste | peak MB
+  1 |   35.5 (35.5-35.5) |  27.4 | 1.29 |   28.2 |  27.2 | 0.00 | 6198
+  2 |   36.4 (36.4-36.6) |  27.5 | 1.32 |   54.9 |  47.6 | 0.03 | 6241
+  4 |   40.6 (40.5-40.8) |  27.8 | 1.46 |   98.6 |  78.3 | 0.03 | 6310
+  8 |   49.8 (49.4-50.5) |  28.4 | 1.75 |  160.6 |  59.8 | 0.30 | 6565
+ 16 |   73.6 (67.9-82.3) |  29.5 | 2.49 |  217.3 |  70.9 | 0.31 | 6994
+ 32 |  115.0 (113.8-124.8) |  31.7 | 3.62 |  278.3 |  85.0 | 0.31 | 7851
+ 64 |  196.5 (190.7-197.6) |  36.2 | 5.43 |  325.7 |  98.1 | 0.31 | 9565
+H1: B=1 step 35.47 ms / weight read 27.29 ms = 1.299x (limit 1.5x)
+H2: decode tok/s B=32 / B=1 = 278.3 / 28.2 = 9.87x (needs >= 10x); step B=32 / B=1 = 3.24x (sub-linear: < 32x); OOM at None
+output lengths identical across repeats at every B (batchbench compares lengths only, not token ids): True
+relative LSQ fit (batchbench only): step = 31.30 + 0.510*B + 7.300e-3*B*ctx ms; per (seq x ctx token) 7.30 us vs KV read 0.487 us = 15.0x
+
+## Baseline relaxed tier: replay + (b) validation run (AC3, SPEC 7.5)
+[strict] capacity 0.02430 req/s = 0.243 users; uncal 0.251, (b)-factors 0.235, range 3.3 %; (b) p3-baseline-validation ['20261109T212127-0e2c0cc']: predicted 0.722 s vs measured 0.887 s (-18.6 %) -> validated: 'trace-replay (calibrated), validated'
+[relaxed] capacity 0.13601 req/s = 1.360 users; uncal 1.375, (b)-factors 1.360, range 8.3 %; (b) p4-baseline-validation-relaxed ['20261110T065841-7af9183']: predicted 4.868 s vs measured 6.454 s (-24.6 %) -> e2e_failed_capacity_agrees: 'trace-replay (calibrated); end-to-end check failed by -1.585 s (-24.6%)'
+replay.json git 7b980eb dirty False
+(b) 20261110T065841-7af9183 card GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e: median S_real/S 1.067 (P10 1.014, P90 1.229); median TPOT_real/TPOT 1.054
+measured TPOT P50/P95/max 41.2/51.8/71.9 ms vs P3 inputs on the same samples 39.1/39.9/40.4 ms
+output lengths identical to P3 for 120/120 requests
+busy SM clock MHz / power W: (b) (615.0, 65.289); P3 service-time runs (card A) [('20261109T184653-9bc91b5', (1125.0, 66.963)), ('20261109T190025-9bc91b5', (1125.0, 66.963)), ('20261109T191357-9bc91b5', (1110.0, 66.865))]
+P3 roofs p3-roofs/20261109T184640-9bc91b5 (card GPU-32471e19-e675-c5be-be21-b674ac656981): copy 239.2 GB/s, sustained FP16 24.2 TFLOP/s
+P3 roofs p3-roofs/20261109T212113-0e2c0cc (card GPU-5e2fea6d-9a78-e298-5efa-156edfef96cf): copy 235.6 GB/s, sustained FP16 21.6 TFLOP/s
+P3 service-time runs' card: ['GPU-32471e19-e675-c5be-be21-b674ac656981']
+  sensitivity: every S, F x 1.000 -> replayed P95 TTFT 4.78 s (uncalibrated)
+  sensitivity: every S, F x 1.030 -> replayed P95 TTFT 5.24 s (uncalibrated)
+  sensitivity: every S, F x 1.065 -> replayed P95 TTFT 5.77 s (uncalibrated)
+  sensitivity: every S, F x 1.100 -> replayed P95 TTFT 6.15 s (uncalibrated)
+  sensitivity: relaxed replay capacity with every S, F x 1.000 (calibrated) = 0.1360 req/s = 1.36 users
+  sensitivity: relaxed replay capacity with every S, F x 1.067 (calibrated) = 0.1234 req/s = 1.23 users
+
+## Batching simulator: predictions vs measurements (predictions labelled)
+bring-up 20261110T071435-7af9183: measured P95 TTFT 4.24 s, P50 1.67 s; pre-batch-A prediction (on the trace) P95 3.53 s, P50 1.12 s
+bring-up 20261110T071814-7af9183: measured P95 TTFT 4.21 s, P50 1.70 s; pre-batch-A prediction (on the trace) P95 3.53 s, P50 1.12 s
+bring-up 20261110T072154-7af9183: measured P95 TTFT 4.22 s, P50 2.01 s; pre-batch-A prediction (on the trace) P95 3.53 s, P50 1.12 s
+pre-batch-B model: fit to batchbench p4-batchbench/20261110T065224-7af9183 (relative least squares) + server overhead from 126 server batches (+5.11 ms per step, +36.7 ms per prefill)
+p4-o1-dyn16-sweep text-r0.2-n225-s1-ec374b59: measured P95 TTFT [2.9] (median 2.90) vs predicted 2.87 s (-1 %)
+p4-o1-dyn16-sweep text-r0.4-n225-s1-ec374b59: measured P95 TTFT [3.88] (median 3.88) vs predicted 4.15 s (+7 %)
+p4-o1-dyn16-sweep text-r0.6-n225-s1-ec374b59: measured P95 TTFT [4.36, 4.39, 4.32] (median 4.36) vs predicted 4.63 s (+6 %)
+p4-o1-dyn16-sweep text-r0.7-n225-s1-ec374b59: measured P95 TTFT [4.74, 5.26, 5.2] (median 5.20) vs predicted 5.09 s (-2 %)
+p4-o1-dyn16-sweep text-r0.8-n225-s1-ec374b59: measured P95 TTFT [5.94, 5.92, 5.92] (median 5.92) vs predicted 5.66 s (-4 %)
+p4-o1-static16-sweep text-r0.2-n225-s1-ec374b59: measured P95 TTFT [3.91] (median 3.91) vs predicted 4.08 s (+4 %)
+p4-o1-static16-sweep text-r0.3-n225-s1-ec374b59: measured P95 TTFT [4.58, 4.3, 4.21] (median 4.30) vs predicted 4.70 s (+9 %)
+p4-o1-static16-sweep text-r0.35-n225-s1-ec374b59: measured P95 TTFT [5.32, 5.27, 5.25] (median 5.27) vs predicted 5.60 s (+6 %)
+p4-o1-static16-sweep text-r0.4-n225-s1-ec374b59: measured P95 TTFT [5.27] (median 5.27) vs predicted 5.62 s (+7 %)
+p4-o1-dyn16-censored text-r0.05-n70-s1-ec374b59: measured P95 TTFT [1.66, 1.53, 1.68] (median 1.66) vs predicted 1.27 s (-23 %)
+p4-o1-static16-censored text-r0.05-n70-s1-ec374b59: measured P95 TTFT [2.21, 2.22, 2.22] (median 2.22) vs predicted 2.22 s (+0 %)
+
+## Capacity sweeps (relaxed tier) and censored strict tests (AC3)
+p4-o1-dyn16-sweep: capacity 0.6 req/s = 6.0 users, bracket [0.6, 0.7] req/s; 11 runs
+  0.2 req/s: 1 run(s) ['20261110T083355-afff406']; P95 TTFT [2.9]; P95 TPOT [43.2] ms; relaxed [True]; success [1.0]; early-stopped [False]; out tok/s [13.9]; send-lag P99 max 1.21 ms
+  0.4 req/s: 1 run(s) ['20261110T085319-afff406']; P95 TTFT [3.88]; P95 TPOT [47.2] ms; relaxed [True]; success [1.0]; early-stopped [False]; out tok/s [27.7]; send-lag P99 max 1.24 ms
+  0.6 req/s: 3 run(s) ['20261110T090827-afff406', '20261110T094306-afff406', '20261110T094951-afff406']; P95 TTFT [4.36, 4.39, 4.32]; P95 TPOT [51.4, 51.1, 51.4] ms; relaxed [True, True, True]; success [1.0, 1.0, 1.0]; early-stopped [False, False, False]; out tok/s [41.3, 41.3, 41.3]; send-lag P99 max 1.24 ms
+  0.7 req/s: 3 run(s) ['20261110T091512-afff406', '20261110T092102-afff406', '20261110T092653-afff406']; P95 TTFT [4.74, 5.26, 5.2]; P95 TPOT [51.6, 50.9, 50.8] ms; relaxed [True, False, False]; success [1.0, 1.0, 1.0]; early-stopped [False, False, False]; out tok/s [48.1, 48.0, 48.1]; send-lag P99 max 1.24 ms
+  0.8 req/s: 3 run(s) ['20261110T090314-afff406', '20261110T093244-afff406', '20261110T093753-afff406']; P95 TTFT [5.94, 5.92, 5.92]; P95 TPOT [52.0, 52.3, 52.0] ms; relaxed [False, False, False]; success [1.0, 1.0, 1.0]; early-stopped [False, False, False]; out tok/s [54.2, 54.9, 54.2]; send-lag P99 max 1.22 ms
+  highest offered rate that stayed stable (no early stop, success >= 99 %): 0.8 req/s
+p4-o1-static16-sweep: capacity 0.3 req/s = 3.0 users, bracket [0.3, 0.35] req/s; 8 runs
+  0.2 req/s: 1 run(s) ['20261110T112300-afff406']; P95 TTFT [3.91]; P95 TPOT [44.0] ms; relaxed [True]; success [1.0]; early-stopped [False]; out tok/s [13.9]; send-lag P99 max 1.25 ms
+  0.3 req/s: 3 run(s) ['20261110T115223-afff406', '20261110T121646-afff406', '20261110T122951-afff406']; P95 TTFT [4.58, 4.3, 4.21]; P95 TPOT [45.0, 44.9, 44.9] ms; relaxed [True, True, True]; success [1.0, 1.0, 1.0]; early-stopped [False, False, False]; out tok/s [20.8, 20.8, 20.8]; send-lag P99 max 1.23 ms
+  0.35 req/s: 3 run(s) ['20261110T120528-afff406', '20261110T124256-afff406', '20261110T125414-afff406']; P95 TTFT [5.32, 5.27, 5.25]; P95 TPOT [45.5, 45.3, 46.0] ms; relaxed [False, False, False]; success [1.0, 1.0, 1.0]; early-stopped [False, False, False]; out tok/s [24.2, 24.2, 24.3]; send-lag P99 max 1.28 ms
+  0.4 req/s: 1 run(s) ['20261110T114226-afff406']; P95 TTFT [5.27]; P95 TPOT [46.1] ms; relaxed [False]; success [1.0]; early-stopped [False]; out tok/s [27.6]; send-lag P99 max 1.23 ms
+  highest offered rate that stayed stable (no early stop, success >= 99 %): 0.4 req/s
+p4-o1-dyn16-censored: P95 TTFT per run [1.656, 1.53, 1.683] (runs ['20261110T095640-afff406', '20261110T102331-afff406', '20261110T105021-afff406']); median 1.656 s -> '< 0.05 req/s (< 0.5 users), censored'
+p4-o1-static16-censored: P95 TTFT per run [2.209, 2.22, 2.222] (runs ['20261110T130535-afff406', '20261110T133228-afff406', '20261110T135921-afff406']); median 2.220 s -> '< 0.05 req/s (< 0.5 users), censored'
+
+## Comparison: best setting vs baseline (AC3)
+baseline hf_sequential: strict 0.243 users (replay, validated); relaxed 1.36 users (replay, end-to-end check failed); output tok/s at relaxed capacity = lambda x mean n_out = 0.1360 x 69.01 (P3 reference 20261109T184653-9bc91b5) = 9.39 (derived, replay); saturation 1/E[S] = 0.361 req/s
+p4-o1-dyn16-sweep: relaxed 6.0 users = 4.41x baseline; measured output tok/s at capacity [41.3, 41.3, 41.3] (median 41.3) = 4.40x baseline; at capacity n_out mean 70.08 (P3 reference 69.01, SPEC 5.4 +-10 %), cap-hit 0.0 (reference 0.0, +2 points)
+p4-o1-static16-sweep: relaxed 3.0 users = 2.21x baseline; measured output tok/s at capacity [20.8, 20.8, 20.8] (median 20.8) = 2.22x baseline; at capacity n_out mean 70.00 (P3 reference 69.01, SPEC 5.4 +-10 %), cap-hit 0.0 (reference 0.0, +2 points)
+baseline output-length reference 20261109T184653-9bc91b5: n_out mean 69.01, cap-hit 0.0
+
+## Waste and head-of-line blocking (AC4), from the server's batch log
+p4-o1-dyn16-sweep 0.2 req/s (1 runs): batches 199, mean B 1.13, max 3; waste (padding + idle slots) 1.5 % of computed tokens (padding 0.4 %, idle slots 1.1 %); GPU busy 52 % of the serving span; arrivals at a busy GPU 95/202 (47 %): TTFT P95 busy 3.62 s vs P50 idle 0.14 s, median wait for the running batch 1.33 s
+p4-o1-dyn16-sweep 0.4 req/s (1 runs): batches 148, mean B 1.52, max 5; waste (padding + idle slots) 4.9 % of computed tokens (padding 1.3 %, idle slots 3.6 %); GPU busy 84 % of the serving span; arrivals at a busy GPU 168/202 (83 %): TTFT P95 busy 3.98 s vs P50 idle 0.13 s, median wait for the running batch 1.56 s
+p4-o1-dyn16-sweep 0.6 req/s (3 runs): batches 278, mean B 2.43, max 7; waste (padding + idle slots) 9.4 % of computed tokens (padding 2.4 %, idle slots 7.0 %); GPU busy 93 % of the serving span; arrivals at a busy GPU 586/606 (97 %): TTFT P95 busy 4.38 s vs P50 idle 0.13 s, median wait for the running batch 1.74 s
+p4-o1-dyn16-sweep 0.7 req/s (3 runs): batches 233, mean B 2.90, max 9; waste (padding + idle slots) 10.2 % of computed tokens (padding 2.7 %, idle slots 7.5 %); GPU busy 95 % of the serving span; arrivals at a busy GPU 590/606 (97 %): TTFT P95 busy 5.22 s vs P50 idle 0.12 s, median wait for the running batch 2.03 s
+p4-o1-dyn16-sweep 0.8 req/s (3 runs): batches 193, mean B 3.50, max 9; waste (padding + idle slots) 11.1 % of computed tokens (padding 3.0 %, idle slots 8.1 %); GPU busy 97 % of the serving span; arrivals at a busy GPU 599/606 (99 %): TTFT P95 busy 5.96 s vs P50 idle 0.13 s, median wait for the running batch 2.15 s
+p4-o1-static16-sweep 0.2 req/s (1 runs): batches 166, mean B 1.36, max 4; waste (padding + idle slots) 3.6 % of computed tokens (padding 1.0 %, idle slots 2.6 %); GPU busy 46 % of the serving span; arrivals at a busy GPU 91/202 (45 %): TTFT P95 busy 4.61 s vs P50 idle 2.14 s, median wait for the running batch 1.45 s
+p4-o1-static16-sweep 0.3 req/s (3 runs): batches 417, mean B 1.62, max 4; waste (padding + idle slots) 5.3 % of computed tokens (padding 1.4 %, idle slots 3.9 %); GPU busy 61 % of the serving span; arrivals at a busy GPU 326/606 (54 %): TTFT P95 busy 4.85 s vs P50 idle 2.14 s, median wait for the running batch 1.64 s
+p4-o1-static16-sweep 0.35 req/s (3 runs): batches 399, mean B 1.69, max 5; waste (padding + idle slots) 5.6 % of computed tokens (padding 1.5 %, idle slots 4.1 %); GPU busy 69 % of the serving span; arrivals at a busy GPU 399/606 (66 %): TTFT P95 busy 5.70 s vs P50 idle 2.03 s, median wait for the running batch 1.51 s
+p4-o1-static16-sweep 0.4 req/s (1 runs): batches 122, mean B 1.84, max 5; waste (padding + idle slots) 6.6 % of computed tokens (padding 1.8 %, idle slots 4.8 %); GPU busy 75 % of the serving span; arrivals at a busy GPU 146/202 (72 %): TTFT P95 busy 5.58 s vs P50 idle 1.71 s, median wait for the running batch 1.59 s
+p4-o1-dyn16-censored 0.05 req/s (3 runs): batches 210, mean B 1.00, max 1; waste (padding + idle slots) 0.0 % of computed tokens (padding 0.0 %, idle slots 0.0 %); GPU busy 13 % of the serving span; arrivals at a busy GPU 15/150 (10 %): TTFT P95 busy 3.81 s vs P50 idle 0.14 s, median wait for the running batch 2.18 s
+p4-o1-static16-censored 0.05 req/s (3 runs): batches 195, mean B 1.08, max 2; waste (padding + idle slots) 0.7 % of computed tokens (padding 0.2 %, idle slots 0.5 %); GPU busy 12 % of the serving span; arrivals at a busy GPU 27/150 (18 %): TTFT P95 busy 2.22 s vs P50 idle 2.14 s, median wait for the running batch 0.98 s
+
+## Quality vs P3 reference (AC5)
+P3 reference 20261109T184653-9bc91b5: chrF++ 42.92 on 265 samples
+p4-o1-dyn16-sweep: chrF++ difference vs P3 outputs on the same samples, per run: min -0.203, median -0.047, max +0.107; outputs identical to P3 for 2089/2222 requests (94.0 %); n_out mean 70.05; cap-hit max 0.0
+p4-o1-static16-sweep: chrF++ difference vs P3 outputs on the same samples, per run: min -0.037, median +0.030, max +0.060; outputs identical to P3 for 1534/1616 requests (94.9 %); n_out mean 70.01; cap-hit max 0.0
+p4-o1-dyn16-censored: chrF++ difference vs P3 outputs on the same samples, per run: min +0.000, median +0.000, max +0.000; outputs identical to P3 for 150/150 requests (100.0 %); n_out mean 68.78; cap-hit max 0.0
+p4-o1-static16-censored: chrF++ difference vs P3 outputs on the same samples, per run: min +0.000, median +0.000, max +0.000; outputs identical to P3 for 150/150 requests (100.0 %); n_out mean 68.78; cap-hit max 0.0
+p4-o1-bringup: chrF++ difference vs P3 outputs on the same samples, per run: min +0.008, median +0.008, max +0.008; outputs identical to P3 for 147/150 requests (98.0 %); n_out mean 68.66; cap-hit max 0.0
+p4-baseline-validation-relaxed: chrF++ difference vs P3 outputs on the same samples, per run: min +0.000, median +0.000, max +0.000; outputs identical to P3 for 100/100 requests (100.0 %); n_out mean 67.61; cap-hit max 0.0
+
+## Profiled runs (AC6): per-step GPU breakdown (hta/step_breakdown.csv), dynamic(16, 0 ms) at 1 req/s
+20261110T111715-afff406: HTA window idle 39.91 % (host wait 94 % of idle); profiled P95 TPOT 247 ms (profiler overhead: never a latency point)
+20261110T111906-afff406: HTA window idle 43.88 % (host wait 95 % of idle); profiled P95 TPOT 192 ms (profiler overhead: never a latency point)
+20261110T112102-afff406: HTA window idle 41.6 % (host wait 95 % of idle); profiled P95 TPOT 180 ms (profiler overhead: never a latency point)
+kind, B | steps | GPU span | kernels busy | gemm | attn | copy | cat | other | idle (all ms, medians) | kernels/step
+decode B=2 | 7 | 65.7 | 33.7 | 27.7 | 1.1 | 2.0 | 0.7 | 2.3 | 32.4 | 1376
+decode B=4 | 35 | 64.5 | 38.2 | 27.8 | 2.7 | 3.9 | 1.4 | 2.3 | 26.2 | 1404
+decode B=5 | 43 | 67.1 | 39.6 | 27.9 | 2.9 | 4.7 | 1.8 | 2.4 | 27.9 | 1404
+decode B=6 | 38 | 64.0 | 40.8 | 28.1 | 3.1 | 5.3 | 2.0 | 2.5 | 23.2 | 1404.0
+prefill B=2 | 1 | 218.1 | 213.7 | 165.5 | 9.2 | 9.2 | 4.3 | 25.4 | 4.4 | 1378
+decode: attention-path kernels (attn + copy + cat) grow 1.66 ms per added sequence (LSQ over B [2, 4, 5, 6]); GEMM stays 27.7-28.1 ms (weight-read roofline 27.3 ms on the batchbench card, a prediction)
+per sequence at the sweeps' median context 279 tokens: KV cache 32.0 MB; eager-path traffic estimate (cat 2x + GQA expansion 1+3x + attention reads 3x = 9x) 288 MB -> 1.22 ms at 235.4 GB/s (prediction) vs 1.66 ms measured
+unprofiled server decode step (median of per-batch medians, sweep runs) vs profiled kernel busy at the same B:
+  B=1: 38.5 ms over 1050 batches
+  B=2: 39.1 ms over 569 batches; kernels busy 33.7 ms -> GPU idle inside the step ~5.4 ms (inference)
+  B=3: 41.2 ms over 278 batches
+  B=4: 44.1 ms over 130 batches; kernels busy 38.2 ms -> GPU idle inside the step ~5.9 ms (inference)
+  B=5: 46.5 ms over 73 batches; kernels busy 39.6 ms -> GPU idle inside the step ~7.0 ms (inference)
+  B=6: 48.8 ms over 29 batches; kernels busy 40.8 ms -> GPU idle inside the step ~8.0 ms (inference)
+  B=7: 51.7 ms over 20 batches
+  B=9: 59.9 ms over 6 batches

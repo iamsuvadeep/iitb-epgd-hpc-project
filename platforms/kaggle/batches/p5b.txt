@@ -1,0 +1,60 @@
+# needs-vllm
+# P5 session 2 (Kaggle, GPU T4 x1, ONE session, ONE card): FP16 prefix off vs on, FP16 vs INT4-AWQ, chunked-prefill ablation, and the HF baseline
+# on the same card (SPEC 7.2 v1.5: every single-change pair shares a card). New load generator: aiohttp + `loadgen.workers: 2`
+# (session 1 showed httpx hitting the send-lag limit at 16 req/s, docs/notes/P5-engine-quant.md section 7).
+# Predicted ~7.5 GPU-h (a prediction, section 8 of the note); ordered by importance: the optional lines at the end are the ones to lose
+# if the session must stop early. One command per line.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+# the INT4 checkpoint downloads before the first timed server start
+!python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+roofs --exp-id p5b-roofs --phase 5
+# INT4 bring-up (diagnostic): the awq kernel lines, KV blocks, weight memory, served decoding
+run --config configs/experiments/p5/p5b-int4pc-bringup.yaml
+# batch-1 service-time runs: the FP16 + prefix-cache vs INT4 pair adjacent
+run --config configs/experiments/p5/p5b-fp16pc-svc.yaml
+run --config configs/experiments/p5/p5b-int4pc-svc.yaml
+# saturation throughput: every configuration, adjacent
+run --config configs/experiments/p5/p5b-fp16-sat.yaml
+run --config configs/experiments/p5/p5b-fp16pc-sat.yaml
+run --config configs/experiments/p5/p5b-int4pc-sat.yaml
+run --config configs/experiments/p5/p5b-fp16pc-chk-sat.yaml
+# capacity sweeps: strict tier then relaxed tier; pairs (prefix off/on, FP16/INT4) adjacent
+sweep --config configs/experiments/p5/p5b-fp16-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5b-fp16pc-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5b-int4pc-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5b-fp16pc-chk-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5b-fp16-sweep-relaxed.yaml
+sweep --config configs/experiments/p5/p5b-fp16pc-sweep-relaxed.yaml
+sweep --config configs/experiments/p5/p5b-int4pc-sweep-relaxed.yaml
+sweep --config configs/experiments/p5/p5b-fp16pc-chk-sweep-relaxed.yaml
+# P5-AC4: profiled runs (evidence only)
+run --config configs/experiments/p5/p5b-fp16pc-profile.yaml
+run --config configs/experiments/p5/p5b-int4pc-profile.yaml
+# the baseline on THIS card: batch-1 service-time runs (~0.7 h)
+run --config configs/experiments/p5/p5b-hf-svc.yaml
+# optional, last: chunked prefill WITHOUT prefix caching
+run --config configs/experiments/p5/p5b-fp16-chk-sat.yaml
+sweep --config configs/experiments/p5/p5b-fp16-chk-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5b-fp16-chk-sweep-relaxed.yaml
+roofs --exp-id p5b-roofs --phase 5
+analyze p5b-int4pc-bringup
+analyze p5b-fp16pc-svc
+analyze p5b-int4pc-svc
+analyze p5b-fp16-sat
+analyze p5b-fp16pc-sat
+analyze p5b-int4pc-sat
+analyze p5b-fp16pc-chk-sat
+analyze p5b-fp16-sweep-strict
+analyze p5b-fp16pc-sweep-strict
+analyze p5b-int4pc-sweep-strict
+analyze p5b-fp16pc-chk-sweep-strict
+analyze p5b-fp16-sweep-relaxed
+analyze p5b-fp16pc-sweep-relaxed
+analyze p5b-int4pc-sweep-relaxed
+analyze p5b-fp16pc-chk-sweep-relaxed
+analyze p5b-fp16pc-profile
+analyze p5b-int4pc-profile
+analyze p5b-hf-svc
+analyze p5b-fp16-chk-sat
+analyze p5b-fp16-chk-sweep-strict
+analyze p5b-fp16-chk-sweep-relaxed

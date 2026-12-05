@@ -1,0 +1,9 @@
+# P3 batch B (Kaggle, GPU T4 x1). Predicted ~1.7 GPU-h (a prediction: setup ~0.15 h, run ~1.45 h, probe ~0.05 h).
+# The replay itself is re-run on the Mac after the merge (pure computation on results/; avoids a replay.json conflict).
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+# second-session roofs: session-to-session spread of the T4 roofs
+roofs --exp-id p3-roofs
+run --config configs/experiments/p3/p3-baseline-validation.yaml
+analyze p3-baseline-validation
+# vLLM probe, retried with transformers pinned below 5 (batch A: transformers 5.x broke vLLM 0.7.3's tokenizer)
+!bash platforms/kaggle/vllm_probe.sh

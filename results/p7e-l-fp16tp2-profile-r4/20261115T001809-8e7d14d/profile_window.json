@@ -1,0 +1,20 @@
+{
+  "mode": "bracket_load",
+  "base": "http://127.0.0.1:8171",
+  "error": "trace export: 0 of 2 trace files settled within 1200 s",
+  "start_sent_unix": 1794702022.6697416,
+  "start_ack_unix": 1794702022.6803026,
+  "start_ack_perf_ns": 16533086307565,
+  "stop_sent_unix": 1794702040.5830739,
+  "stop_sent_perf_ns": 16550989079113,
+  "stop_ack_unix": 1794702040.59435,
+  "export": {
+    "n_expected": 2,
+    "complete": false,
+    "files": [],
+    "sizes": {},
+    "wait_s": 1252.076309076001,
+    "error": "trace export: 0 of 2 trace files settled within 1200 s"
+  },
+  "rule": "bracket_load: /start_profile before the first request, /stop_profile after the last response; the engine is idle at both edges (P7: TP=2 deadlocked mid-step)"
+}

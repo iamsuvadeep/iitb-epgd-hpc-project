@@ -1,0 +1,596 @@
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2119.41it/s]
+vllm command: /kaggle/working/capstone-llm-serving/.venv-vllm/bin/python -u -m vllm.entrypoints.openai.api_server --model meta-llama/Llama-3.1-8B-Instruct --served-model-name meta-llama/Llama-3.1-8B-Instruct --dtype float16 --host 127.0.0.1 --port 8171 --max-model-len 2048 --max-num-seqs 256 --gpu-memory-utilization 0.9 --seed 0 --enable-prefix-caching --override-generation-config {"min_p": 0.0, "repetition_penalty": 1.0, "temperature": 0.0, "top_k": -1, "top_p": 1.0} --disable-log-requests --uvicorn-log-level warning --revision 0e9e39f249a16976918f6564b8830bc894c89659 --tokenizer-revision 0e9e39f249a16976918f6564b8830bc894c89659 --enable-chunked-prefill=true --max-num-batched-tokens 512 --tensor-parallel-size 2 --chat-template /kaggle/working/capstone-llm-serving/data/vllm/chat_template-c68cf9ced704.jinja
+vllm pinned chat template: chat_template-c68cf9ced704.jinja (chat_template_kwargs {'date_string': '26 Jul 2024'})
+INFO 11-13 07:53:43 __init__.py:207] Automatically detected platform cuda.
+INFO 11-13 07:53:43 api_server.py:912] vLLM API server version 0.7.3
+INFO 11-13 07:53:43 api_server.py:913] args: Namespace(host='127.0.0.1', port=8171, uvicorn_log_level='warning', allow_credentials=False, allowed_origins=['*'], allowed_methods=['*'], allowed_headers=['*'], api_key=None, lora_modules=None, prompt_adapters=None, chat_template='/kaggle/working/capstone-llm-serving/data/vllm/chat_template-c68cf9ced704.jinja', chat_template_content_format='auto', response_role='assistant', ssl_keyfile=None, ssl_certfile=None, ssl_ca_certs=None, ssl_cert_reqs=0, root_path=None, middleware=[], return_tokens_as_token_ids=False, disable_frontend_multiprocessing=False, enable_request_id_headers=False, enable_auto_tool_choice=False, enable_reasoning=False, reasoning_parser=None, tool_call_parser=None, tool_parser_plugin='', model='meta-llama/Llama-3.1-8B-Instruct', task='auto', tokenizer=None, skip_tokenizer_init=False, revision='0e9e39f249a16976918f6564b8830bc894c89659', code_revision=None, tokenizer_revision='0e9e39f249a16976918f6564b8830bc894c89659', tokenizer_mode='auto', trust_remote_code=False, allowed_local_media_path=None, download_dir=None, load_format='auto', config_format=<ConfigFormat.AUTO: 'auto'>, dtype='float16', kv_cache_dtype='auto', max_model_len=2048, guided_decoding_backend='xgrammar', logits_processor_pattern=None, model_impl='auto', distributed_executor_backend=None, pipeline_parallel_size=1, tensor_parallel_size=2, max_parallel_loading_workers=None, ray_workers_use_nsight=False, block_size=None, enable_prefix_caching=True, disable_sliding_window=False, use_v2_block_manager=True, num_lookahead_slots=0, seed=0, swap_space=4, cpu_offload_gb=0, gpu_memory_utilization=0.9, num_gpu_blocks_override=None, max_num_batched_tokens=512, max_num_partial_prefills=1, max_long_partial_prefills=1, long_prefill_token_threshold=0, max_num_seqs=256, max_logprobs=20, disable_log_stats=False, quantization=None, rope_scaling=None, rope_theta=None, hf_overrides=None, enforce_eager=False, max_seq_len_to_capture=8192, disable_custom_all_reduce=False, tokenizer_pool_size=0, tokenizer_pool_type='ray', tokenizer_pool_extra_config=None, limit_mm_per_prompt=None, mm_processor_kwargs=None, disable_mm_preprocessor_cache=False, enable_lora=False, enable_lora_bias=False, max_loras=1, max_lora_rank=16, lora_extra_vocab_size=256, lora_dtype='auto', long_lora_scaling_factors=None, max_cpu_loras=None, fully_sharded_loras=False, enable_prompt_adapter=False, max_prompt_adapters=1, max_prompt_adapter_token=0, device='auto', num_scheduler_steps=1, multi_step_stream_outputs=True, scheduler_delay_factor=0.0, enable_chunked_prefill=True, speculative_model=None, speculative_model_quantization=None, num_speculative_tokens=None, speculative_disable_mqa_scorer=False, speculative_draft_tensor_parallel_size=None, speculative_max_model_len=None, speculative_disable_by_batch_size=None, ngram_prompt_lookup_max=None, ngram_prompt_lookup_min=None, spec_decoding_acceptance_method='rejection_sampler', typical_acceptance_sampler_posterior_threshold=None, typical_acceptance_sampler_posterior_alpha=None, disable_logprobs_during_spec_decoding=None, model_loader_extra_config=None, ignore_patterns=[], preemption_mode=None, served_model_name=['meta-llama/Llama-3.1-8B-Instruct'], qlora_adapter_name_or_path=None, otlp_traces_endpoint=None, collect_detailed_traces=None, disable_async_output_proc=False, scheduling_policy='fcfs', scheduler_cls='vllm.core.scheduler.Scheduler', override_neuron_config=None, override_pooler_config=None, compilation_config=None, kv_transfer_config=None, worker_cls='auto', generation_config=None, override_generation_config={'min_p': 0.0, 'repetition_penalty': 1.0, 'temperature': 0.0, 'top_k': -1, 'top_p': 1.0}, enable_sleep_mode=False, calculate_kv_scales=False, additional_config=None, disable_log_requests=True, max_log_len=None, disable_fastapi_docs=False, enable_prompt_tokens_details=False)
+INFO 11-13 07:53:43 api_server.py:209] Started engine process with PID 7585
+WARNING 11-13 07:53:43 config.py:2448] Casting torch.bfloat16 to torch.float16.
+INFO 11-13 07:53:48 __init__.py:207] Automatically detected platform cuda.
+WARNING 11-13 07:53:49 config.py:2448] Casting torch.bfloat16 to torch.float16.
+INFO 11-13 07:53:50 config.py:549] This model supports multiple tasks: {'classify', 'embed', 'score', 'generate', 'reward'}. Defaulting to 'generate'.
+INFO 11-13 07:53:50 config.py:1382] Defaulting to use mp for distributed inference
+INFO 11-13 07:53:50 config.py:1555] Chunked prefill is enabled with max_num_batched_tokens=512.
+INFO 11-13 07:53:56 config.py:549] This model supports multiple tasks: {'generate', 'classify', 'reward', 'embed', 'score'}. Defaulting to 'generate'.
+INFO 11-13 07:53:56 config.py:1382] Defaulting to use mp for distributed inference
+INFO 11-13 07:53:56 config.py:1555] Chunked prefill is enabled with max_num_batched_tokens=512.
+INFO 11-13 07:53:56 llm_engine.py:234] Initializing a V0 LLM engine (v0.7.3) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=0e9e39f249a16976918f6564b8830bc894c89659, override_neuron_config=None, tokenizer_revision=0e9e39f249a16976918f6564b8830bc894c89659, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=meta-llama/Llama-3.1-8B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":256}, use_cached_outputs=True, 
+WARNING 11-13 07:53:56 multiproc_worker_utils.py:300] Reducing Torch parallelism from 2 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 11-13 07:53:56 custom_cache_manager.py:19] Setting Triton cache manager to: vllm.triton_utils.custom_cache_manager:CustomCacheManager
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:56 multiproc_worker_utils.py:229] Worker ready; awaiting tasks
+INFO 11-13 07:53:57 cuda.py:178] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 11-13 07:53:57 cuda.py:226] Using XFormers backend.
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:57 cuda.py:178] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:57 cuda.py:226] Using XFormers backend.
+INFO 11-13 07:53:59 utils.py:916] Found nccl from library libnccl.so.2
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:59 utils.py:916] Found nccl from library libnccl.so.2
+INFO 11-13 07:53:59 pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:59 pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:59 custom_all_reduce_utils.py:244] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json
+INFO 11-13 07:53:59 custom_all_reduce_utils.py:244] reading GPU P2P access cache from /root/.cache/vllm/gpu_p2p_access_cache_for_0,1.json
+INFO 11-13 07:53:59 shm_broadcast.py:258] vLLM message queue communication handle: Handle(connect_ip='127.0.0.1', local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_649d649f'), local_subscribe_port=48151, remote_subscribe_port=None)
+INFO 11-13 07:53:59 model_runner.py:1110] Starting to load model meta-llama/Llama-3.1-8B-Instruct...
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:53:59 model_runner.py:1110] Starting to load model meta-llama/Llama-3.1-8B-Instruct...
+INFO 11-13 07:54:00 weight_utils.py:254] Using model weights format ['*.safetensors']
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:54:00 weight_utils.py:254] Using model weights format ['*.safetensors']
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:04<00:14,  4.72s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:24<00:27, 13.72s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:41<00:15, 15.18s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:59<00:00, 16.38s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:59<00:00, 14.97s/it]
+
+INFO 11-13 07:55:00 model_runner.py:1115] Loading model weights took 7.5123 GB
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:00 model_runner.py:1115] Loading model weights took 7.5123 GB
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:05 worker.py:267] Memory profiling takes 5.11 seconds
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:05 worker.py:267] the current vLLM instance can use total_gpu_memory (14.56GiB) x gpu_memory_utilization (0.90) = 13.11GiB
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:05 worker.py:267] model weights take 7.51GiB; non_torch_memory takes 0.12GiB; PyTorch activation peak memory takes 0.05GiB; the rest of the memory reserved for KV Cache is 5.43GiB.
+INFO 11-13 07:55:05 worker.py:267] Memory profiling takes 5.19 seconds
+INFO 11-13 07:55:05 worker.py:267] the current vLLM instance can use total_gpu_memory (14.56GiB) x gpu_memory_utilization (0.90) = 13.11GiB
+INFO 11-13 07:55:05 worker.py:267] model weights take 7.51GiB; non_torch_memory takes 0.12GiB; PyTorch activation peak memory takes 1.18GiB; the rest of the memory reserved for KV Cache is 4.30GiB.
+INFO 11-13 07:55:05 executor_base.py:111] # cuda blocks: 4400, # CPU blocks: 4096
+INFO 11-13 07:55:05 executor_base.py:116] Maximum concurrency for 2048 tokens per request: 34.38x
+INFO 11-13 07:55:09 model_runner.py:1434] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+Capturing CUDA graph shapes:   0%|          | 0/35 [00:00<?, ?it/s][1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:09 model_runner.py:1434] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+Capturing CUDA graph shapes:   3%|▎         | 1/35 [00:00<00:30,  1.10it/s]Capturing CUDA graph shapes:   6%|▌         | 2/35 [00:02<00:34,  1.04s/it]Capturing CUDA graph shapes:   9%|▊         | 3/35 [00:03<00:33,  1.04s/it]Capturing CUDA graph shapes:  11%|█▏        | 4/35 [00:03<00:27,  1.12it/s]Capturing CUDA graph shapes:  14%|█▍        | 5/35 [00:04<00:24,  1.23it/s]Capturing CUDA graph shapes:  17%|█▋        | 6/35 [00:05<00:22,  1.31it/s]Capturing CUDA graph shapes:  20%|██        | 7/35 [00:05<00:20,  1.36it/s]Capturing CUDA graph shapes:  23%|██▎       | 8/35 [00:06<00:19,  1.39it/s]Capturing CUDA graph shapes:  26%|██▌       | 9/35 [00:07<00:18,  1.44it/s]Capturing CUDA graph shapes:  29%|██▊       | 10/35 [00:07<00:17,  1.46it/s]Capturing CUDA graph shapes:  31%|███▏      | 11/35 [00:08<00:16,  1.46it/s]Capturing CUDA graph shapes:  34%|███▍      | 12/35 [00:09<00:15,  1.48it/s]Capturing CUDA graph shapes:  37%|███▋      | 13/35 [00:09<00:14,  1.49it/s]Capturing CUDA graph shapes:  40%|████      | 14/35 [00:10<00:14,  1.49it/s]Capturing CUDA graph shapes:  43%|████▎     | 15/35 [00:11<00:13,  1.50it/s]Capturing CUDA graph shapes:  46%|████▌     | 16/35 [00:11<00:12,  1.51it/s]Capturing CUDA graph shapes:  49%|████▊     | 17/35 [00:12<00:11,  1.54it/s]Capturing CUDA graph shapes:  51%|█████▏    | 18/35 [00:12<00:10,  1.56it/s]Capturing CUDA graph shapes:  54%|█████▍    | 19/35 [00:13<00:10,  1.58it/s]Capturing CUDA graph shapes:  57%|█████▋    | 20/35 [00:14<00:09,  1.60it/s]Capturing CUDA graph shapes:  60%|██████    | 21/35 [00:14<00:08,  1.59it/s]Capturing CUDA graph shapes:  63%|██████▎   | 22/35 [00:15<00:08,  1.60it/s]Capturing CUDA graph shapes:  66%|██████▌   | 23/35 [00:16<00:07,  1.61it/s]Capturing CUDA graph shapes:  69%|██████▊   | 24/35 [00:16<00:06,  1.61it/s]Capturing CUDA graph shapes:  71%|███████▏  | 25/35 [00:17<00:06,  1.62it/s]Capturing CUDA graph shapes:  74%|███████▍  | 26/35 [00:17<00:05,  1.62it/s]Capturing CUDA graph shapes:  77%|███████▋  | 27/35 [00:18<00:04,  1.60it/s]Capturing CUDA graph shapes:  80%|████████  | 28/35 [00:19<00:04,  1.61it/s]Capturing CUDA graph shapes:  83%|████████▎ | 29/35 [00:19<00:03,  1.56it/s]Capturing CUDA graph shapes:  86%|████████▌ | 30/35 [00:20<00:03,  1.58it/s]Capturing CUDA graph shapes:  89%|████████▊ | 31/35 [00:21<00:02,  1.61it/s]Capturing CUDA graph shapes:  91%|█████████▏| 32/35 [00:21<00:01,  1.62it/s]Capturing CUDA graph shapes:  94%|█████████▍| 33/35 [00:22<00:01,  1.63it/s]Capturing CUDA graph shapes:  97%|█████████▋| 34/35 [00:22<00:00,  1.63it/s]Capturing CUDA graph shapes: 100%|██████████| 35/35 [00:23<00:00,  1.32it/s]Capturing CUDA graph shapes: 100%|██████████| 35/35 [00:23<00:00,  1.46it/s]
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:33 custom_all_reduce.py:226] Registering 2275 cuda graph addresses
+INFO 11-13 07:55:33 custom_all_reduce.py:226] Registering 2275 cuda graph addresses
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 07:55:33 model_runner.py:1562] Graph capturing finished in 24 secs, took 0.21 GiB
+INFO 11-13 07:55:33 model_runner.py:1562] Graph capturing finished in 24 secs, took 0.21 GiB
+INFO 11-13 07:55:33 llm_engine.py:436] init engine (profile, create kv cache, warmup model) took 32.97 seconds
+INFO 11-13 07:55:33 api_server.py:820] Using supplied chat template:
+INFO 11-13 07:55:33 api_server.py:820] {%- set date_string = "26 Jul 2024" %}{{- bos_token }}
+INFO 11-13 07:55:33 api_server.py:820] {%- if custom_tools is defined %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set tools = custom_tools %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {%- if not tools_in_user_message is defined %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set tools_in_user_message = true %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {%- if not date_string is defined %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set date_string = "26 Jul 2024" %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {%- if not tools is defined %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set tools = none %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] 
+INFO 11-13 07:55:33 api_server.py:820] {#- This block extracts the system message, so we can slot it into the right place. #}
+INFO 11-13 07:55:33 api_server.py:820] {%- if messages[0]['role'] == 'system' %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set system_message = messages[0]['content']|trim %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set messages = messages[1:] %}
+INFO 11-13 07:55:33 api_server.py:820] {%- else %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- set system_message = "" %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] 
+INFO 11-13 07:55:33 api_server.py:820] {#- System message + builtin tools #}
+INFO 11-13 07:55:33 api_server.py:820] {{- "<|start_header_id|>system<|end_header_id|>\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820] {%- if builtin_tools is defined or tools is not none %}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "Environment: ipython\n" }}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {%- if builtin_tools is defined %}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "Tools: " + builtin_tools | reject('equalto', 'code_interpreter') | join(", ") + "\n\n"}}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {{- "Cutting Knowledge Date: December 2023\n" }}
+INFO 11-13 07:55:33 api_server.py:820] {{- "Today Date: " + date_string + "\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820] {%- if tools is not none and not tools_in_user_message %}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "You have access to the following functions. To call a function, please respond with JSON for a function call." }}
+INFO 11-13 07:55:33 api_server.py:820]     {{- 'Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.' }}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "Do not use variables.\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820]     {%- for t in tools %}
+INFO 11-13 07:55:33 api_server.py:820]         {{- t | tojson(indent=4) }}
+INFO 11-13 07:55:33 api_server.py:820]         {{- "\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820]     {%- endfor %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {{- system_message }}
+INFO 11-13 07:55:33 api_server.py:820] {{- "<|eot_id|>" }}
+INFO 11-13 07:55:33 api_server.py:820] 
+INFO 11-13 07:55:33 api_server.py:820] {#- Custom tools are passed in a user message with some extra guidance #}
+INFO 11-13 07:55:33 api_server.py:820] {%- if tools_in_user_message and not tools is none %}
+INFO 11-13 07:55:33 api_server.py:820]     {#- Extract the first user message so we can plug it in here #}
+INFO 11-13 07:55:33 api_server.py:820]     {%- if messages | length != 0 %}
+INFO 11-13 07:55:33 api_server.py:820]         {%- set first_user_message = messages[0]['content']|trim %}
+INFO 11-13 07:55:33 api_server.py:820]         {%- set messages = messages[1:] %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- else %}
+INFO 11-13 07:55:33 api_server.py:820]         {{- raise_exception("Cannot put tools in the first user message when there's no first user message!") }}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820]     {{- '<|start_header_id|>user<|end_header_id|>\n\n' -}}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "Given the following functions, please respond with a JSON for a function call " }}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "with its proper arguments that best answers the given prompt.\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820]     {{- 'Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.' }}
+INFO 11-13 07:55:33 api_server.py:820]     {{- "Do not use variables.\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820]     {%- for t in tools %}
+INFO 11-13 07:55:33 api_server.py:820]         {{- t | tojson(indent=4) }}
+INFO 11-13 07:55:33 api_server.py:820]         {{- "\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820]     {%- endfor %}
+INFO 11-13 07:55:33 api_server.py:820]     {{- first_user_message + "<|eot_id|>"}}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] 
+INFO 11-13 07:55:33 api_server.py:820] {%- for message in messages %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}
+INFO 11-13 07:55:33 api_server.py:820]         {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' }}
+INFO 11-13 07:55:33 api_server.py:820]     {%- elif 'tool_calls' in message %}
+INFO 11-13 07:55:33 api_server.py:820]         {%- if not message.tool_calls|length == 1 %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- raise_exception("This model only supports single tool-calls at once!") }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820]         {%- set tool_call = message.tool_calls[0].function %}
+INFO 11-13 07:55:33 api_server.py:820]         {%- if builtin_tools is defined and tool_call.name in builtin_tools %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- '<|start_header_id|>assistant<|end_header_id|>\n\n' -}}
+INFO 11-13 07:55:33 api_server.py:820]             {{- "<|python_tag|>" + tool_call.name + ".call(" }}
+INFO 11-13 07:55:33 api_server.py:820]             {%- for arg_name, arg_val in tool_call.arguments | items %}
+INFO 11-13 07:55:33 api_server.py:820]                 {{- arg_name + '="' + arg_val + '"' }}
+INFO 11-13 07:55:33 api_server.py:820]                 {%- if not loop.last %}
+INFO 11-13 07:55:33 api_server.py:820]                     {{- ", " }}
+INFO 11-13 07:55:33 api_server.py:820]                 {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820]                 {%- endfor %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- ")" }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- else  %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- '<|start_header_id|>assistant<|end_header_id|>\n\n' -}}
+INFO 11-13 07:55:33 api_server.py:820]             {{- '{"name": "' + tool_call.name + '", ' }}
+INFO 11-13 07:55:33 api_server.py:820]             {{- '"parameters": ' }}
+INFO 11-13 07:55:33 api_server.py:820]             {{- tool_call.arguments | tojson }}
+INFO 11-13 07:55:33 api_server.py:820]             {{- "}" }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820]         {%- if builtin_tools is defined %}
+INFO 11-13 07:55:33 api_server.py:820]             {#- This means we're in ipython mode #}
+INFO 11-13 07:55:33 api_server.py:820]             {{- "<|eom_id|>" }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- else %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- "<|eot_id|>" }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820]     {%- elif message.role == "tool" or message.role == "ipython" %}
+INFO 11-13 07:55:33 api_server.py:820]         {{- "<|start_header_id|>ipython<|end_header_id|>\n\n" }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- if message.content is mapping or message.content is iterable %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- message.content | tojson }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- else %}
+INFO 11-13 07:55:33 api_server.py:820]             {{- message.content }}
+INFO 11-13 07:55:33 api_server.py:820]         {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820]         {{- "<|eot_id|>" }}
+INFO 11-13 07:55:33 api_server.py:820]     {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] {%- endfor %}
+INFO 11-13 07:55:33 api_server.py:820] {%- if add_generation_prompt %}
+INFO 11-13 07:55:33 api_server.py:820]     {{- '<|start_header_id|>assistant<|end_header_id|>\n\n' }}
+INFO 11-13 07:55:33 api_server.py:820] {%- endif %}
+INFO 11-13 07:55:33 api_server.py:820] 
+INFO 11-13 07:55:33 serving_chat.py:111] Overwriting default chat sampling param with: {'repetition_penalty': 1.0, 'temperature': 0.0, 'top_k': -1, 'top_p': 1.0, 'min_p': 0.0}
+INFO 11-13 07:55:33 serving_completion.py:56] Overwriting default completion sampling param with: {'repetition_penalty': 1.0, 'temperature': 0.0, 'top_k': -1, 'top_p': 1.0, 'min_p': 0.0}
+INFO 11-13 07:55:33 api_server.py:958] Starting vLLM API server on http://127.0.0.1:8171
+INFO 11-13 07:55:33 launcher.py:23] Available routes are:
+INFO 11-13 07:55:33 launcher.py:31] Route: /openapi.json, Methods: HEAD, GET
+INFO 11-13 07:55:33 launcher.py:31] Route: /docs, Methods: HEAD, GET
+INFO 11-13 07:55:33 launcher.py:31] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+INFO 11-13 07:55:33 launcher.py:31] Route: /redoc, Methods: HEAD, GET
+INFO 11-13 07:55:34 chat_utils.py:332] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INFO 11-13 07:55:38 metrics.py:455] Avg prompt throughput: 44.1 tokens/s, Avg generation throughput: 4.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:55:38 metrics.py:471] Prefix cache hit rate: GPU: 0.00%, CPU: 0.00%
+INFO 11-13 07:55:43 metrics.py:455] Avg prompt throughput: 90.6 tokens/s, Avg generation throughput: 15.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:55:43 metrics.py:471] Prefix cache hit rate: GPU: 58.54%, CPU: 0.00%
+INFO 11-13 07:55:48 metrics.py:455] Avg prompt throughput: 45.8 tokens/s, Avg generation throughput: 11.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:55:48 metrics.py:471] Prefix cache hit rate: GPU: 65.45%, CPU: 0.00%
+INFO 11-13 07:55:53 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 9.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:55:53 metrics.py:471] Prefix cache hit rate: GPU: 65.45%, CPU: 0.00%
+INFO 11-13 07:55:58 metrics.py:455] Avg prompt throughput: 92.4 tokens/s, Avg generation throughput: 9.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:55:58 metrics.py:471] Prefix cache hit rate: GPU: 72.29%, CPU: 0.00%
+INFO 11-13 07:56:03 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:03 metrics.py:471] Prefix cache hit rate: GPU: 72.29%, CPU: 0.00%
+INFO 11-13 07:56:08 metrics.py:455] Avg prompt throughput: 46.8 tokens/s, Avg generation throughput: 9.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:08 metrics.py:471] Prefix cache hit rate: GPU: 74.23%, CPU: 0.00%
+INFO 11-13 07:56:13 metrics.py:455] Avg prompt throughput: 46.5 tokens/s, Avg generation throughput: 10.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:13 metrics.py:471] Prefix cache hit rate: GPU: 75.68%, CPU: 0.00%
+INFO 11-13 07:56:18 metrics.py:455] Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 15.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:18 metrics.py:471] Prefix cache hit rate: GPU: 76.80%, CPU: 0.00%
+INFO 11-13 07:56:23 metrics.py:455] Avg prompt throughput: 47.2 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:23 metrics.py:471] Prefix cache hit rate: GPU: 77.70%, CPU: 0.00%
+INFO 11-13 07:56:28 metrics.py:455] Avg prompt throughput: 47.4 tokens/s, Avg generation throughput: 22.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:28 metrics.py:471] Prefix cache hit rate: GPU: 78.43%, CPU: 0.00%
+INFO 11-13 07:56:34 metrics.py:455] Avg prompt throughput: 92.3 tokens/s, Avg generation throughput: 24.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:34 metrics.py:471] Prefix cache hit rate: GPU: 79.56%, CPU: 0.00%
+INFO 11-13 07:56:39 metrics.py:455] Avg prompt throughput: 46.0 tokens/s, Avg generation throughput: 24.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:39 metrics.py:471] Prefix cache hit rate: GPU: 80.00%, CPU: 0.00%
+INFO 11-13 07:56:44 metrics.py:455] Avg prompt throughput: 51.4 tokens/s, Avg generation throughput: 24.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:44 metrics.py:471] Prefix cache hit rate: GPU: 79.62%, CPU: 0.00%
+INFO 11-13 07:56:49 metrics.py:455] Avg prompt throughput: 92.0 tokens/s, Avg generation throughput: 24.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:49 metrics.py:471] Prefix cache hit rate: GPU: 80.33%, CPU: 0.00%
+INFO 11-13 07:56:54 metrics.py:455] Avg prompt throughput: 49.0 tokens/s, Avg generation throughput: 15.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:54 metrics.py:471] Prefix cache hit rate: GPU: 80.31%, CPU: 0.00%
+INFO 11-13 07:56:59 metrics.py:455] Avg prompt throughput: 95.9 tokens/s, Avg generation throughput: 24.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:56:59 metrics.py:471] Prefix cache hit rate: GPU: 80.57%, CPU: 0.00%
+INFO 11-13 07:57:04 metrics.py:455] Avg prompt throughput: 45.0 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:04 metrics.py:471] Prefix cache hit rate: GPU: 80.81%, CPU: 0.00%
+INFO 11-13 07:57:09 metrics.py:455] Avg prompt throughput: 92.0 tokens/s, Avg generation throughput: 20.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:09 metrics.py:471] Prefix cache hit rate: GPU: 81.23%, CPU: 0.00%
+INFO 11-13 07:57:14 metrics.py:455] Avg prompt throughput: 92.3 tokens/s, Avg generation throughput: 15.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:14 metrics.py:471] Prefix cache hit rate: GPU: 81.59%, CPU: 0.00%
+INFO 11-13 07:57:19 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 13.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:19 metrics.py:471] Prefix cache hit rate: GPU: 81.59%, CPU: 0.00%
+INFO 11-13 07:57:24 metrics.py:455] Avg prompt throughput: 53.7 tokens/s, Avg generation throughput: 11.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:24 metrics.py:471] Prefix cache hit rate: GPU: 81.30%, CPU: 0.00%
+INFO 11-13 07:57:29 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 9.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:29 metrics.py:471] Prefix cache hit rate: GPU: 81.30%, CPU: 0.00%
+INFO 11-13 07:57:34 metrics.py:455] Avg prompt throughput: 43.3 tokens/s, Avg generation throughput: 14.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:34 metrics.py:471] Prefix cache hit rate: GPU: 81.68%, CPU: 0.00%
+INFO 11-13 07:57:39 metrics.py:455] Avg prompt throughput: 94.3 tokens/s, Avg generation throughput: 17.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:39 metrics.py:471] Prefix cache hit rate: GPU: 81.95%, CPU: 0.00%
+INFO 11-13 07:57:44 metrics.py:455] Avg prompt throughput: 51.7 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:44 metrics.py:471] Prefix cache hit rate: GPU: 81.69%, CPU: 0.00%
+INFO 11-13 07:57:49 metrics.py:455] Avg prompt throughput: 44.4 tokens/s, Avg generation throughput: 20.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:49 metrics.py:471] Prefix cache hit rate: GPU: 82.00%, CPU: 0.00%
+INFO 11-13 07:57:54 metrics.py:455] Avg prompt throughput: 94.2 tokens/s, Avg generation throughput: 21.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:54 metrics.py:471] Prefix cache hit rate: GPU: 82.23%, CPU: 0.00%
+INFO 11-13 07:57:59 metrics.py:455] Avg prompt throughput: 90.9 tokens/s, Avg generation throughput: 23.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:57:59 metrics.py:471] Prefix cache hit rate: GPU: 82.59%, CPU: 0.00%
+INFO 11-13 07:58:04 metrics.py:455] Avg prompt throughput: 47.9 tokens/s, Avg generation throughput: 24.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:04 metrics.py:471] Prefix cache hit rate: GPU: 82.51%, CPU: 0.00%
+INFO 11-13 07:58:09 metrics.py:455] Avg prompt throughput: 92.5 tokens/s, Avg generation throughput: 22.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:09 metrics.py:471] Prefix cache hit rate: GPU: 82.68%, CPU: 0.00%
+INFO 11-13 07:58:14 metrics.py:455] Avg prompt throughput: 94.3 tokens/s, Avg generation throughput: 24.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:14 metrics.py:471] Prefix cache hit rate: GPU: 82.83%, CPU: 0.00%
+INFO 11-13 07:58:19 metrics.py:455] Avg prompt throughput: 92.6 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:19 metrics.py:471] Prefix cache hit rate: GPU: 82.97%, CPU: 0.00%
+INFO 11-13 07:58:24 metrics.py:455] Avg prompt throughput: 93.5 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:24 metrics.py:471] Prefix cache hit rate: GPU: 83.09%, CPU: 0.00%
+INFO 11-13 07:58:29 metrics.py:455] Avg prompt throughput: 47.7 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:29 metrics.py:471] Prefix cache hit rate: GPU: 83.02%, CPU: 0.00%
+INFO 11-13 07:58:34 metrics.py:455] Avg prompt throughput: 94.5 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:34 metrics.py:471] Prefix cache hit rate: GPU: 83.13%, CPU: 0.00%
+INFO 11-13 07:58:39 metrics.py:455] Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 17.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:39 metrics.py:471] Prefix cache hit rate: GPU: 83.19%, CPU: 0.00%
+INFO 11-13 07:58:44 metrics.py:455] Avg prompt throughput: 46.4 tokens/s, Avg generation throughput: 16.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:44 metrics.py:471] Prefix cache hit rate: GPU: 83.24%, CPU: 0.00%
+INFO 11-13 07:58:49 metrics.py:455] Avg prompt throughput: 95.0 tokens/s, Avg generation throughput: 14.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:49 metrics.py:471] Prefix cache hit rate: GPU: 83.22%, CPU: 0.00%
+INFO 11-13 07:58:54 metrics.py:455] Avg prompt throughput: 47.8 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:54 metrics.py:471] Prefix cache hit rate: GPU: 83.27%, CPU: 0.00%
+INFO 11-13 07:58:59 metrics.py:455] Avg prompt throughput: 44.5 tokens/s, Avg generation throughput: 17.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:58:59 metrics.py:471] Prefix cache hit rate: GPU: 83.31%, CPU: 0.00%
+INFO 11-13 07:59:04 metrics.py:455] Avg prompt throughput: 46.6 tokens/s, Avg generation throughput: 16.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:04 metrics.py:471] Prefix cache hit rate: GPU: 83.36%, CPU: 0.00%
+INFO 11-13 07:59:09 metrics.py:455] Avg prompt throughput: 96.7 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:09 metrics.py:471] Prefix cache hit rate: GPU: 83.33%, CPU: 0.00%
+INFO 11-13 07:59:14 metrics.py:455] Avg prompt throughput: 44.0 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:14 metrics.py:471] Prefix cache hit rate: GPU: 83.48%, CPU: 0.00%
+INFO 11-13 07:59:19 metrics.py:455] Avg prompt throughput: 48.8 tokens/s, Avg generation throughput: 19.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:19 metrics.py:471] Prefix cache hit rate: GPU: 83.41%, CPU: 0.00%
+INFO 11-13 07:59:24 metrics.py:455] Avg prompt throughput: 93.0 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:24 metrics.py:471] Prefix cache hit rate: GPU: 83.49%, CPU: 0.00%
+INFO 11-13 07:59:29 metrics.py:455] Avg prompt throughput: 90.9 tokens/s, Avg generation throughput: 20.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:29 metrics.py:471] Prefix cache hit rate: GPU: 83.66%, CPU: 0.00%
+INFO 11-13 07:59:34 metrics.py:455] Avg prompt throughput: 48.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:34 metrics.py:471] Prefix cache hit rate: GPU: 83.60%, CPU: 0.00%
+INFO 11-13 07:59:39 metrics.py:455] Avg prompt throughput: 44.8 tokens/s, Avg generation throughput: 20.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:39 metrics.py:471] Prefix cache hit rate: GPU: 83.63%, CPU: 0.00%
+INFO 11-13 07:59:44 metrics.py:455] Avg prompt throughput: 91.2 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:44 metrics.py:471] Prefix cache hit rate: GPU: 83.78%, CPU: 0.00%
+INFO 11-13 07:59:49 metrics.py:455] Avg prompt throughput: 46.9 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:49 metrics.py:471] Prefix cache hit rate: GPU: 83.81%, CPU: 0.00%
+INFO 11-13 07:59:54 metrics.py:455] Avg prompt throughput: 91.8 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:54 metrics.py:471] Prefix cache hit rate: GPU: 83.86%, CPU: 0.00%
+INFO 11-13 07:59:59 metrics.py:455] Avg prompt throughput: 90.9 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 07:59:59 metrics.py:471] Prefix cache hit rate: GPU: 84.00%, CPU: 0.00%
+INFO 11-13 08:00:05 metrics.py:455] Avg prompt throughput: 90.0 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:05 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:00:10 metrics.py:455] Avg prompt throughput: 93.2 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:10 metrics.py:471] Prefix cache hit rate: GPU: 84.01%, CPU: 0.00%
+INFO 11-13 08:00:15 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:15 metrics.py:471] Prefix cache hit rate: GPU: 84.01%, CPU: 0.00%
+INFO 11-13 08:00:20 metrics.py:455] Avg prompt throughput: 50.4 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:20 metrics.py:471] Prefix cache hit rate: GPU: 83.96%, CPU: 0.00%
+INFO 11-13 08:00:25 metrics.py:455] Avg prompt throughput: 46.5 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:25 metrics.py:471] Prefix cache hit rate: GPU: 83.98%, CPU: 0.00%
+INFO 11-13 08:00:30 metrics.py:455] Avg prompt throughput: 98.1 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:30 metrics.py:471] Prefix cache hit rate: GPU: 83.87%, CPU: 0.00%
+INFO 11-13 08:00:35 metrics.py:455] Avg prompt throughput: 45.3 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:35 metrics.py:471] Prefix cache hit rate: GPU: 83.89%, CPU: 0.00%
+INFO 11-13 08:00:40 metrics.py:455] Avg prompt throughput: 48.2 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:40 metrics.py:471] Prefix cache hit rate: GPU: 83.84%, CPU: 0.00%
+INFO 11-13 08:00:45 metrics.py:455] Avg prompt throughput: 46.0 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:45 metrics.py:471] Prefix cache hit rate: GPU: 83.87%, CPU: 0.00%
+INFO 11-13 08:00:50 metrics.py:455] Avg prompt throughput: 98.4 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:50 metrics.py:471] Prefix cache hit rate: GPU: 83.77%, CPU: 0.00%
+INFO 11-13 08:00:55 metrics.py:455] Avg prompt throughput: 46.4 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:00:55 metrics.py:471] Prefix cache hit rate: GPU: 83.79%, CPU: 0.00%
+INFO 11-13 08:01:00 metrics.py:455] Avg prompt throughput: 93.8 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:00 metrics.py:471] Prefix cache hit rate: GPU: 83.83%, CPU: 0.00%
+INFO 11-13 08:01:05 metrics.py:455] Avg prompt throughput: 50.3 tokens/s, Avg generation throughput: 19.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:05 metrics.py:471] Prefix cache hit rate: GPU: 83.79%, CPU: 0.00%
+INFO 11-13 08:01:10 metrics.py:455] Avg prompt throughput: 87.5 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:10 metrics.py:471] Prefix cache hit rate: GPU: 83.90%, CPU: 0.00%
+INFO 11-13 08:01:15 metrics.py:455] Avg prompt throughput: 93.7 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:15 metrics.py:471] Prefix cache hit rate: GPU: 83.87%, CPU: 0.00%
+INFO 11-13 08:01:20 metrics.py:455] Avg prompt throughput: 45.8 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:20 metrics.py:471] Prefix cache hit rate: GPU: 83.89%, CPU: 0.00%
+INFO 11-13 08:01:25 metrics.py:455] Avg prompt throughput: 46.2 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:25 metrics.py:471] Prefix cache hit rate: GPU: 83.91%, CPU: 0.00%
+INFO 11-13 08:01:30 metrics.py:455] Avg prompt throughput: 92.5 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:30 metrics.py:471] Prefix cache hit rate: GPU: 83.95%, CPU: 0.00%
+INFO 11-13 08:01:35 metrics.py:455] Avg prompt throughput: 48.9 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:35 metrics.py:471] Prefix cache hit rate: GPU: 83.90%, CPU: 0.00%
+INFO 11-13 08:01:40 metrics.py:455] Avg prompt throughput: 90.8 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:40 metrics.py:471] Prefix cache hit rate: GPU: 84.00%, CPU: 0.00%
+INFO 11-13 08:01:45 metrics.py:455] Avg prompt throughput: 90.2 tokens/s, Avg generation throughput: 16.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:45 metrics.py:471] Prefix cache hit rate: GPU: 84.09%, CPU: 0.00%
+INFO 11-13 08:01:50 metrics.py:455] Avg prompt throughput: 49.1 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:50 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:01:55 metrics.py:455] Avg prompt throughput: 45.5 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:01:55 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:02:00 metrics.py:455] Avg prompt throughput: 46.5 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:00 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:02:05 metrics.py:455] Avg prompt throughput: 92.3 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:05 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:02:10 metrics.py:455] Avg prompt throughput: 46.1 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:10 metrics.py:471] Prefix cache hit rate: GPU: 84.13%, CPU: 0.00%
+INFO 11-13 08:02:15 metrics.py:455] Avg prompt throughput: 46.1 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:15 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:02:20 metrics.py:455] Avg prompt throughput: 98.6 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:20 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:02:25 metrics.py:455] Avg prompt throughput: 45.9 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:25 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:02:30 metrics.py:455] Avg prompt throughput: 48.8 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:30 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:02:35 metrics.py:455] Avg prompt throughput: 92.6 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:35 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:02:40 metrics.py:455] Avg prompt throughput: 93.3 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:40 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:02:45 metrics.py:455] Avg prompt throughput: 46.2 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:45 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:02:50 metrics.py:455] Avg prompt throughput: 47.8 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:50 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:02:55 metrics.py:455] Avg prompt throughput: 91.3 tokens/s, Avg generation throughput: 17.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:02:55 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:03:00 metrics.py:455] Avg prompt throughput: 47.0 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:00 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:03:05 metrics.py:455] Avg prompt throughput: 93.4 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:05 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:03:10 metrics.py:455] Avg prompt throughput: 48.3 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:10 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:03:15 metrics.py:455] Avg prompt throughput: 136.9 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:15 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:03:20 metrics.py:455] Avg prompt throughput: 46.4 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:20 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:03:25 metrics.py:455] Avg prompt throughput: 92.0 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:25 metrics.py:471] Prefix cache hit rate: GPU: 84.18%, CPU: 0.00%
+INFO 11-13 08:03:30 metrics.py:455] Avg prompt throughput: 90.7 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:30 metrics.py:471] Prefix cache hit rate: GPU: 84.20%, CPU: 0.00%
+INFO 11-13 08:03:36 metrics.py:455] Avg prompt throughput: 95.8 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:36 metrics.py:471] Prefix cache hit rate: GPU: 84.18%, CPU: 0.00%
+INFO 11-13 08:03:41 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 16.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:41 metrics.py:471] Prefix cache hit rate: GPU: 84.18%, CPU: 0.00%
+INFO 11-13 08:03:46 metrics.py:455] Avg prompt throughput: 46.2 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:46 metrics.py:471] Prefix cache hit rate: GPU: 84.19%, CPU: 0.00%
+INFO 11-13 08:03:51 metrics.py:455] Avg prompt throughput: 47.2 tokens/s, Avg generation throughput: 17.5 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:51 metrics.py:471] Prefix cache hit rate: GPU: 84.20%, CPU: 0.00%
+INFO 11-13 08:03:56 metrics.py:455] Avg prompt throughput: 90.6 tokens/s, Avg generation throughput: 18.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:03:56 metrics.py:471] Prefix cache hit rate: GPU: 84.22%, CPU: 0.00%
+INFO 11-13 08:04:01 metrics.py:455] Avg prompt throughput: 95.0 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:01 metrics.py:471] Prefix cache hit rate: GPU: 84.20%, CPU: 0.00%
+INFO 11-13 08:04:06 metrics.py:455] Avg prompt throughput: 47.9 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:06 metrics.py:471] Prefix cache hit rate: GPU: 84.17%, CPU: 0.00%
+INFO 11-13 08:04:11 metrics.py:455] Avg prompt throughput: 48.8 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:11 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:04:16 metrics.py:455] Avg prompt throughput: 47.2 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:16 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:04:21 metrics.py:455] Avg prompt throughput: 92.5 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:21 metrics.py:471] Prefix cache hit rate: GPU: 84.17%, CPU: 0.00%
+INFO 11-13 08:04:26 metrics.py:455] Avg prompt throughput: 47.0 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:26 metrics.py:471] Prefix cache hit rate: GPU: 84.18%, CPU: 0.00%
+INFO 11-13 08:04:31 metrics.py:455] Avg prompt throughput: 101.0 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:31 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:04:36 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:36 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:04:41 metrics.py:455] Avg prompt throughput: 93.5 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:41 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:04:46 metrics.py:455] Avg prompt throughput: 92.6 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:46 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:04:51 metrics.py:455] Avg prompt throughput: 47.9 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:51 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:04:56 metrics.py:455] Avg prompt throughput: 91.7 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:04:56 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:05:01 metrics.py:455] Avg prompt throughput: 49.5 tokens/s, Avg generation throughput: 17.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:01 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:05:06 metrics.py:455] Avg prompt throughput: 91.2 tokens/s, Avg generation throughput: 18.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:06 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:05:11 metrics.py:455] Avg prompt throughput: 45.2 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:11 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:05:16 metrics.py:455] Avg prompt throughput: 91.5 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:16 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:05:21 metrics.py:455] Avg prompt throughput: 90.7 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:21 metrics.py:471] Prefix cache hit rate: GPU: 84.12%, CPU: 0.00%
+INFO 11-13 08:05:26 metrics.py:455] Avg prompt throughput: 97.3 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:26 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:05:31 metrics.py:455] Avg prompt throughput: 45.7 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:31 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:05:36 metrics.py:455] Avg prompt throughput: 45.4 tokens/s, Avg generation throughput: 17.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:36 metrics.py:471] Prefix cache hit rate: GPU: 84.12%, CPU: 0.00%
+INFO 11-13 08:05:41 metrics.py:455] Avg prompt throughput: 92.9 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:41 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:05:46 metrics.py:455] Avg prompt throughput: 46.8 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:46 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:05:51 metrics.py:455] Avg prompt throughput: 52.3 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:51 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:05:56 metrics.py:455] Avg prompt throughput: 48.3 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:05:56 metrics.py:471] Prefix cache hit rate: GPU: 84.03%, CPU: 0.00%
+INFO 11-13 08:06:01 metrics.py:455] Avg prompt throughput: 44.4 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:01 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:06:06 metrics.py:455] Avg prompt throughput: 92.7 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:06 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:06:11 metrics.py:455] Avg prompt throughput: 48.6 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:11 metrics.py:471] Prefix cache hit rate: GPU: 84.03%, CPU: 0.00%
+INFO 11-13 08:06:16 metrics.py:455] Avg prompt throughput: 45.8 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:16 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:06:21 metrics.py:455] Avg prompt throughput: 48.4 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:21 metrics.py:471] Prefix cache hit rate: GPU: 84.02%, CPU: 0.00%
+INFO 11-13 08:06:26 metrics.py:455] Avg prompt throughput: 50.9 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:26 metrics.py:471] Prefix cache hit rate: GPU: 84.00%, CPU: 0.00%
+INFO 11-13 08:06:32 metrics.py:455] Avg prompt throughput: 88.6 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:32 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:06:37 metrics.py:455] Avg prompt throughput: 92.1 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:37 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:06:42 metrics.py:455] Avg prompt throughput: 92.3 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:42 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:06:47 metrics.py:455] Avg prompt throughput: 47.0 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:47 metrics.py:471] Prefix cache hit rate: GPU: 84.12%, CPU: 0.00%
+INFO 11-13 08:06:52 metrics.py:455] Avg prompt throughput: 91.5 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:52 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:06:57 metrics.py:455] Avg prompt throughput: 46.1 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:06:57 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:07:02 metrics.py:455] Avg prompt throughput: 46.6 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:02 metrics.py:471] Prefix cache hit rate: GPU: 84.16%, CPU: 0.00%
+INFO 11-13 08:07:07 metrics.py:455] Avg prompt throughput: 89.9 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:07 metrics.py:471] Prefix cache hit rate: GPU: 84.17%, CPU: 0.00%
+INFO 11-13 08:07:12 metrics.py:455] Avg prompt throughput: 92.2 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:12 metrics.py:471] Prefix cache hit rate: GPU: 84.19%, CPU: 0.00%
+INFO 11-13 08:07:17 metrics.py:455] Avg prompt throughput: 90.6 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:17 metrics.py:471] Prefix cache hit rate: GPU: 84.20%, CPU: 0.00%
+INFO 11-13 08:07:22 metrics.py:455] Avg prompt throughput: 46.1 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:22 metrics.py:471] Prefix cache hit rate: GPU: 84.21%, CPU: 0.00%
+INFO 11-13 08:07:27 metrics.py:455] Avg prompt throughput: 90.8 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:27 metrics.py:471] Prefix cache hit rate: GPU: 84.23%, CPU: 0.00%
+INFO 11-13 08:07:32 metrics.py:455] Avg prompt throughput: 93.6 tokens/s, Avg generation throughput: 19.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:32 metrics.py:471] Prefix cache hit rate: GPU: 84.24%, CPU: 0.00%
+INFO 11-13 08:07:37 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:37 metrics.py:471] Prefix cache hit rate: GPU: 84.24%, CPU: 0.00%
+INFO 11-13 08:07:42 metrics.py:455] Avg prompt throughput: 94.2 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:42 metrics.py:471] Prefix cache hit rate: GPU: 84.23%, CPU: 0.00%
+INFO 11-13 08:07:47 metrics.py:455] Avg prompt throughput: 45.8 tokens/s, Avg generation throughput: 17.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:47 metrics.py:471] Prefix cache hit rate: GPU: 84.23%, CPU: 0.00%
+INFO 11-13 08:07:52 metrics.py:455] Avg prompt throughput: 46.3 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:52 metrics.py:471] Prefix cache hit rate: GPU: 84.24%, CPU: 0.00%
+INFO 11-13 08:07:57 metrics.py:455] Avg prompt throughput: 95.2 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:07:57 metrics.py:471] Prefix cache hit rate: GPU: 84.22%, CPU: 0.00%
+INFO 11-13 08:08:02 metrics.py:455] Avg prompt throughput: 46.2 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:02 metrics.py:471] Prefix cache hit rate: GPU: 84.23%, CPU: 0.00%
+INFO 11-13 08:08:07 metrics.py:455] Avg prompt throughput: 55.2 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:07 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:08:12 metrics.py:455] Avg prompt throughput: 48.7 tokens/s, Avg generation throughput: 19.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:12 metrics.py:471] Prefix cache hit rate: GPU: 84.13%, CPU: 0.00%
+INFO 11-13 08:08:17 metrics.py:455] Avg prompt throughput: 46.0 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:17 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:08:22 metrics.py:455] Avg prompt throughput: 48.4 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:22 metrics.py:471] Prefix cache hit rate: GPU: 84.12%, CPU: 0.00%
+INFO 11-13 08:08:27 metrics.py:455] Avg prompt throughput: 46.6 tokens/s, Avg generation throughput: 17.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:27 metrics.py:471] Prefix cache hit rate: GPU: 84.13%, CPU: 0.00%
+INFO 11-13 08:08:32 metrics.py:455] Avg prompt throughput: 51.3 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:32 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:08:37 metrics.py:455] Avg prompt throughput: 47.9 tokens/s, Avg generation throughput: 18.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:37 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:08:42 metrics.py:455] Avg prompt throughput: 48.7 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:42 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:08:47 metrics.py:455] Avg prompt throughput: 48.2 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:47 metrics.py:471] Prefix cache hit rate: GPU: 84.02%, CPU: 0.00%
+INFO 11-13 08:08:52 metrics.py:455] Avg prompt throughput: 94.7 tokens/s, Avg generation throughput: 16.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:52 metrics.py:471] Prefix cache hit rate: GPU: 84.01%, CPU: 0.00%
+INFO 11-13 08:08:57 metrics.py:455] Avg prompt throughput: 46.3 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:08:57 metrics.py:471] Prefix cache hit rate: GPU: 84.02%, CPU: 0.00%
+INFO 11-13 08:09:02 metrics.py:455] Avg prompt throughput: 91.2 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:02 metrics.py:471] Prefix cache hit rate: GPU: 84.03%, CPU: 0.00%
+INFO 11-13 08:09:07 metrics.py:455] Avg prompt throughput: 92.6 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:07 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:09:12 metrics.py:455] Avg prompt throughput: 44.6 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:12 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:09:17 metrics.py:455] Avg prompt throughput: 50.2 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:17 metrics.py:471] Prefix cache hit rate: GPU: 84.03%, CPU: 0.00%
+INFO 11-13 08:09:22 metrics.py:455] Avg prompt throughput: 91.9 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:22 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:09:27 metrics.py:455] Avg prompt throughput: 47.7 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:27 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:09:32 metrics.py:455] Avg prompt throughput: 93.6 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:32 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:09:37 metrics.py:455] Avg prompt throughput: 91.9 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:37 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:09:42 metrics.py:455] Avg prompt throughput: 48.5 tokens/s, Avg generation throughput: 18.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:42 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:09:48 metrics.py:455] Avg prompt throughput: 45.3 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:48 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:09:53 metrics.py:455] Avg prompt throughput: 94.6 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:53 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:09:58 metrics.py:455] Avg prompt throughput: 48.0 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:09:58 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:10:03 metrics.py:455] Avg prompt throughput: 47.5 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:03 metrics.py:471] Prefix cache hit rate: GPU: 84.05%, CPU: 0.00%
+INFO 11-13 08:10:08 metrics.py:455] Avg prompt throughput: 51.7 tokens/s, Avg generation throughput: 19.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:08 metrics.py:471] Prefix cache hit rate: GPU: 84.01%, CPU: 0.00%
+INFO 11-13 08:10:13 metrics.py:455] Avg prompt throughput: 93.0 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:13 metrics.py:471] Prefix cache hit rate: GPU: 84.00%, CPU: 0.00%
+INFO 11-13 08:10:18 metrics.py:455] Avg prompt throughput: 48.4 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:18 metrics.py:471] Prefix cache hit rate: GPU: 83.98%, CPU: 0.00%
+INFO 11-13 08:10:23 metrics.py:455] Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:23 metrics.py:471] Prefix cache hit rate: GPU: 83.99%, CPU: 0.00%
+INFO 11-13 08:10:28 metrics.py:455] Avg prompt throughput: 49.3 tokens/s, Avg generation throughput: 19.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:28 metrics.py:471] Prefix cache hit rate: GPU: 83.97%, CPU: 0.00%
+INFO 11-13 08:10:33 metrics.py:455] Avg prompt throughput: 95.5 tokens/s, Avg generation throughput: 19.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:33 metrics.py:471] Prefix cache hit rate: GPU: 83.96%, CPU: 0.00%
+INFO 11-13 08:10:38 metrics.py:455] Avg prompt throughput: 45.0 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:38 metrics.py:471] Prefix cache hit rate: GPU: 83.97%, CPU: 0.00%
+INFO 11-13 08:10:43 metrics.py:455] Avg prompt throughput: 89.9 tokens/s, Avg generation throughput: 19.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:43 metrics.py:471] Prefix cache hit rate: GPU: 84.00%, CPU: 0.00%
+INFO 11-13 08:10:48 metrics.py:455] Avg prompt throughput: 47.2 tokens/s, Avg generation throughput: 19.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:48 metrics.py:471] Prefix cache hit rate: GPU: 84.01%, CPU: 0.00%
+INFO 11-13 08:10:53 metrics.py:455] Avg prompt throughput: 92.0 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:53 metrics.py:471] Prefix cache hit rate: GPU: 84.02%, CPU: 0.00%
+INFO 11-13 08:10:58 metrics.py:455] Avg prompt throughput: 88.7 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:10:58 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:11:03 metrics.py:455] Avg prompt throughput: 45.8 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:03 metrics.py:471] Prefix cache hit rate: GPU: 84.04%, CPU: 0.00%
+INFO 11-13 08:11:08 metrics.py:455] Avg prompt throughput: 49.0 tokens/s, Avg generation throughput: 18.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:08 metrics.py:471] Prefix cache hit rate: GPU: 84.03%, CPU: 0.00%
+INFO 11-13 08:11:13 metrics.py:455] Avg prompt throughput: 90.3 tokens/s, Avg generation throughput: 18.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:13 metrics.py:471] Prefix cache hit rate: GPU: 84.06%, CPU: 0.00%
+INFO 11-13 08:11:18 metrics.py:455] Avg prompt throughput: 45.9 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:18 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 08:11:23 metrics.py:455] Avg prompt throughput: 91.3 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:23 metrics.py:471] Prefix cache hit rate: GPU: 84.08%, CPU: 0.00%
+INFO 11-13 08:11:28 metrics.py:455] Avg prompt throughput: 136.2 tokens/s, Avg generation throughput: 17.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:28 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:11:33 metrics.py:455] Avg prompt throughput: 91.0 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:33 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:11:38 metrics.py:455] Avg prompt throughput: 46.4 tokens/s, Avg generation throughput: 17.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:38 metrics.py:471] Prefix cache hit rate: GPU: 84.12%, CPU: 0.00%
+INFO 11-13 08:11:43 metrics.py:455] Avg prompt throughput: 50.9 tokens/s, Avg generation throughput: 18.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:43 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:11:48 metrics.py:455] Avg prompt throughput: 89.9 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:48 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:11:53 metrics.py:455] Avg prompt throughput: 89.4 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:53 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:11:58 metrics.py:455] Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:11:58 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:12:03 metrics.py:455] Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 18.0 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:03 metrics.py:471] Prefix cache hit rate: GPU: 84.16%, CPU: 0.00%
+INFO 11-13 08:12:08 metrics.py:455] Avg prompt throughput: 95.1 tokens/s, Avg generation throughput: 19.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:08 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:12:13 metrics.py:455] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:13 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:12:18 metrics.py:455] Avg prompt throughput: 93.7 tokens/s, Avg generation throughput: 18.2 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:18 metrics.py:471] Prefix cache hit rate: GPU: 84.16%, CPU: 0.00%
+INFO 11-13 08:12:23 metrics.py:455] Avg prompt throughput: 48.1 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:23 metrics.py:471] Prefix cache hit rate: GPU: 84.14%, CPU: 0.00%
+INFO 11-13 08:12:28 metrics.py:455] Avg prompt throughput: 89.9 tokens/s, Avg generation throughput: 19.3 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:28 metrics.py:471] Prefix cache hit rate: GPU: 84.15%, CPU: 0.00%
+INFO 11-13 08:12:34 metrics.py:455] Avg prompt throughput: 44.6 tokens/s, Avg generation throughput: 17.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:34 metrics.py:471] Prefix cache hit rate: GPU: 84.16%, CPU: 0.00%
+INFO 11-13 08:12:39 metrics.py:455] Avg prompt throughput: 54.0 tokens/s, Avg generation throughput: 18.9 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:39 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 08:12:44 metrics.py:455] Avg prompt throughput: 45.1 tokens/s, Avg generation throughput: 18.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 08:12:44 metrics.py:471] Prefix cache hit rate: GPU: 84.11%, CPU: 0.00%
+INFO 11-13 08:12:45 launcher.py:62] Shutting down FastAPI HTTP server.
+INFO 11-13 08:12:45 multiproc_worker_utils.py:141] Terminating local vLLM worker processes
+[1;36m(VllmWorkerProcess pid=7621)[0;0m INFO 11-13 08:12:45 multiproc_worker_utils.py:253] Worker exiting
+[rank0]:[W1113 08:12:47.259323109 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())
+/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

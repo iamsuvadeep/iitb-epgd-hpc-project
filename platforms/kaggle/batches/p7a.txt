@@ -1,0 +1,22 @@
+# needs-vllm
+# P7 session A (Kaggle, GPU T4 x2, ONE session; every capacity on DEVICE 0): P7-AC0, the one-card waterfall (spec v1.7,
+# ADR-014). Sustained card test (SPEC 8.4) on BOTH GPUs at the start and the end. Then, on device 0: the four vLLM
+# configurations at gmu 0.90 re-checked from their p6a brackets (the O2/O3 pairs adjacent, the best configuration last),
+# O1 dynamic(16) relaxed re-check from P4's bracket, and the baseline's service-time runs (its replay runs on the Mac).
+# Predicted ~4-4.5 GPU-h (docs/notes/P7-multigpu.md section 2, committed before the run). Record the Kaggle account.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+!python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+roofs --exp-id p7a-roofs --phase 7 --sustained
+sweep --config configs/experiments/p7/p7a-fp16-recheck.yaml
+sweep --config configs/experiments/p7/p7a-fp16pc-recheck.yaml
+sweep --config configs/experiments/p7/p7a-int4pc-recheck.yaml
+sweep --config configs/experiments/p7/p7a-fp16pc-chk-recheck.yaml
+sweep --config configs/experiments/p7/p7a-o1-dyn16-recheck.yaml
+run --config configs/experiments/p7/p7a-baseline-svc.yaml
+roofs --exp-id p7a-roofs --phase 7 --sustained
+analyze p7a-fp16-recheck
+analyze p7a-fp16pc-recheck
+analyze p7a-int4pc-recheck
+analyze p7a-fp16pc-chk-recheck
+analyze p7a-o1-dyn16-recheck
+analyze p7a-baseline-svc

@@ -1,0 +1,254 @@
+== date
+2026-11-09T18:43:27Z
+== git
+9bc91b5d50a1b60ca25ffee025a5af4648a08f4c
+?? results/kaggle-logs/
+== nvidia-smi
+Mon Nov  9 18:43:27 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   44C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   43C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-32471e19-e675-c5be-be21-b674ac656981)
+GPU 1: Tesla T4 (UUID: GPU-ebb2a9d0-6a74-44e1-69fa-392dc9e17f51)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 20.12it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.07s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.07s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 31 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 18:44:18 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+244 passed, 5 skipped, 4 deselected, 41 warnings in 138.63s (0:02:18)
+==== 18:46:39 roofs --exp-id p3-roofs
+roofs on Tesla T4: copy 239.2 GB/s, read 269.7 GB/s, FP16 matmul 42.56 TFLOP/s (n=2048) -> results/p3-roofs/20261109T184640-9bc91b5
+==== 18:46:49 run --config configs/experiments/p3/p3-baseline-svc.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1859.18it/s]
+[p3-baseline-svc rep 0] 20261109T184653-9bc91b5: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 924 healthy after 15.6 s
+  done: ok 265/265 measured, P95 TTFT 0.11437416360000001, P95 TPOT 0.040141052689727466, send-lag P99 0.01 ms, SLO PASS
+[p3-baseline-svc rep 1] 20261109T190025-9bc91b5: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 946 healthy after 12.4 s
+  done: ok 265/265 measured, P95 TTFT 0.1140102818, P95 TPOT 0.04020677296869694, send-lag P99 0.01 ms, SLO PASS
+[p3-baseline-svc rep 2] 20261109T191357-9bc91b5: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 967 healthy after 12.4 s
+  done: ok 265/265 measured, P95 TTFT 0.114554669, P95 TPOT 0.039758038582263955, send-lag P99 0.02 ms, SLO PASS
+run directories:
+  results/p3-baseline-svc/20261109T184653-9bc91b5
+  results/p3-baseline-svc/20261109T190025-9bc91b5
+  results/p3-baseline-svc/20261109T191357-9bc91b5
+==== 19:27:24 run --config configs/experiments/p3/p3-baseline-lowload.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1838.26it/s]
+[p3-baseline-lowload rep 0] 20261109T192728-9bc91b5: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1005 healthy after 12.5 s
+  done: ok 50/50 measured, P95 TTFT 1.2389574658499969, P95 TPOT 0.04084477214262821, send-lag P99 1.27 ms, SLO FAIL
+[p3-baseline-lowload rep 1] 20261109T195417-9bc91b5: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1027 healthy after 12.7 s
+  done: ok 50/50 measured, P95 TTFT 1.2105754781499964, P95 TPOT 0.04099835144964286, send-lag P99 1.22 ms, SLO FAIL
+[p3-baseline-lowload rep 2] 20261109T202106-9bc91b5: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1056 healthy after 12.7 s
+  done: ok 50/50 measured, P95 TTFT 1.2732308746999965, P95 TPOT 0.041168979111355836, send-lag P99 1.22 ms, SLO FAIL
+run directories:
+  results/p3-baseline-lowload/20261109T192728-9bc91b5
+  results/p3-baseline-lowload/20261109T195417-9bc91b5
+  results/p3-baseline-lowload/20261109T202106-9bc91b5
+==== 20:47:56 run --config configs/experiments/p3/p3-baseline-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1889.61it/s]
+[p3-baseline-profile rep 0] 20261109T204759-9bc91b5: trace text-r1-n40-s1-ec374b59 (40 requests @ 1 req/s)
+  server pid 1094 healthy after 12.8 s
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T204759-9bc91b5/traces/serving.pt.trace.json.gz time = 7.08 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T204759-9bc91b5/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.93 seconds; current PID:1084
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T204759-9bc91b5/traces/serving.pt.trace.json.gz in 25.29 seconds; current PID:1084
+leaving parse_multiple_ranks duration=25.52 seconds
+leaving parse_traces duration=25.52 seconds
+  profile: ['serving.pt.trace.json.gz']; HTA ok
+  done: ok 20/20 measured, P95 TTFT 90.52932270824999, P95 TPOT 0.05172401896931818, send-lag P99 1.21 ms, SLO FAIL
+[p3-baseline-profile rep 1] 20261109T205122-9bc91b5: trace text-r1-n40-s1-ec374b59 (40 requests @ 1 req/s)
+  server pid 1118 healthy after 12.7 s
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces/serving.pt.trace.json.gz time = 6.51 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.80 seconds; current PID:1084
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces/serving.pt.trace.json.gz in 25.92 seconds; current PID:1084
+leaving parse_multiple_ranks duration=26.14 seconds
+leaving parse_traces duration=26.14 seconds
+  profile: ['serving.pt.trace.json.gz']; HTA ok
+  done: ok 20/20 measured, P95 TTFT 91.7148913056, P95 TPOT 0.0519936085511831, send-lag P99 1.19 ms, SLO FAIL
+[p3-baseline-profile rep 2] 20261109T205448-9bc91b5: trace text-r1-n40-s1-ec374b59 (40 requests @ 1 req/s)
+  server pid 1141 healthy after 12.7 s
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205448-9bc91b5/traces/serving.pt.trace.json.gz time = 6.60 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205448-9bc91b5/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.42 seconds; current PID:1084
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205448-9bc91b5/traces/serving.pt.trace.json.gz in 24.73 seconds; current PID:1084
+leaving parse_multiple_ranks duration=24.96 seconds
+leaving parse_traces duration=24.96 seconds
+  profile: ['serving.pt.trace.json.gz']; HTA ok
+  done: ok 20/20 measured, P95 TTFT 89.22277745675, P95 TPOT 0.051440175151007426, send-lag P99 1.23 ms, SLO FAIL
+run directories:
+  results/p3-baseline-profile/20261109T204759-9bc91b5
+  results/p3-baseline-profile/20261109T205122-9bc91b5
+  results/p3-baseline-profile/20261109T205448-9bc91b5
+==== 20:58:10 analyze p3-baseline-svc
+20261109T184653-9bc91b5: consistent; P95 TTFT 0.11437416360000001, P95 TPOT 0.040141052689727466, SLO PASS
+20261109T190025-9bc91b5: consistent; P95 TTFT 0.1140102818, P95 TPOT 0.04020677296869694, SLO PASS
+20261109T191357-9bc91b5: consistent; P95 TTFT 0.114554669, P95 TPOT 0.039758038582263955, SLO PASS
+aggregate -> results/p3-baseline-svc/aggregate.json
+==== 20:58:10 analyze p3-baseline-lowload
+20261109T192728-9bc91b5: consistent; P95 TTFT 1.2389574658499969, P95 TPOT 0.04084477214262821, SLO FAIL
+20261109T195417-9bc91b5: consistent; P95 TTFT 1.2105754781499964, P95 TPOT 0.04099835144964286, SLO FAIL
+20261109T202106-9bc91b5: consistent; P95 TTFT 1.2732308746999965, P95 TPOT 0.041168979111355836, SLO FAIL
+aggregate -> results/p3-baseline-lowload/aggregate.json
+==== 20:58:10 analyze p3-baseline-profile
+20261109T204759-9bc91b5: consistent; P95 TTFT 90.52932270824999, P95 TPOT 0.05172401896931818, SLO FAIL
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T204759-9bc91b5/traces/serving.pt.trace.json.gz time = 6.69 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T204759-9bc91b5/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.91 seconds; current PID:1199
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T204759-9bc91b5/traces/serving.pt.trace.json.gz in 25.22 seconds; current PID:1199
+leaving parse_multiple_ranks duration=25.45 seconds
+leaving parse_traces duration=25.45 seconds
+  traces ['serving.pt.trace.json.gz']: GPU busy 0.4268412853367103, HTA ok
+20261109T205122-9bc91b5: consistent; P95 TTFT 91.7148913056, P95 TPOT 0.0519936085511831, SLO FAIL
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces/serving.pt.trace.json.gz time = 7.00 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 14.42 seconds; current PID:1199
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces/serving.pt.trace.json.gz in 26.55 seconds; current PID:1199
+leaving parse_multiple_ranks duration=26.75 seconds
+leaving parse_traces duration=26.75 seconds
+  traces ['serving.pt.trace.json.gz']: GPU busy 0.4372147326434622, HTA ok
+20261109T205448-9bc91b5: consistent; P95 TTFT 89.22277745675, P95 TPOT 0.051440175151007426, SLO FAIL
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205448-9bc91b5/traces/serving.pt.trace.json.gz time = 6.86 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205448-9bc91b5/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.81 seconds; current PID:1199
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205448-9bc91b5/traces/serving.pt.trace.json.gz in 24.97 seconds; current PID:1199
+leaving parse_multiple_ranks duration=25.19 seconds
+leaving parse_traces duration=25.20 seconds
+  traces ['serving.pt.trace.json.gz']: GPU busy 0.4299554638265585, HTA ok
+aggregate -> results/p3-baseline-profile/aggregate.json
+==== 21:00:05 replay --config configs/experiments/p3/p3-baseline-replay.yaml
+replay capacity 0.025108 req/s = 0.2511 users, bracket [0.02510761514049382, 0.025381019143834664]
+validation (a): predicted P95 TTFT 1.155 s vs measured 1.239 s (tolerance 0.248 s): PASS
+validation (b): pending (no valid runs in results/p3-baseline-validation)
+replay -> results/p3-baseline-replay/replay.json
+==== 21:00:06 !bash platforms/kaggle/vllm_probe.sh
+== date
+2026-11-09T21:00:06Z
+== resolved
+Using Python 3.11.18 environment at: .venv-vllm
+torch==2.5.1
+transformers==5.22.2
+triton==3.1.0
+vllm==0.7.3
+xformers==0.0.28.post3
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.5.1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+vllm 0.7.3 torch 2.5.1+cu124 cuda 12.4 Tesla T4
+INFO 11-09 21:01:51 __init__.py:207] Automatically detected platform cuda.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+WARNING 11-09 21:01:52 config.py:2448] Casting bfloat16 to torch.float16.
+INFO 11-09 21:02:03 config.py:549] This model supports multiple tasks: {'reward', 'generate', 'score', 'embed', 'classify'}. Defaulting to 'generate'.
+WARNING 11-09 21:02:03 cuda.py:95] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 11-09 21:02:03 config.py:685] Async output processing is not supported on the current platform type cuda.
+INFO 11-09 21:02:03 llm_engine.py:234] Initializing a V0 LLM engine (v0.7.3) with config: model='Qwen/Qwen2.5-0.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-0.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=7ae557604adf67be50417f59c2c2f167def9a775, override_neuron_config=None, tokenizer_revision=7ae557604adf67be50417f59c2c2f167def9a775, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=Qwen/Qwen2.5-0.5B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}, use_cached_outputs=False, 
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/utils.py", line 1022, in inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 242, in __init__
+    self.llm_engine = self.engine_class.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/engine/llm_engine.py", line 489, in from_engine_args
+    engine = cls(
+             ^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/engine/llm_engine.py", line 246, in __init__
+    self.tokenizer = self._init_tokenizer()
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/engine/llm_engine.py", line 533, in _init_tokenizer
+    return init_tokenizer_from_configs(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/transformers_utils/tokenizer_group/__init__.py", line 32, in init_tokenizer_from_configs
+    return get_tokenizer_group(parallel_config.tokenizer_pool_config,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/transformers_utils/tokenizer_group/__init__.py", line 53, in get_tokenizer_group
+    return tokenizer_cls.from_config(tokenizer_pool_config, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/transformers_utils/tokenizer_group/tokenizer_group.py", line 33, in from_config
+    return cls(**init_kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/transformers_utils/tokenizer_group/tokenizer_group.py", line 25, in __init__
+    self.tokenizer = get_tokenizer(self.tokenizer_id, **tokenizer_config)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/transformers_utils/tokenizer.py", line 234, in get_tokenizer
+    tokenizer = get_cached_tokenizer(tokenizer)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/transformers_utils/tokenizer.py", line 72, in get_cached_tokenizer
+    tokenizer.all_special_tokens_extended)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 1335, in __getattr__
+    raise AttributeError(f"{self.__class__.__name__} has no attribute {key}")
+AttributeError: Qwen2Tokenizer has no attribute all_special_tokens_extended. Did you mean: 'num_special_tokens_to_add'?
+==== batch p3a summary
+rc=0 141s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 10s  roofs --exp-id p3-roofs
+rc=0 2435s  run --config configs/experiments/p3/p3-baseline-svc.yaml
+rc=0 4832s  run --config configs/experiments/p3/p3-baseline-lowload.yaml
+rc=0 614s  run --config configs/experiments/p3/p3-baseline-profile.yaml
+rc=0 0s  analyze p3-baseline-svc
+rc=0 0s  analyze p3-baseline-lowload
+rc=0 115s  analyze p3-baseline-profile
+rc=0 1s  replay --config configs/experiments/p3/p3-baseline-replay.yaml
+rc=1 119s  !bash platforms/kaggle/vllm_probe.sh
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

@@ -1,0 +1,2 @@
+rank,idle_time(us),compute_time(us),non_compute_time(us),kernel_time(us),idle_time_pctg,compute_time_pctg,non_compute_time_pctg
+0,538741.0,1387413.0,833.0,1926987.0,27.96,72.0,0.04

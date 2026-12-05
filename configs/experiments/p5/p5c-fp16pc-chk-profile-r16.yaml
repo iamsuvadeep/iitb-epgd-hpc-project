@@ -1,0 +1,22 @@
+# P5 session 3 (p5c): the best configuration near its operating point (16 req/s passed the SLO with margin in
+# p5b-fp16pc-chk-sweep-strict). The 225 arrivals last ~14 s at 16 req/s, so the 2 s window opens 8 s after the first request
+# (past the ~1.4 s warm-up, before the arrivals end). Evidence only, never a latency point.
+exp_id: p5c-fp16pc-chk-profile-r16
+phase: 5
+description: vLLM FP16, prefix caching ON, chunked prefill ON, 16 req/s, 2 s torch.profiler window from 8 s (P5-AC4). Not a latency point.
+backend: configs/backends/vllm_t4_fp16_pc_chunked.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r16-n225-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  start_s: 8
+  duration_s: 2

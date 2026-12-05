@@ -1,0 +1,580 @@
+== date
+2026-11-11T18:15:41Z
+== git
+84aad9bfde8333b3ded1ddce47a8ad4d606cf97c
+?? results/kaggle-logs/p6a-20261111T181540.log
+?? results/kaggle-logs/p6a-env.txt
+== nvidia-smi
+Wed Nov 11 18:15:41 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   49C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   49C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-f7cdccaf-4278-9f64-20e5-840fe09f9f4f)
+GPU 1: Tesla T4 (UUID: GPU-35b43cd6-e506-6a5c-aa0d-3a1b1f0396c2)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== vLLM venv (uv): requirements/vllm.txt
+== vLLM venv freeze (full)
+Using Python 3.11.18 environment at: .venv-vllm
+agent-detector==2.0.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+airportsdata==20260905
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+astor==0.8.1
+attrs==26.1.0
+blake3==1.0.11
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+cloudpickle==3.1.2
+compressed-tensors==0.9.1
+cupy-cuda12x==13.6.0
+depyf==0.18.0
+detect-installer==0.2.1
+dill==0.4.1
+diskcache==5.6.3
+dnspython==2.9.2
+einops==0.8.2
+email-validator==2.3.0
+fastapi==0.162.4
+fastapi-cli==0.0.33
+fastapi-cloud-cli==0.28.0
+fastar==0.12.0
+fastrlock==0.8.4
+filelock==4.2.10
+frozenlist==1.8.0
+fsspec==2026.9.0
+gguf==0.10.0
+googleapis-common-protos==1.76.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.16.0
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.16.0
+huggingface-hub==0.36.2
+idna==3.20
+importlib-metadata==10.2.0
+iniconfig==2.3.1
+interegular==0.3.3
+jinja2==3.1.6
+jiter==0.19.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.2.2
+lazy-importer==0.1.0
+llvmlite==0.43.0
+lm-format-enforcer==0.10.12
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mistral-common==1.13.1
+mpmath==1.3.0
+msgpack==1.2.4
+msgspec==0.22.0
+multidict==7.2.1
+nest-asyncio==1.6.0
+networkx==3.6.1
+numba==0.60.0
+numpy==1.26.4
+nvidia-cublas-cu12==12.4.5.8
+nvidia-cuda-cupti-cu12==12.4.127
+nvidia-cuda-nvrtc-cu12==12.4.127
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.2.1.3
+nvidia-curand-cu12==10.3.5.147
+nvidia-cusolver-cu12==11.6.1.9
+nvidia-cusparse-cu12==12.3.1.170
+nvidia-nccl-cu12==2.21.5
+nvidia-nvjitlink-cu12==12.4.127
+nvidia-nvtx-cu12==12.4.127
+openai==3.49.0
+opencv-python-headless==4.11.0.86
+opentelemetry-api==1.45.2
+opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+outlines==0.1.11
+outlines-core==0.1.26
+packaging==26.3
+partial-json-parser==0.2.1.1.post7
+pillow==13.0.0
+pluggy==1.7.0
+prometheus-client==0.26.0
+prometheus-fastapi-instrumentator==8.1.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+py-cpuinfo==9.0.0
+pybind11==3.1.0
+pycountry==26.2.16
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-extra-types==2.11.1
+pydantic-settings==2.16.2
+pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pyyaml==6.0.3
+pyzmq==27.3.0
+ray==2.40.0
+referencing==0.37.0
+regex==2026.11.9
+requests==2.34.2
+rich==15.0.0
+rich-toolkit==0.20.6
+rignore==0.8.1
+rpds-py==2026.9.1
+safetensors==0.8.0
+sentencepiece==0.2.3
+sentry-sdk==2.74.0
+setuptools==84.2.1
+shellingham==1.5.4
+sniffio==1.3.1
+starlette==1.10.0
+sympy==1.13.1
+tiktoken==0.14.0
+tokenizers==0.21.4
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+tqdm==4.70.1
+transformers==4.49.0
+triton==3.1.0
+truststore==0.10.5
+typer==0.29.1
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+uvicorn==0.54.0
+uvloop==0.23.0
+vllm==0.7.3
+watchfiles==1.3.0
+websockets==17.4
+xformers==0.0.28.post3
+xgrammar==0.1.11
+yarl==1.25.1
+zipp==4.1.2
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+load pool: 1974 rows (265 with a test reference, 1709 load-only); per split {"test": 350, "dev": 148, "train": 1476}
+representativeness: pool mean prompt tokens 234.32 vs test 234.86 (-0.23 %, tolerance ±10 %): PASS
+manifest sha256 b3b96422db6ed14dae785c45f40a5f842f6682fc6232fa79ddfa5869476e8a7d
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 15.26it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.02s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.02s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 30 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 18:19:04 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+480 passed, 6 skipped, 10 deselected, 41 warnings in 263.37s (0:04:23)
+==== 18:23:33 !python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  8.56it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00, 10.93it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.22it/s]
+weights casperhansen/llama-3.2-3b-instruct-awq@272b3bde867b606760447deb9a4d2719fbdfd3ae in 5 s -> /root/.cache/huggingface/hub/models--casperhansen--llama-3.2-3b-instruct-awq/snapshots/272b3bde867b606760447deb9a4d2719fbdfd3ae
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2210.00it/s]
+tokenizer meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 18:23:38 roofs --exp-id p6a-roofs --phase 6
+roofs on Tesla T4: copy 234.3 GB/s, read 268.9 GB/s, FP16 matmul 42.66 TFLOP/s (n=2048) -> results/p6a-roofs/20261111T182348-84aad9b
+==== 18:23:59 sweep --config configs/experiments/p6/p6a-fp16-recheck.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2086.37it/s]
+[p6a-fp16-recheck rep 0] 20261111T182403-84aad9b: trace text-r5-n334-s1-b3b96422 (334 requests @ 5 req/s)
+  server pid 1135 healthy after 72.1 s
+  done: ok 300/300 measured, P95 TTFT 0.5017075999999999, P95 TPOT 0.2685094564241667, send-lag P99 1.56 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 5 req/s (50 users): FAIL
+[p6a-fp16-recheck rep 1] 20261111T182636-84aad9b: trace text-r5-n334-s1-b3b96422 (334 requests @ 5 req/s)
+  server pid 1254 healthy after 55.7 s
+  done: ok 300/300 measured, P95 TTFT 0.54808700015, P95 TPOT 0.3235590883605032, send-lag P99 2.02 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 5 req/s (50 users): FAIL
+[p6a-fp16-recheck rep 2] 20261111T182853-84aad9b: trace text-r5-n334-s1-b3b96422 (334 requests @ 5 req/s)
+  server pid 1371 healthy after 56.1 s
+  done: ok 300/300 measured, P95 TTFT 0.50896995965, P95 TPOT 0.30781055764684073, send-lag P99 1.45 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 5 req/s (50 users): FAIL
+[p6a-fp16-recheck rep 0] 20261111T183111-84aad9b: trace text-r6-n400-s1-b3b96422 (400 requests @ 6 req/s)
+  server pid 1488 healthy after 58.0 s
+  done: ok 360/360 measured, P95 TTFT 2.1952255861500003, P95 TPOT 0.5477640662145269, send-lag P99 1.22 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 6 req/s (60 users): FAIL
+[p6a-fp16-recheck rep 1] 20261111T183335-84aad9b: trace text-r6-n400-s1-b3b96422 (400 requests @ 6 req/s)
+  server pid 1605 healthy after 56.0 s
+  done: ok 360/360 measured, P95 TTFT 2.462641363, P95 TPOT 0.5632315828193486, send-lag P99 1.77 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 6 req/s (60 users): FAIL
+[p6a-fp16-recheck rep 2] 20261111T183557-84aad9b: trace text-r6-n400-s1-b3b96422 (400 requests @ 6 req/s)
+  server pid 1722 healthy after 56.7 s
+  done: ok 360/360 measured, P95 TTFT 2.109532828, P95 TPOT 0.5463051165327333, send-lag P99 1.20 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 6 req/s (60 users): FAIL
+[p6a-fp16-recheck rep 0] 20261111T183819-84aad9b: trace text-r2.5-n223-s1-ec374b59 (223 requests @ 2.5 req/s)
+  server pid 1839 healthy after 55.2 s
+  done: ok 200/200 measured, P95 TTFT 0.40331486989999993, P95 TPOT 0.08850310606013889, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [halve] rate 2.5 req/s (25 users): PASS
+[p6a-fp16-recheck rep 0] 20261111T184057-84aad9b: trace text-r3.75-n250-s1-ec374b59 (250 requests @ 3.75 req/s)
+  server pid 1956 healthy after 54.7 s
+  done: ok 225/225 measured, P95 TTFT 0.4576238047999997, P95 TPOT 0.13924917185855074, send-lag P99 1.19 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 3.75 req/s (37.5 users): FAIL
+[p6a-fp16-recheck rep 0] 20261111T184312-84aad9b: trace text-r3.125-n223-s1-ec374b59 (223 requests @ 3.125 req/s)
+  server pid 2073 healthy after 56.4 s
+  done: ok 200/200 measured, P95 TTFT 0.3724626805999999, P95 TPOT 0.11314572954905448, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 3.125 req/s (31.25 users): FAIL
+[p6a-fp16-recheck rep 0] 20261111T184533-84aad9b: trace text-r2.812-n223-s1-ec374b59 (223 requests @ 2.812 req/s)
+  server pid 2190 healthy after 53.8 s
+  done: ok 200/200 measured, P95 TTFT 0.3597724916, P95 TPOT 0.09799322936127372, send-lag P99 1.31 ms, SLO PASS, relaxed PASS
+  [bisect] rate 2.812 req/s (28.12 users): PASS
+[p6a-fp16-recheck rep 1] 20261111T184800-84aad9b: trace text-r2.812-n223-s1-ec374b59 (223 requests @ 2.812 req/s)
+  server pid 2307 healthy after 55.2 s
+  done: ok 200/200 measured, P95 TTFT 0.3675346148499998, P95 TPOT 0.10125111596593406, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 2.812 req/s (28.12 users): PASS
+[p6a-fp16-recheck rep 2] 20261111T185028-84aad9b: trace text-r2.812-n223-s1-ec374b59 (223 requests @ 2.812 req/s)
+  server pid 2424 healthy after 55.5 s
+  done: ok 200/200 measured, P95 TTFT 0.36517535129999995, P95 TPOT 0.0987857812480586, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [confirm] rate 2.812 req/s (28.12 users): PASS
+[p6a-fp16-recheck rep 1] 20261111T185257-84aad9b: trace text-r3.125-n223-s1-ec374b59 (223 requests @ 3.125 req/s)
+  server pid 2541 healthy after 55.5 s
+  done: ok 200/200 measured, P95 TTFT 0.3995642751999998, P95 TPOT 0.11410561263403263, send-lag P99 1.19 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 3.125 req/s (31.25 users): FAIL
+[p6a-fp16-recheck rep 2] 20261111T185518-84aad9b: trace text-r3.125-n223-s1-ec374b59 (223 requests @ 3.125 req/s)
+  server pid 2658 healthy after 54.7 s
+  done: ok 200/200 measured, P95 TTFT 0.3962739972499999, P95 TPOT 0.1132020208194076, send-lag P99 1.37 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 3.125 req/s (31.25 users): FAIL
+capacity (strict): 2.812 req/s = 28.119999999999997 users, bracket [2.812, 3.125] req/s; re-check: lower point failed: searched downward
+  [recheck] rate 2.812 req/s (28.12 users): PASS
+  [recheck] rate 2.812 req/s (28.12 users): PASS
+  [recheck] rate 2.812 req/s (28.12 users): PASS
+  [recheck] rate 3.125 req/s (31.25 users): FAIL
+  [recheck] rate 3.125 req/s (31.25 users): FAIL
+  [recheck] rate 3.125 req/s (31.25 users): FAIL
+capacity (relaxed): 2.812 req/s = 28.119999999999997 users, bracket [2.812, 3.125] req/s; re-check: bracket held
+sweep -> results/p6a-fp16-recheck/sweep.json
+==== 18:57:38 sweep --config configs/experiments/p6/p6a-fp16pc-recheck.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2130.53it/s]
+[p6a-fp16pc-recheck rep 0] 20261111T185742-84aad9b: trace text-r10-n667-s1-b3b96422 (667 requests @ 10 req/s)
+  server pid 2788 healthy after 55.8 s
+  done: ok 600/600 measured, P95 TTFT 0.4182052385499998, P95 TPOT 0.25676958696469565, send-lag P99 3.87 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 10 req/s (100 users): FAIL
+[p6a-fp16pc-recheck rep 1] 20261111T190001-84aad9b: trace text-r10-n667-s1-b3b96422 (667 requests @ 10 req/s)
+  server pid 2928 healthy after 55.2 s
+  done: ok 600/600 measured, P95 TTFT 0.25474999019999994, P95 TPOT 0.24703492295849672, send-lag P99 2.64 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 10 req/s (100 users): FAIL
+[p6a-fp16pc-recheck rep 2] 20261111T190221-84aad9b: trace text-r10-n667-s1-b3b96422 (667 requests @ 10 req/s)
+  server pid 3047 healthy after 56.1 s
+  done: ok 600/600 measured, P95 TTFT 0.2283115286, P95 TPOT 0.25461206648075396, send-lag P99 2.09 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 10 req/s (100 users): FAIL
+[p6a-fp16pc-recheck rep 0] 20261111T190441-84aad9b: trace text-r12-n800-s1-b3b96422 (800 requests @ 12 req/s)
+  server pid 3166 healthy after 55.8 s
+  done: ok 720/720 measured, P95 TTFT 0.6218315318, P95 TPOT 0.3249627852735088, send-lag P99 2.12 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 12 req/s (120 users): FAIL
+[p6a-fp16pc-recheck rep 1] 20261111T190705-84aad9b: trace text-r12-n800-s1-b3b96422 (800 requests @ 12 req/s)
+  server pid 3285 healthy after 56.2 s
+  done: ok 720/720 measured, P95 TTFT 0.5781370289499999, P95 TPOT 0.3218936267067829, send-lag P99 2.53 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 12 req/s (120 users): FAIL
+[p6a-fp16pc-recheck rep 2] 20261111T190930-84aad9b: trace text-r12-n800-s1-b3b96422 (800 requests @ 12 req/s)
+  server pid 3404 healthy after 54.0 s
+  done: ok 720/720 measured, P95 TTFT 0.8748012645499998, P95 TPOT 0.3325636079617778, send-lag P99 3.08 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 12 req/s (120 users): FAIL
+[p6a-fp16pc-recheck rep 0] 20261111T191153-84aad9b: trace text-r5-n334-s1-b3b96422 (334 requests @ 5 req/s)
+  server pid 3523 healthy after 55.0 s
+  done: ok 300/300 measured, P95 TTFT 0.14172404245, P95 TPOT 0.08340182581809909, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [halve] rate 5 req/s (50 users): PASS
+[p6a-fp16pc-recheck rep 0] 20261111T191404-84aad9b: trace text-r7.5-n500-s1-b3b96422 (500 requests @ 7.5 req/s)
+  server pid 3642 healthy after 53.8 s
+  done: ok 450/450 measured, P95 TTFT 0.16444972714999995, P95 TPOT 0.13732683815027025, send-lag P99 1.26 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 7.5 req/s (75 users): FAIL
+[p6a-fp16pc-recheck rep 0] 20261111T191626-84aad9b: trace text-r6.25-n417-s1-b3b96422 (417 requests @ 6.25 req/s)
+  server pid 3761 healthy after 58.1 s
+  done: ok 375/375 measured, P95 TTFT 0.15161147450000004, P95 TPOT 0.10081141227228195, send-lag P99 1.42 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 6.25 req/s (62.5 users): FAIL
+[p6a-fp16pc-recheck rep 0] 20261111T191842-84aad9b: trace text-r5.625-n376-s1-b3b96422 (376 requests @ 5.625 req/s)
+  server pid 3880 healthy after 57.8 s
+  done: ok 338/338 measured, P95 TTFT 0.13498843854999998, P95 TPOT 0.09083062344875, send-lag P99 1.32 ms, SLO PASS, relaxed PASS
+  [bisect] rate 5.625 req/s (56.25 users): PASS
+[p6a-fp16pc-recheck rep 1] 20261111T192057-84aad9b: trace text-r5.625-n376-s1-b3b96422 (376 requests @ 5.625 req/s)
+  server pid 3999 healthy after 55.0 s
+  done: ok 338/338 measured, P95 TTFT 0.14179288754999997, P95 TPOT 0.09408100767241864, send-lag P99 1.25 ms, SLO PASS, relaxed PASS
+  [confirm] rate 5.625 req/s (56.25 users): PASS
+[p6a-fp16pc-recheck rep 2] 20261111T192310-84aad9b: trace text-r5.625-n376-s1-b3b96422 (376 requests @ 5.625 req/s)
+  server pid 4118 healthy after 56.1 s
+  done: ok 338/338 measured, P95 TTFT 0.14698680855, P95 TPOT 0.09337897852298699, send-lag P99 1.57 ms, SLO PASS, relaxed PASS
+  [confirm] rate 5.625 req/s (56.25 users): PASS
+[p6a-fp16pc-recheck rep 1] 20261111T192524-84aad9b: trace text-r6.25-n417-s1-b3b96422 (417 requests @ 6.25 req/s)
+  server pid 4237 healthy after 58.6 s
+  done: ok 375/375 measured, P95 TTFT 0.14852814820000002, P95 TPOT 0.10363734413085715, send-lag P99 1.26 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 6.25 req/s (62.5 users): FAIL
+[p6a-fp16pc-recheck rep 2] 20261111T192741-84aad9b: trace text-r6.25-n417-s1-b3b96422 (417 requests @ 6.25 req/s)
+  server pid 4356 healthy after 55.0 s
+  done: ok 375/375 measured, P95 TTFT 0.15672461540000002, P95 TPOT 0.10224445985514824, send-lag P99 1.64 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 6.25 req/s (62.5 users): FAIL
+capacity (strict): 5.625 req/s = 56.25 users, bracket [5.625, 6.25] req/s; re-check: lower point failed: searched downward
+  [recheck] rate 5.625 req/s (56.25 users): PASS
+  [recheck] rate 5.625 req/s (56.25 users): PASS
+  [recheck] rate 5.625 req/s (56.25 users): PASS
+  [recheck] rate 6.25 req/s (62.5 users): FAIL
+  [recheck] rate 6.25 req/s (62.5 users): FAIL
+  [recheck] rate 6.25 req/s (62.5 users): FAIL
+capacity (relaxed): 5.625 req/s = 56.25 users, bracket [5.625, 6.25] req/s; re-check: bracket held
+sweep -> results/p6a-fp16pc-recheck/sweep.json
+==== 19:29:54 sweep --config configs/experiments/p6/p6a-int4pc-recheck.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1966.39it/s]
+[p6a-int4pc-recheck rep 0] 20261111T192958-84aad9b: trace text-r7-n467-s1-b3b96422 (467 requests @ 7 req/s)
+  server pid 4488 healthy after 65.2 s
+  done: ok 420/420 measured, P95 TTFT 0.5394601111999999, P95 TPOT 0.5941340145525607, send-lag P99 1.58 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 7 req/s (70 users): FAIL
+[p6a-int4pc-recheck rep 1] 20261111T193233-84aad9b: trace text-r7-n467-s1-b3b96422 (467 requests @ 7 req/s)
+  server pid 4608 healthy after 58.4 s
+  done: ok 420/420 measured, P95 TTFT 0.5271914884, P95 TPOT 0.5871669959914894, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 7 req/s (70 users): FAIL
+[p6a-int4pc-recheck rep 2] 20261111T193501-84aad9b: trace text-r7-n467-s1-b3b96422 (467 requests @ 7 req/s)
+  server pid 4726 healthy after 57.8 s
+  done: ok 420/420 measured, P95 TTFT 0.5287915571499999, P95 TPOT 0.5930199323824966, send-lag P99 1.33 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 7 req/s (70 users): FAIL
+[p6a-int4pc-recheck rep 0] 20261111T193729-84aad9b: trace text-r8-n534-s1-b3b96422 (534 requests @ 8 req/s)
+  server pid 4844 healthy after 58.4 s
+  done: ok 480/480 measured, P95 TTFT 3.54996963575, P95 TPOT 0.5908721670096996, send-lag P99 1.26 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 8 req/s (80 users): FAIL
+[p6a-int4pc-recheck rep 1] 20261111T194001-84aad9b: trace text-r8-n534-s1-b3b96422 (534 requests @ 8 req/s)
+  server pid 4962 healthy after 57.1 s
+  done: ok 480/480 measured, P95 TTFT 3.9315618158499994, P95 TPOT 0.6055709354789084, send-lag P99 5.04 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 8 req/s (80 users): FAIL
+[p6a-int4pc-recheck rep 2] 20261111T194231-84aad9b: trace text-r8-n534-s1-b3b96422 (534 requests @ 8 req/s)
+  server pid 5080 healthy after 57.5 s
+  done: ok 480/480 measured, P95 TTFT 3.5994738704999993, P95 TPOT 0.5973609462576284, send-lag P99 1.54 ms, SLO FAIL, relaxed FAIL
+  [recheck] rate 8 req/s (80 users): FAIL
+[p6a-int4pc-recheck rep 0] 20261111T194503-84aad9b: trace text-r3.5-n234-s1-ec374b59 (234 requests @ 3.5 req/s)
+  server pid 5198 healthy after 58.1 s
+  done: ok 210/210 measured, P95 TTFT 0.21018789945, P95 TPOT 0.08354181313837761, send-lag P99 1.18 ms, SLO PASS, relaxed PASS
+  [halve] rate 3.5 req/s (35 users): PASS
+[p6a-int4pc-recheck rep 0] 20261111T194718-84aad9b: trace text-r5.25-n350-s1-b3b96422 (350 requests @ 5.25 req/s)
+  server pid 5316 healthy after 56.6 s
+  done: ok 315/315 measured, P95 TTFT 0.3111760974, P95 TPOT 0.23288124663169812, send-lag P99 1.26 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 5.25 req/s (52.5 users): FAIL
+[p6a-int4pc-recheck rep 0] 20261111T194933-84aad9b: trace text-r4.375-n293-s1-b3b96422 (293 requests @ 4.375 req/s)
+  server pid 5434 healthy after 57.3 s
+  done: ok 263/263 measured, P95 TTFT 0.23130285059999997, P95 TPOT 0.11655533282816993, send-lag P99 1.17 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 4.375 req/s (43.75 users): FAIL
+[p6a-int4pc-recheck rep 0] 20261111T195147-84aad9b: trace text-r3.938-n264-s1-ec374b59 (264 requests @ 3.938 req/s)
+  server pid 5552 healthy after 58.1 s
+  done: ok 237/237 measured, P95 TTFT 0.2268042988, P95 TPOT 0.10550865134634146, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 3.938 req/s (39.38 users): FAIL
+[p6a-int4pc-recheck rep 1] 20261111T195404-84aad9b: trace text-r3.5-n234-s1-ec374b59 (234 requests @ 3.5 req/s)
+  server pid 5670 healthy after 58.7 s
+  done: ok 210/210 measured, P95 TTFT 0.20876787469999994, P95 TPOT 0.08251784741937464, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [confirm] rate 3.5 req/s (35 users): PASS
+[p6a-int4pc-recheck rep 2] 20261111T195621-84aad9b: trace text-r3.5-n234-s1-ec374b59 (234 requests @ 3.5 req/s)
+  server pid 5788 healthy after 57.9 s
+  done: ok 210/210 measured, P95 TTFT 0.21005106629999995, P95 TPOT 0.0841196032609932, send-lag P99 1.33 ms, SLO PASS, relaxed PASS
+  [confirm] rate 3.5 req/s (35 users): PASS
+[p6a-int4pc-recheck rep 1] 20261111T195836-84aad9b: trace text-r3.938-n264-s1-ec374b59 (264 requests @ 3.938 req/s)
+  server pid 5906 healthy after 57.3 s
+  done: ok 237/237 measured, P95 TTFT 0.2220747558, P95 TPOT 0.10041484993071428, send-lag P99 1.18 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 3.938 req/s (39.38 users): FAIL
+[p6a-int4pc-recheck rep 2] 20261111T200052-84aad9b: trace text-r3.938-n264-s1-ec374b59 (264 requests @ 3.938 req/s)
+  server pid 6024 healthy after 57.1 s
+  done: ok 237/237 measured, P95 TTFT 0.21525968879999988, P95 TPOT 0.09927884574222222, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [confirm] rate 3.938 req/s (39.38 users): FAIL
+capacity (strict): 3.5 req/s = 35.0 users, bracket [3.5, 3.938] req/s; re-check: lower point failed: searched downward
+  [recheck] rate 3.5 req/s (35 users): PASS
+  [recheck] rate 3.5 req/s (35 users): PASS
+  [recheck] rate 3.5 req/s (35 users): PASS
+  [recheck] rate 3.938 req/s (39.38 users): FAIL
+  [recheck] rate 3.938 req/s (39.38 users): FAIL
+  [recheck] rate 3.938 req/s (39.38 users): FAIL
+capacity (relaxed): 3.5 req/s = 35.0 users, bracket [3.5, 3.938] req/s; re-check: bracket held
+sweep -> results/p6a-int4pc-recheck/sweep.json
+==== 20:03:09 sweep --config configs/experiments/p6/p6a-fp16pc-chk-recheck.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2067.18it/s]
+[p6a-fp16pc-chk-recheck rep 0] 20261111T200313-84aad9b: trace text-r18-n1200-s1-b3b96422 (1200 requests @ 18 req/s)
+  server pid 6155 healthy after 54.2 s
+  done: ok 250/1080 measured, P95 TTFT 1.4789744713499988, P95 TPOT 0.2747471141335366, send-lag P99 1.53 ms, SLO FAIL (early stop)
+  [recheck] rate 18 req/s (180 users): FAIL
+[p6a-fp16pc-chk-recheck rep 1] 20261111T200454-84aad9b: trace text-r18-n1200-s1-b3b96422 (1200 requests @ 18 req/s)
+  server pid 6276 healthy after 54.7 s
+  done: ok 293/1080 measured, P95 TTFT 2.2453597872, P95 TPOT 0.2726018193746667, send-lag P99 2.95 ms, SLO FAIL (early stop)
+  [recheck] rate 18 req/s (180 users): FAIL
+[p6a-fp16pc-chk-recheck rep 2] 20261111T200639-84aad9b: trace text-r18-n1200-s1-b3b96422 (1200 requests @ 18 req/s)
+  server pid 6395 healthy after 54.5 s
+  done: ok 310/1080 measured, P95 TTFT 2.1836001115000006, P95 TPOT 0.27615460225411603, send-lag P99 2.64 ms, SLO FAIL (early stop)
+  [recheck] rate 18 req/s (180 users): FAIL
+[p6a-fp16pc-chk-recheck rep 0] 20261111T200825-84aad9b: trace text-r20-n1334-s1-b3b96422 (1334 requests @ 20 req/s)
+  server pid 6514 healthy after 55.0 s
+  done: ok 154/1200 measured, P95 TTFT 2.25690700385, P95 TPOT 0.26372967241022727, send-lag P99 1.76 ms, SLO FAIL (early stop)
+  [recheck] rate 20 req/s (200 users): FAIL
+[p6a-fp16pc-chk-recheck rep 1] 20261111T201000-84aad9b: trace text-r20-n1334-s1-b3b96422 (1334 requests @ 20 req/s)
+  server pid 6633 healthy after 55.0 s
+  done: ok 141/1200 measured, P95 TTFT 1.570943935, P95 TPOT 0.271059061225, send-lag P99 2.39 ms, SLO FAIL (early stop)
+  [recheck] rate 20 req/s (200 users): FAIL
+[p6a-fp16pc-chk-recheck rep 2] 20261111T201137-84aad9b: trace text-r20-n1334-s1-b3b96422 (1334 requests @ 20 req/s)
+  server pid 6751 healthy after 54.7 s
+  done: ok 154/1200 measured, P95 TTFT 2.2656741690999995, P95 TPOT 0.26606917769666666, send-lag P99 2.59 ms, SLO FAIL (early stop)
+  [recheck] rate 20 req/s (200 users): FAIL
+[p6a-fp16pc-chk-recheck rep 0] 20261111T201312-84aad9b: trace text-r9-n600-s1-b3b96422 (600 requests @ 9 req/s)
+  server pid 6870 healthy after 54.8 s
+  done: ok 540/540 measured, P95 TTFT 0.21284251939999999, P95 TPOT 0.08757285427457895, send-lag P99 1.36 ms, SLO PASS, relaxed PASS
+  [halve] rate 9 req/s (90 users): PASS
+[p6a-fp16pc-chk-recheck rep 0] 20261111T201525-84aad9b: trace text-r13.5-n900-s1-b3b96422 (900 requests @ 13.5 req/s)
+  server pid 6989 healthy after 53.9 s
+  done: ok 810/810 measured, P95 TTFT 0.56129339795, P95 TPOT 0.2251782716403409, send-lag P99 3.13 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 13.5 req/s (135 users): FAIL
+[p6a-fp16pc-chk-recheck rep 0] 20261111T201745-84aad9b: trace text-r11.25-n750-s1-b3b96422 (750 requests @ 11.25 req/s)
+  server pid 7108 healthy after 55.6 s
+  done: ok 675/675 measured, P95 TTFT 0.33825767659999983, P95 TPOT 0.13992601918181818, send-lag P99 1.94 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 11.25 req/s (112.5 users): FAIL
+[p6a-fp16pc-chk-recheck rep 0] 20261111T202001-84aad9b: trace text-r10.12-n676-s1-b3b96422 (676 requests @ 10.12 req/s)
+  server pid 7227 healthy after 54.2 s
+  done: ok 608/608 measured, P95 TTFT 0.26474893525, P95 TPOT 0.11277343229051173, send-lag P99 1.65 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 10.12 req/s (101.2 users): FAIL
+[p6a-fp16pc-chk-recheck rep 1] 20261111T202215-84aad9b: trace text-r9-n600-s1-b3b96422 (600 requests @ 9 req/s)
+  server pid 7346 healthy after 54.0 s
+  done: ok 540/540 measured, P95 TTFT 0.22120468039999996, P95 TPOT 0.08754219592096774, send-lag P99 1.84 ms, SLO PASS, relaxed PASS
+  [confirm] rate 9 req/s (90 users): PASS
+[p6a-fp16pc-chk-recheck rep 2] 20261111T202428-84aad9b: trace text-r9-n600-s1-b3b96422 (600 requests @ 9 req/s)
+  server pid 7465 healthy after 54.1 s
+  done: ok 540/540 measured, P95 TTFT 0.22435953069999995, P95 TPOT 0.08643225941808823, send-lag P99 1.45 ms, SLO PASS, relaxed PASS
+  [confirm] rate 9 req/s (90 users): PASS
+[p6a-fp16pc-chk-recheck rep 1] 20261111T202640-84aad9b: trace text-r10.12-n676-s1-b3b96422 (676 requests @ 10.12 req/s)
+  server pid 7584 healthy after 54.4 s
+  done: ok 608/608 measured, P95 TTFT 0.27738997665, P95 TPOT 0.11774499285319988, send-lag P99 2.61 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 10.12 req/s (101.2 users): FAIL
+[p6a-fp16pc-chk-recheck rep 2] 20261111T202855-84aad9b: trace text-r10.12-n676-s1-b3b96422 (676 requests @ 10.12 req/s)
+  server pid 7703 healthy after 54.7 s
+  done: ok 608/608 measured, P95 TTFT 0.2767513886, P95 TPOT 0.11753833625453464, send-lag P99 1.64 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 10.12 req/s (101.2 users): FAIL
+capacity (strict): 9.0 req/s = 90.0 users, bracket [9.0, 10.12] req/s; re-check: lower point failed: searched downward
+  [recheck] rate 9 req/s (90 users): PASS
+  [recheck] rate 9 req/s (90 users): PASS
+  [recheck] rate 9 req/s (90 users): PASS
+  [recheck] rate 10.12 req/s (101.2 users): FAIL
+  [recheck] rate 10.12 req/s (101.2 users): FAIL
+  [recheck] rate 10.12 req/s (101.2 users): FAIL
+capacity (relaxed): 9.0 req/s = 90.0 users, bracket [9.0, 10.12] req/s; re-check: bracket held
+sweep -> results/p6a-fp16pc-chk-recheck/sweep.json
+==== 20:31:10 roofs --exp-id p6a-roofs --phase 6
+roofs on Tesla T4: copy 237.6 GB/s, read 266.8 GB/s, FP16 matmul 40.86 TFLOP/s (n=2048) -> results/p6a-roofs/20261111T203111-84aad9b
+==== 20:31:23 analyze p6a-fp16-recheck
+20261111T182403-84aad9b: consistent; P95 TTFT 0.5017075999999999, P95 TPOT 0.2685094564241667, SLO FAIL
+20261111T182636-84aad9b: consistent; P95 TTFT 0.54808700015, P95 TPOT 0.3235590883605032, SLO FAIL
+20261111T182853-84aad9b: consistent; P95 TTFT 0.50896995965, P95 TPOT 0.30781055764684073, SLO FAIL
+20261111T183111-84aad9b: consistent; P95 TTFT 2.1952255861500003, P95 TPOT 0.5477640662145269, SLO FAIL
+20261111T183335-84aad9b: consistent; P95 TTFT 2.462641363, P95 TPOT 0.5632315828193486, SLO FAIL
+20261111T183557-84aad9b: consistent; P95 TTFT 2.109532828, P95 TPOT 0.5463051165327333, SLO FAIL
+20261111T183819-84aad9b: consistent; P95 TTFT 0.40331486989999993, P95 TPOT 0.08850310606013889, SLO PASS
+20261111T184057-84aad9b: consistent; P95 TTFT 0.4576238047999997, P95 TPOT 0.13924917185855074, SLO FAIL
+20261111T184312-84aad9b: consistent; P95 TTFT 0.3724626805999999, P95 TPOT 0.11314572954905448, SLO FAIL
+20261111T184533-84aad9b: consistent; P95 TTFT 0.3597724916, P95 TPOT 0.09799322936127372, SLO PASS
+20261111T184800-84aad9b: consistent; P95 TTFT 0.3675346148499998, P95 TPOT 0.10125111596593406, SLO FAIL
+20261111T185028-84aad9b: consistent; P95 TTFT 0.36517535129999995, P95 TPOT 0.0987857812480586, SLO PASS
+20261111T185257-84aad9b: consistent; P95 TTFT 0.3995642751999998, P95 TPOT 0.11410561263403263, SLO FAIL
+20261111T185518-84aad9b: consistent; P95 TTFT 0.3962739972499999, P95 TPOT 0.1132020208194076, SLO FAIL
+aggregate -> results/p6a-fp16-recheck/aggregate.json
+==== 20:31:23 analyze p6a-fp16pc-recheck
+20261111T185742-84aad9b: consistent; P95 TTFT 0.4182052385499998, P95 TPOT 0.25676958696469565, SLO FAIL
+20261111T190001-84aad9b: consistent; P95 TTFT 0.25474999019999994, P95 TPOT 0.24703492295849672, SLO FAIL
+20261111T190221-84aad9b: consistent; P95 TTFT 0.2283115286, P95 TPOT 0.25461206648075396, SLO FAIL
+20261111T190441-84aad9b: consistent; P95 TTFT 0.6218315318, P95 TPOT 0.3249627852735088, SLO FAIL
+20261111T190705-84aad9b: consistent; P95 TTFT 0.5781370289499999, P95 TPOT 0.3218936267067829, SLO FAIL
+20261111T190930-84aad9b: consistent; P95 TTFT 0.8748012645499998, P95 TPOT 0.3325636079617778, SLO FAIL
+20261111T191153-84aad9b: consistent; P95 TTFT 0.14172404245, P95 TPOT 0.08340182581809909, SLO PASS
+20261111T191404-84aad9b: consistent; P95 TTFT 0.16444972714999995, P95 TPOT 0.13732683815027025, SLO FAIL
+20261111T191626-84aad9b: consistent; P95 TTFT 0.15161147450000004, P95 TPOT 0.10081141227228195, SLO FAIL
+20261111T191842-84aad9b: consistent; P95 TTFT 0.13498843854999998, P95 TPOT 0.09083062344875, SLO PASS
+20261111T192057-84aad9b: consistent; P95 TTFT 0.14179288754999997, P95 TPOT 0.09408100767241864, SLO PASS
+20261111T192310-84aad9b: consistent; P95 TTFT 0.14698680855, P95 TPOT 0.09337897852298699, SLO PASS
+20261111T192524-84aad9b: consistent; P95 TTFT 0.14852814820000002, P95 TPOT 0.10363734413085715, SLO FAIL
+20261111T192741-84aad9b: consistent; P95 TTFT 0.15672461540000002, P95 TPOT 0.10224445985514824, SLO FAIL
+aggregate -> results/p6a-fp16pc-recheck/aggregate.json
+==== 20:31:24 analyze p6a-int4pc-recheck
+20261111T192958-84aad9b: consistent; P95 TTFT 0.5394601111999999, P95 TPOT 0.5941340145525607, SLO FAIL
+20261111T193233-84aad9b: consistent; P95 TTFT 0.5271914884, P95 TPOT 0.5871669959914894, SLO FAIL
+20261111T193501-84aad9b: consistent; P95 TTFT 0.5287915571499999, P95 TPOT 0.5930199323824966, SLO FAIL
+20261111T193729-84aad9b: consistent; P95 TTFT 3.54996963575, P95 TPOT 0.5908721670096996, SLO FAIL
+20261111T194001-84aad9b: consistent; P95 TTFT 3.9315618158499994, P95 TPOT 0.6055709354789084, SLO FAIL
+20261111T194231-84aad9b: consistent; P95 TTFT 3.5994738704999993, P95 TPOT 0.5973609462576284, SLO FAIL
+20261111T194503-84aad9b: consistent; P95 TTFT 0.21018789945, P95 TPOT 0.08354181313837761, SLO PASS
+20261111T194718-84aad9b: consistent; P95 TTFT 0.3111760974, P95 TPOT 0.23288124663169812, SLO FAIL
+20261111T194933-84aad9b: consistent; P95 TTFT 0.23130285059999997, P95 TPOT 0.11655533282816993, SLO FAIL
+20261111T195147-84aad9b: consistent; P95 TTFT 0.2268042988, P95 TPOT 0.10550865134634146, SLO FAIL
+20261111T195404-84aad9b: consistent; P95 TTFT 0.20876787469999994, P95 TPOT 0.08251784741937464, SLO PASS
+20261111T195621-84aad9b: consistent; P95 TTFT 0.21005106629999995, P95 TPOT 0.0841196032609932, SLO PASS
+20261111T195836-84aad9b: consistent; P95 TTFT 0.2220747558, P95 TPOT 0.10041484993071428, SLO FAIL
+20261111T200052-84aad9b: consistent; P95 TTFT 0.21525968879999988, P95 TPOT 0.09927884574222222, SLO PASS
+aggregate -> results/p6a-int4pc-recheck/aggregate.json
+==== 20:31:25 analyze p6a-fp16pc-chk-recheck
+20261111T200313-84aad9b: consistent; P95 TTFT 1.4789744713499988, P95 TPOT 0.2747471141335366, SLO FAIL
+20261111T200454-84aad9b: consistent; P95 TTFT 2.2453597872, P95 TPOT 0.2726018193746667, SLO FAIL
+20261111T200639-84aad9b: consistent; P95 TTFT 2.1836001115000006, P95 TPOT 0.27615460225411603, SLO FAIL
+20261111T200825-84aad9b: consistent; P95 TTFT 2.25690700385, P95 TPOT 0.26372967241022727, SLO FAIL
+20261111T201000-84aad9b: consistent; P95 TTFT 1.570943935, P95 TPOT 0.271059061225, SLO FAIL
+20261111T201137-84aad9b: consistent; P95 TTFT 2.2656741690999995, P95 TPOT 0.26606917769666666, SLO FAIL
+20261111T201312-84aad9b: consistent; P95 TTFT 0.21284251939999999, P95 TPOT 0.08757285427457895, SLO PASS
+20261111T201525-84aad9b: consistent; P95 TTFT 0.56129339795, P95 TPOT 0.2251782716403409, SLO FAIL
+20261111T201745-84aad9b: consistent; P95 TTFT 0.33825767659999983, P95 TPOT 0.13992601918181818, SLO FAIL
+20261111T202001-84aad9b: consistent; P95 TTFT 0.26474893525, P95 TPOT 0.11277343229051173, SLO FAIL
+20261111T202215-84aad9b: consistent; P95 TTFT 0.22120468039999996, P95 TPOT 0.08754219592096774, SLO PASS
+20261111T202428-84aad9b: consistent; P95 TTFT 0.22435953069999995, P95 TPOT 0.08643225941808823, SLO PASS
+20261111T202640-84aad9b: consistent; P95 TTFT 0.27738997665, P95 TPOT 0.11774499285319988, SLO FAIL
+20261111T202855-84aad9b: consistent; P95 TTFT 0.2767513886, P95 TPOT 0.11753833625453464, SLO FAIL
+aggregate -> results/p6a-fp16pc-chk-recheck/aggregate.json
+==== batch p6a summary
+rc=0 269s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 5s  !python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+rc=0 21s  roofs --exp-id p6a-roofs --phase 6
+rc=0 2019s  sweep --config configs/experiments/p6/p6a-fp16-recheck.yaml
+rc=0 1936s  sweep --config configs/experiments/p6/p6a-fp16pc-recheck.yaml
+rc=0 1995s  sweep --config configs/experiments/p6/p6a-int4pc-recheck.yaml
+rc=0 1681s  sweep --config configs/experiments/p6/p6a-fp16pc-chk-recheck.yaml
+rc=0 13s  roofs --exp-id p6a-roofs --phase 6
+rc=0 0s  analyze p6a-fp16-recheck
+rc=0 1s  analyze p6a-fp16pc-recheck
+rc=0 1s  analyze p6a-int4pc-recheck
+rc=0 1s  analyze p6a-fp16pc-chk-recheck
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

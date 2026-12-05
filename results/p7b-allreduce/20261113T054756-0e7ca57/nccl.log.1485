@@ -1,0 +1,28 @@
+2f808d346041:1485:1485 [0] NCCL INFO Bootstrap : Using eth0:172.19.2.2<0>
+2f808d346041:1485:1485 [0] NCCL INFO NET/Plugin: No plugin found (libnccl-net.so)
+2f808d346041:1485:1485 [0] NCCL INFO NET/Plugin: Plugin load returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory : when loading libnccl-net.so
+2f808d346041:1485:1485 [0] NCCL INFO NET/Plugin: Using internal network plugin.
+2f808d346041:1485:1485 [0] NCCL INFO cudaDriverVersion 13000
+2f808d346041:1485:1485 [0] NCCL INFO NCCL version 2.21.5+cuda12.4
+2f808d346041:1485:1503 [0] NCCL INFO NET/IB : No device found.
+2f808d346041:1485:1503 [0] NCCL INFO NET/Socket : Using [0]eth0:172.19.2.2<0>
+2f808d346041:1485:1503 [0] NCCL INFO Using non-device net plugin version 0
+2f808d346041:1485:1503 [0] NCCL INFO Using network Socket
+2f808d346041:1485:1503 [0] NCCL INFO ncclCommInitRank comm 0x58afcdb90df0 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 40 commId 0x82e2f2e91d6e9e6f - Init START
+2f808d346041:1485:1503 [0] NCCL INFO Setting affinity for GPU 0 to 0f
+2f808d346041:1485:1503 [0] NCCL INFO comm 0x58afcdb90df0 rank 0 nRanks 2 nNodes 1 localRanks 2 localRank 0 MNNVL 0
+2f808d346041:1485:1503 [0] NCCL INFO Channel 00/02 :    0   1
+2f808d346041:1485:1503 [0] NCCL INFO Channel 01/02 :    0   1
+2f808d346041:1485:1503 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1
+2f808d346041:1485:1503 [0] NCCL INFO P2P Chunksize set to 131072
+2f808d346041:1485:1503 [0] NCCL INFO Channel 00 : 0[0] -> 1[1] via SHM/direct/direct
+2f808d346041:1485:1503 [0] NCCL INFO Channel 01 : 0[0] -> 1[1] via SHM/direct/direct
+2f808d346041:1485:1503 [0] NCCL INFO Connected all rings
+2f808d346041:1485:1503 [0] NCCL INFO Connected all trees
+2f808d346041:1485:1503 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+2f808d346041:1485:1503 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+2f808d346041:1485:1503 [0] NCCL INFO TUNER/Plugin: Plugin load returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory : when loading libnccl-tuner.so
+2f808d346041:1485:1503 [0] NCCL INFO TUNER/Plugin: Using internal tuner plugin.
+2f808d346041:1485:1503 [0] NCCL INFO ncclCommInitRank comm 0x58afcdb90df0 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 40 commId 0x82e2f2e91d6e9e6f - Init COMPLETE
+2f808d346041:1485:1505 [0] NCCL INFO [Service thread] Connection closed by localRank 0
+2f808d346041:1485:1512 [0] NCCL INFO comm 0x58afcdb90df0 rank 0 nranks 2 cudaDev 0 busId 40 - Abort COMPLETE

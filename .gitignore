@@ -1,0 +1,32 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# data, models, caches (never commit)
+data/
+.cache/
+*.safetensors
+*.bin
+*.gguf
+
+# profiler traces (large); HTA summaries live in results/**/hta/
+# profiler traces inside run dirs only (results/<exp>/<run_id>/traces/).
+# NOT results/traces/: request traces are committed (ARCH 3.2).
+results/*/*/traces/
+*.pt.trace.json
+*.nsys-rep
+
+# secrets and local settings
+.env
+*.token
+kaggle.json
+.claude/settings.local.json
+
+# OS / build
+.DS_Store
+report/build/
+dist/

@@ -1,0 +1,18 @@
+# P7 O4(a) (SPEC 6.2): LLM-L FP16, tensor parallel across the session's 2 T4s (vLLM's own worker per GPU, NCCL
+# all-reduce after attention and after the MLP of every layer: 64 per decode step). The best LLM-S configuration
+# (SPEC 6.2 v1.6) adapted to LLM-L: prefix caching ON, chunked prefill ON (512-token budget), and the shared fair
+# settings (max_model_len 2048, max_num_seqs 256, gpu_memory_utilization 0.90, CUDA graphs on, pure greedy).
+# 8B FP16 does not fit one T4 (16.06 GB of weights), so TP=2 is its only placement.
+name: vllm
+host: 127.0.0.1
+port: 8171
+model: configs/models/llm_l.yaml
+device: cuda
+python: .venv-vllm/bin/python
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.90
+enable_prefix_caching: true
+enable_chunked_prefill: true
+max_num_batched_tokens: 512
+tensor_parallel_size: 2

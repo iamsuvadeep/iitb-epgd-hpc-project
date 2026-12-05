@@ -1,0 +1,24 @@
+# P4 batch B (Kaggle, GPU T4 x1): the two relaxed-tier capacity sweeps, the censored strict tests, the profiled runs.
+# Predicted ~5.9 GPU-h (a prediction from the batching simulator, docs/notes/P4-batching.md 5.2: setup + tests + roofs
+# + smoke ~0.3 h, dynamic sweep ~1.3 h, censored tests 2 x ~1.2 h, static sweep ~1.8 h, profiled runs ~0.1 h).
+# Ordered by importance: if the session must stop early, the last line (static censored test) is the one to lose.
+# One command per line.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+# roofs of THIS card (SPEC 7.2/8.4): every comparison in this session uses them
+roofs --exp-id p4-roofs --phase 4
+# our batched decode loop on LLM-S: B=1 equals generate, B=4 equals generate on the same padded batch (batch A lost
+# this line to a quoting bug in the driver, fixed)
+!LLMSERVE_BATCHED_BACKEND=configs/backends/hf_batched_t4.yaml python -m pytest -q -s -p no:cacheprovider -m smoke tests/test_smoke_batched.py -k "not server" 2>&1 | tail -8
+# P4-AC3 setting 1: dynamic(16, 0 ms), relaxed-tier sweep, then its censored strict test
+sweep --config configs/experiments/p4/p4-o1-dyn16-sweep.yaml
+sweep --config configs/experiments/p4/p4-o1-dyn16-censored.yaml
+# P4-AC6: profiled runs of setting 1 under load (evidence only, never latency points)
+run --config configs/experiments/p4/p4-o1-dyn16-profile.yaml
+# P4-AC3 setting 2: static(16, 2 s), relaxed-tier sweep, then its censored strict test
+sweep --config configs/experiments/p4/p4-o1-static16-sweep.yaml
+sweep --config configs/experiments/p4/p4-o1-static16-censored.yaml
+analyze p4-o1-dyn16-sweep
+analyze p4-o1-dyn16-censored
+analyze p4-o1-dyn16-profile
+analyze p4-o1-static16-sweep
+analyze p4-o1-static16-censored

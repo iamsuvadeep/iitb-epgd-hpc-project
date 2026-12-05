@@ -1,0 +1,94 @@
+..F.F.................................................................s. [ 37%]
+.................................sss.................................... [ 74%]
+......................s..........................                        [100%]
+=================================== FAILURES ===================================
+________________ test_figures_write_f2_per_platform_model_group ________________
+
+results = PosixPath('/tmp/pytest-of-root/pytest-0/test_figures_write_f2_per_plat0')
+
+    def test_figures_write_f2_per_platform_model_group(results):
+>       out = figures.make_all(results)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_analysis.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/llmserve/analysis/figures.py:147: in make_all
+    written.append(plot_f2(aggs, title, out_dir / f"F2_latency_{_slug(plat)}_{_slug(model)}.png"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/llmserve/analysis/figures.py:51: in plot_f2
+    import matplotlib
+.venv/lib/python3.11/site-packages/matplotlib/__init__.py:1292: in <module>
+    rcParams['backend'] = os.environ.get('MPLBACKEND')
+    ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[ValueError("Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported val...wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']") raised in repr()] RcParams object at 0x792968c826f0>
+key = 'backend', val = 'module://matplotlib_inline.backend_inline'
+
+    def __setitem__(self, key, val):
+        if (key == "backend"
+                and val is rcsetup._auto_backend_sentinel
+                and "backend" in self):
+            return
+        valid_key = _api.getitem_checked(
+            self.validate, rcParam=key, _error_cls=KeyError
+        )
+        try:
+            cval = valid_key(val)
+        except ValueError as ve:
+>           raise ValueError(f"Key {key}: {ve}") from None
+E           ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']
+
+.venv/lib/python3.11/site-packages/matplotlib/__init__.py:784: ValueError
+________________ test_saturated_early_stopped_point_is_censored ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_saturated_early_stopped_p0')
+
+    def test_saturated_early_stopped_point_is_censored(tmp_path):
+        rd = make_run(tmp_path / "results" / "sat", "20261110T000001-abcdef1", 3.0, 0.0)
+        s = json.loads((rd / "summary.json").read_text())
+        s["early_stopped"] = True
+        s["latency"]["ttft_s"]["p95"] = None
+        (rd / "summary.json").write_text(json.dumps(s))
+        meta = json.loads((rd / "meta.json").read_text())
+        meta["config"]["loadgen"] = {"early_stop_ttft_s": 5.0}
+        (rd / "meta.json").write_text(json.dumps(meta))
+        (p,) = aggregate.aggregate_experiment(tmp_path / "results" / "sat")["points"]
+        assert p["all_valid_early_stopped"] and p["early_stop_ttft_s"] == 5.0 and p["ttft_p95_s"]["median"] is None
+>       assert figures.make_all(tmp_path)  # the censored marker path renders
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_analysis.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/llmserve/analysis/figures.py:147: in make_all
+    written.append(plot_f2(aggs, title, out_dir / f"F2_latency_{_slug(plat)}_{_slug(model)}.png"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/llmserve/analysis/figures.py:51: in plot_f2
+    import matplotlib
+.venv/lib/python3.11/site-packages/matplotlib/__init__.py:1292: in <module>
+    rcParams['backend'] = os.environ.get('MPLBACKEND')
+    ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[ValueError("Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported val...wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']") raised in repr()] RcParams object at 0x792968b5bfb0>
+key = 'backend', val = 'module://matplotlib_inline.backend_inline'
+
+    def __setitem__(self, key, val):
+        if (key == "backend"
+                and val is rcsetup._auto_backend_sentinel
+                and "backend" in self):
+            return
+        valid_key = _api.getitem_checked(
+            self.validate, rcParam=key, _error_cls=KeyError
+        )
+        try:
+            cval = valid_key(val)
+        except ValueError as ve:
+>           raise ValueError(f"Key {key}: {ve}") from None
+E           ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']
+
+.venv/lib/python3.11/site-packages/matplotlib/__init__.py:784: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_analysis.py::test_figures_write_f2_per_platform_model_group
+FAILED tests/test_analysis.py::test_saturated_early_stopped_point_is_censored
+2 failed, 186 passed, 5 skipped, 2 deselected in 38.58s

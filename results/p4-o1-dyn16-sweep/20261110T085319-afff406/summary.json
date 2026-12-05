@@ -1,0 +1,226 @@
+{
+  "run_id": "20261110T085319-afff406",
+  "exp_id": "p4-o1-dyn16-sweep",
+  "n_requests_total": 225,
+  "n_records": 225,
+  "n_warmup_excluded": 23,
+  "n_measured": 202,
+  "n_ok": 202,
+  "success_rate": 1.0,
+  "window_s": 509.924934107,
+  "achieved_rps": 0.396136737956833,
+  "output_tokens_per_s": 27.68054483297375,
+  "goodput_rps": 0.13139188833221688,
+  "latency": {
+    "ttft_s": {
+      "n": 202,
+      "mean": 1.6105566972920786,
+      "p50": 1.505006055,
+      "p90": 3.2101576798000004,
+      "p95": 3.88066206145,
+      "p99": 4.95015349514
+    },
+    "tpot_s": {
+      "n": 202,
+      "mean": 0.04152993461187791,
+      "p50": 0.04080133088823529,
+      "p90": 0.04672658084199463,
+      "p95": 0.047206958695984846,
+      "p99": 0.050914362656684066
+    },
+    "e2e_s": {
+      "n": 202,
+      "mean": 4.469432250267327,
+      "p50": 4.309652976500001,
+      "p90": 6.3248290697,
+      "p95": 7.767828941999999,
+      "p99": 8.791793526990004
+    },
+    "itl_s": {
+      "n": 13906,
+      "mean": 0.04092945658068469,
+      "p50": 0.040194433,
+      "p90": 0.04579432,
+      "p95": 0.0473387815,
+      "p99": 0.0527929383
+    }
+  },
+  "output_len": {
+    "n": 202,
+    "mean": 69.87623762376238,
+    "p50": 67.0,
+    "p95": 112.74999999999994
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 202,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 3.88066206145,
+    "tpot_p95_s": 0.047206958695984846,
+    "success_rate": 1.0,
+    "meets": false
+  },
+  "slo_relaxed": {
+    "name": "text_relaxed",
+    "ttft_p95_max_s": 5.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 3.88066206145,
+    "tpot_p95_s": 0.047206958695984846,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "send_lag_ms": {
+    "n": 225,
+    "p50": 0.715663,
+    "p99": 1.24417356,
+    "max": 1.266528,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 5768,
+    "achieved_hz": 9.996075752454367,
+    "window_samples": 5097,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 80.93505983912105,
+    "mem_util_mean_pct": 73.22778104767511,
+    "mem_used_peak_mb": 7885.1875,
+    "power_mean_w": 61.56516774573335,
+    "sm_clock_mean_mhz": 866.9393761035903,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 76.67510300176575,
+    "temp_peak_c": 83.0,
+    "throttle_share": {
+      "sw_power_cap": 0.8640376692171866
+    }
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "idle_slot_tokens": 0,
+      "computed_prefill_tokens": 0,
+      "computed_decode_tokens": 0,
+      "useful_decode_tokens": 0,
+      "prompt_tokens": 0,
+      "batch_errors": 0,
+      "requests_cancelled": 0,
+      "waste_frac": null,
+      "batch_size_hist": {},
+      "policy": {
+        "kind": "dynamic",
+        "max_batch": 16,
+        "max_wait_ms": 0.0
+      },
+      "policy_desc": "dynamic(max_batch=16, max_wait=0 ms)",
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 7034.947265625,
+        "reserved_mb": 7280.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 8.342667695000046,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 5.686494309999944,
+        "policy": {
+          "kind": "dynamic",
+          "max_batch": 16,
+          "max_wait_ms": 0.0
+        }
+      }
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 10,
+      "batches_run": 148,
+      "requests_done": 225,
+      "tokens_generated": 15908,
+      "padding_tokens": 916,
+      "idle_slot_tokens": 2583,
+      "computed_prefill_tokens": 53847,
+      "computed_decode_tokens": 18266,
+      "useful_decode_tokens": 15683,
+      "prompt_tokens": 52931,
+      "batch_errors": 0,
+      "requests_cancelled": 0,
+      "waste_frac": 0.04852107109675093,
+      "batch_size_hist": {
+        "1": 97,
+        "2": 34,
+        "3": 12,
+        "4": 1,
+        "5": 4
+      },
+      "policy": {
+        "kind": "dynamic",
+        "max_batch": 16,
+        "max_wait_ms": 0.0
+      },
+      "policy_desc": "dynamic(max_batch=16, max_wait=0 ms)",
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 7034.947265625,
+        "reserved_mb": 7304.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 8.342667695000046,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 5.686494309999944,
+        "policy": {
+          "kind": "dynamic",
+          "max_batch": 16,
+          "max_wait_ms": 0.0
+        }
+      }
+    }
+  },
+  "client": {
+    "loop_stalls_over_5ms": 0,
+    "max_stall_ms": 0.0,
+    "worst_stalls": [],
+    "note": "stall = event-loop oversleep > 5 ms; low cpu_ms => process not scheduled by the OS"
+  }
+}

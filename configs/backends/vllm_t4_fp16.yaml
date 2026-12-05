@@ -1,0 +1,18 @@
+# O2 (P5): vLLM 0.7.3 (V0 engine, own venv .venv-vllm) serving Llama-3.2-3B-Instruct, FP16, prefix caching OFF.
+# Fair settings (SPEC 6.2 v1.5): CUDA graphs on, pure greedy, repetition_penalty 1.0 (the launcher passes them; they are
+# not configurable). max_model_len / max_num_seqs / gpu_memory_utilization are the SAME in every P5 vLLM config, so
+# each comparison changes one thing: prefix caching (H4) or the weights (H5). Chunked prefill is left at vLLM's
+# default (off for max_model_len <= 32k, V0), and recorded from the server log in every run's summary.backend.
+# Values: max_model_len 2048 holds the longest prompt (280 tokens, results/workload stats) + 256 new tokens with room to
+# spare; max_num_seqs 256 never binds (KV capacity binds first, a prediction in docs/notes/P5-engine-quant.md);
+# gpu_memory_utilization 0.90 is vLLM's usual setting and leaves ~1.4 GB for the CUDA context and graphs.
+name: vllm
+host: 127.0.0.1
+port: 8131
+model: configs/models/llm_s.yaml
+device: cuda
+python: .venv-vllm/bin/python
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.90
+enable_prefix_caching: false

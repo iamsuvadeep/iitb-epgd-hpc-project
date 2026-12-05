@@ -1,0 +1,12 @@
+# P7-AC5 O4(d) split placement: the P6 ASR server (Whisper large-v3-turbo FP16, batch 1, SDPA) pinned to GPU 1, so it
+# never time-slices with the LLM on GPU 0. Only `gpus` differs from asr_whisper_t4.yaml.
+name: whisper
+host: 127.0.0.1
+port: 8140
+model: configs/models/asr_whisper_turbo.yaml
+device: cuda
+gpus: [1]
+attn_implementation: sdpa
+batching:
+  kind: none
+max_new_tokens: 128

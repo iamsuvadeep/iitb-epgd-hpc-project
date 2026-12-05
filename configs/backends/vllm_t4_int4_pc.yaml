@@ -1,0 +1,16 @@
+# O2/O3 (P5 session 2): vLLM 0.7.3 (V0, own venv), Llama-3.2-3B-Instruct, INT4-AWQ weights, prefix caching ON.
+# O3 (P5-AC3): the FP16 + prefix-cache configuration (vllm_t4_fp16_pc.yaml) with ONLY the weights changed to the prebuilt AWQ INT4 checkpoint.
+# sm75 (T4): no Marlin kernel, so vLLM selects the plain awq kernel (read from the server log into summary.backend.server_log).
+# Values shared by every P5 vLLM config (so each pair differs in ONE thing): max_model_len 2048, max_num_seqs 256,
+# gpu_memory_utilization 0.90, CUDA graphs on, pure greedy (see backends/vllm_launcher.py and docs/notes/P5-engine-quant.md §4).
+name: vllm
+host: 127.0.0.1
+port: 8134
+model: configs/models/llm_s_int4.yaml
+device: cuda
+python: .venv-vllm/bin/python
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.90
+enable_prefix_caching: true
+quantization: awq

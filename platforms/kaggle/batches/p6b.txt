@@ -1,0 +1,35 @@
+# needs-vllm
+# needs-audio
+# P6 session B (Kaggle, GPU T4 x1, ONE session, ONE card): the speech layer. Whisper large-v3-turbo FP16 (ASR server) co-located with the best
+# LLM-S configuration (SPEC 6.2 v1.6: vLLM FP16 + prefix cache + chunked prefill 512) at gpu_memory_utilization 0.70, behind the gateway.
+# P6-AC1..AC5: asrbench (H7: encoder time vs audio length and batch), back-to-back quality (WER, end-to-end chrF++ vs text on the same card),
+# low-load stages (F8), speech capacity sweeps with ASR batch 1 vs dynamic batching (the AC5 same-session pair), the gmu-0.70 text anchor,
+# profiles of both GPU processes. Run AFTER p6a has been merged (p6b-text-coloc-recheck starts from p6a's bracket).
+# Predicted ~3.6 GPU-h (docs/notes/P6-speech.md section 4, committed before the run). Ordered by importance: the lines after
+# "optional" are the ones to lose if the session must stop early. One command per line.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+# Whisper weights + tokenizer files before the first timed server start (setup.sh fetches LLM-S and the audio)
+!python platforms/kaggle/fetch_weights.py configs/models/asr_whisper_turbo.yaml
+roofs --exp-id p6b-roofs --phase 6
+# H7 / AC5 offline lever: Whisper alone on the GPU, batch sizes x audio-length groups, 3 repeats
+asrbench --config configs/backends/asr_whisper_t4.yaml --exp-id p6b-asrbench --phase 6 --sizes 1 2 4 8 16 --repeats 3
+# AC2 quality pair (same LLM config, same card): speech back to back (WER, end-to-end chrF++, zero-load stages), then text back to back
+run --config configs/experiments/p6/p6b-speech-svc.yaml
+run --config configs/experiments/p6/p6b-text-svc.yaml
+# AC3 low-load stages (F8); high load = the sweeps' capacity-point runs
+run --config configs/experiments/p6/p6b-speech-lowload.yaml
+# AC4/AC5 speech capacity (speech SLO, 60 s windows): ASR batch 1 vs dynamic batching, adjacent
+sweep --config configs/experiments/p6/p6b-speech-sweep-none.yaml
+sweep --config configs/experiments/p6/p6b-speech-sweep-dyn8.yaml
+# AC4 anchor: the same LLM configuration at gmu 0.70 in text mode, no ASR
+sweep --config configs/experiments/p6/p6b-text-coloc-recheck.yaml
+# optional: profiles of both GPU processes under speech load (H7 evidence; never latency points)
+run --config configs/experiments/p6/p6b-speech-profile.yaml
+roofs --exp-id p6b-roofs --phase 6
+analyze p6b-speech-svc
+analyze p6b-text-svc
+analyze p6b-speech-lowload
+analyze p6b-speech-sweep-none
+analyze p6b-speech-sweep-dyn8
+analyze p6b-text-coloc-recheck
+analyze p6b-speech-profile

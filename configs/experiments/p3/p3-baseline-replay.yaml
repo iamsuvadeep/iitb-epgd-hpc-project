@@ -1,0 +1,21 @@
+# P3-AC3(c): trace-replay capacity of the baseline (SPEC 7.5) -> results/p3-baseline-replay/replay.json.
+# The search replays the trace a real capacity point would use: 265 requests (27 warm-up + 238 measured), seed 1.
+# Validation: (a) the low-load runs; (b) one real run of 120 requests (100 measured) at the replay capacity.
+exp_id: p3-baseline-replay
+phase: 3
+description: Baseline hf_sequential trace-replay capacity, validated against real runs (AC3c).
+service_time_exp: p3-baseline-svc
+slo: text
+search:
+  n_requests: 265
+  seed: 1
+  start_rps: 0.01
+  rel_tol: 0.02
+spread:
+  n_seeds: 20
+  first_seed: 1
+validation:
+  a_exp: p3-baseline-lowload
+  b_exp: p3-baseline-validation
+  b_n_requests: 120
+  b_seed: 1

@@ -1,0 +1,184 @@
+{
+  "run_id": "20261112T135058-97e1f31",
+  "exp_id": "p6b-roofs",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "dtype": "float16",
+  "repeats": 3,
+  "warmup_iters": 5,
+  "memory": {
+    "copy": {
+      "bytes_per_iter": 2147483648,
+      "size_bytes": 1073741824,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.008961256149996188,
+          0.009137894500054245,
+          0.00914508295009
+        ],
+        "median": 0.009137894500054245,
+        "min": 0.008961256149996188,
+        "max": 0.00914508295009
+      },
+      "gbps": {
+        "repeats": [
+          239.64091775246413,
+          235.00858408764205,
+          234.82385668014808
+        ],
+        "median": 235.00858408764205,
+        "min": 234.82385668014808,
+        "max": 239.64091775246413
+      },
+      "rule": "bytes moved = 2 x size (each byte read once and written once)"
+    },
+    "read": {
+      "bytes_per_iter": 1073741824,
+      "size_bytes": 1073741824,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.003995981800107984,
+          0.004004821800117497,
+          0.004003664799893158
+        ],
+        "median": 0.004003664799893158,
+        "min": 0.003995981800107984,
+        "max": 0.004004821800117497
+      },
+      "gbps": {
+        "repeats": [
+          268.7053839862294,
+          268.11226006822517,
+          268.18974056685613
+        ],
+        "median": 268.18974056685613,
+        "min": 268.11226006822517,
+        "max": 268.7053839862294
+      },
+      "rule": "bytes moved = size (src.sum(): one streaming read)"
+    }
+  },
+  "matmul": {
+    "2048": {
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "flops_per_iter": 17179869184,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.00041053780005313457,
+          0.0004133128000830766,
+          0.0004297126999517786
+        ],
+        "median": 0.0004133128000830766,
+        "min": 0.00041053780005313457,
+        "max": 0.0004297126999517786
+      },
+      "tflops": {
+        "repeats": [
+          41.84722863954663,
+          41.566264535109525,
+          39.97989630264101
+        ],
+        "median": 41.566264535109525,
+        "min": 39.97989630264101,
+        "max": 41.84722863954663
+      }
+    },
+    "4096": {
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "flops_per_iter": 137438953472,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.00794285874999332,
+          0.007096980049936974,
+          0.00701102319999336
+        ],
+        "median": 0.007096980049936974,
+        "min": 0.00701102319999336,
+        "max": 0.00794285874999332
+      },
+      "tflops": {
+        "repeats": [
+          17.3034618640443,
+          19.365836243716164,
+          19.603266107025597
+        ],
+        "median": 19.365836243716164,
+        "min": 17.3034618640443,
+        "max": 19.603266107025597
+      }
+    },
+    "8192": {
+      "m": 8192,
+      "n": 8192,
+      "k": 8192,
+      "flops_per_iter": 1099511627776,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.05373169190006592,
+          0.053811923200009916,
+          0.0536521776999507
+        ],
+        "median": 0.05373169190006592,
+        "min": 0.0536521776999507,
+        "max": 0.053811923200009916
+      },
+      "tflops": {
+        "repeats": [
+          20.463000305684606,
+          20.432490838309185,
+          20.493327110131645
+        ],
+        "median": 20.463000305684606,
+        "min": 20.432490838309185,
+        "max": 20.493327110131645
+      }
+    }
+  },
+  "roofs": {
+    "bandwidth_gbps": 235.00858408764205,
+    "bandwidth_rule": "median over repeats of the large-copy bandwidth (primary roof)",
+    "read_bandwidth_gbps": 268.18974056685613,
+    "fp16_tflops": 41.566264535109525,
+    "fp16_tflops_size": 2048,
+    "fp16_rule": "best matrix size, median over repeats",
+    "ridge_flop_per_byte": 176.87126066683658
+  },
+  "nominal": {
+    "bandwidth_gbps": 320.0,
+    "fp16_tflops": 65.0
+  },
+  "torch_cuda_peak_allocated_mb": 2048.0166015625,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 85,
+    "achieved_hz": 9.976824055072306,
+    "window_samples": 80,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 58.425,
+    "mem_util_mean_pct": 25.875,
+    "mem_used_peak_mb": 2631.1875,
+    "power_mean_w": 47.67656250000001,
+    "sm_clock_mean_mhz": 562.5,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 70.6875,
+    "temp_peak_c": 74.0,
+    "throttle_share": {
+      "gpu_idle": 0.3125,
+      "sw_power_cap": 0.6
+    }
+  }
+}

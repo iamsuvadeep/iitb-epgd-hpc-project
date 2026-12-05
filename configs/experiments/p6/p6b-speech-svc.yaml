@@ -1,0 +1,26 @@
+# P6-AC2/AC3 (batch p6b): speech mode, back to back (20 dev warm-up utterances, then all 265 test utterances measured, one at a time):
+# WER on the full test manifest, end-to-end chrF++ (ASR text -> LLM) and the zero-load per-stage breakdown (upload, ASR, LLM TTFT,
+# decode). Whisper large-v3-turbo FP16 batch 1 + the best LLM-S configuration (SPEC 6.2 v1.6) at gpu_memory_utilization 0.70, both on
+# one T4. Service-time runs: never a load-test point (SPEC 7.5, ARCH 4).
+exp_id: p6b-speech-svc
+phase: 6
+description: Speech mode back to back, full test manifest (WER, end-to-end chrF++, zero-load stages); ASR batch 1 + best LLM-S at gmu 0.70.
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r1-n265-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10
+speech:
+  asr: configs/backends/asr_whisper_t4.yaml
+  gateway_port: 8150

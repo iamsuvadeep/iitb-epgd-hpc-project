@@ -1,0 +1,17 @@
+name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+_fwd_kernel,24661.0,24661.0,24661.0,0.0,24661.0,COMPUTATION,0
+others,44442.0,9524.0,21.0,3153.524907252096,3174.4285714285716,COMPUTATION,0
+"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",32848.0,32848.0,32848.0,0.0,32848.0,COMPUTATION,0
+"std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, c10::Half*, c10::Half const*, float, int, int)",13807.0,13807.0,13807.0,0.0,13807.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn,49865.0,49865.0,49865.0,0.0,49865.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn,526488.0,526488.0,526488.0,0.0,526488.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn,15239.0,15239.0,15239.0,0.0,15239.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn,574415.0,574415.0,574415.0,0.0,574415.0,COMPUTATION,0
+"void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",9817.0,9817.0,9817.0,0.0,9817.0,COMPUTATION,0
+"void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",13500.0,13500.0,13500.0,0.0,13500.0,COMPUTATION,0
+"void vllm::paged_attention_v1_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false>(unsigned short*, unsigned short const*, unsigned short const*, unsigned short const*, int, float, int const*, int const*, int, float const*, int, int, int, float const*, float const*, int, int, int, int, int)",119593.0,119593.0,119593.0,0.0,119593.0,COMPUTATION,0
+Memcpy DtoD (Device -> Device),715.0,3.0,0.0,0.7294798978787652,1.5853658536585367,MEMORY,0
+Memcpy DtoH (Device -> Pageable),18.0,1.0,0.0,0.50709255283711,0.5142857142857142,MEMORY,0
+Memcpy HtoD (Pageable -> Device),79.0,4.0,-1.0,1.8995797854642849,2.257142857142857,MEMORY,0
+Memcpy HtoD (Pinned -> Device),38.0,9.0,-1.0,0.9602301346952173,0.06785714285714285,MEMORY,0
+Memset (Device),-14.0,12.0,-1.0,0.5977270379866539,-0.007462686567164179,MEMORY,0

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "20261110T065224-7af9183",
+  "exp_id": "p4-batchbench",
+  "repeat": 0,
+  "git_commit": "7af9183",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "llmserve batchbench (CLI arguments)",
+  "config": {
+    "exp_id": "p4-batchbench",
+    "phase": 4,
+    "kind": "batchbench",
+    "backend": {
+      "host": "127.0.0.1",
+      "port": 8120,
+      "name": "hf_batched",
+      "model": "configs/models/llm_s.yaml",
+      "device": "cuda",
+      "attn_implementation": "sdpa",
+      "policy": {
+        "kind": "dynamic",
+        "max_batch": 64,
+        "max_wait_ms": 0.0
+      },
+      "fake": null
+    },
+    "backend_path": "configs/backends/hf_batched_t4.yaml",
+    "model": {
+      "id": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "role": "llm_s",
+      "dtype": "float16",
+      "tokenizer": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer_mirror": "unsloth/Llama-3.2-3B-Instruct",
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      },
+      "notes": ""
+    },
+    "sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "repeats": 3,
+    "seed": 1,
+    "max_tokens": 256,
+    "prompt": "configs/prompt.yaml",
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "command": "llmserve batchbench"
+  },
+  "platform": "kaggle",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "memory_gb": 31.35,
+    "gpu_uuids": [
+      "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+      "GPU-1477681b-349d-0e32-35c0-45cf616ab518"
+    ],
+    "backend_gpu": {
+      "index": 0,
+      "uuid": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e"
+    },
+    "torch_cuda": "12.1"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "role": "llm_s"
+    }
+  ],
+  "trace_id": "none (offline batches: first B of the seeded test permutation, seed 1)",
+  "seed": 1,
+  "start_utc": "2026-11-10T06:52:24Z",
+  "end_utc": "2026-11-10T06:58:32Z",
+  "backend_state": {
+    "method": "restart",
+    "detail": "fresh `llmserve batchbench` process; no server, no cache carried between batches"
+  },
+  "notes": "3 timed repeats per batch size inside this run (SPEC 7.1)"
+}

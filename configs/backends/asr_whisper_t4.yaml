@@ -1,0 +1,10 @@
+# P6 ASR server, batch 1 (the reference ASR configuration): one utterance per Whisper call, FIFO. FP16, SDPA attention.
+name: whisper
+host: 127.0.0.1
+port: 8140
+model: configs/models/asr_whisper_turbo.yaml
+device: cuda
+attn_implementation: sdpa
+batching:
+  kind: none
+max_new_tokens: 128

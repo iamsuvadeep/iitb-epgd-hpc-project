@@ -1,0 +1,114 @@
+{
+  "exp_id": "p2-dev-load-r0.12",
+  "series": "p2-dev-hf_sequential",
+  "n_runs": 3,
+  "points": [
+    {
+      "offered_rps": 0.12,
+      "users": 1.2,
+      "n_runs": 3,
+      "n_valid": 3,
+      "run_ids": [
+        "20261109T141520-7088c61",
+        "20261109T141913-7088c61",
+        "20261109T142306-7088c61"
+      ],
+      "trace_ids": [
+        "text-r0.12-n70-s1-ec374b59"
+      ],
+      "platform": "mac",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "backend": "hf_sequential",
+      "early_stopped": [
+        true,
+        true,
+        true
+      ],
+      "all_valid_early_stopped": true,
+      "early_stop_ttft_s": 5.0,
+      "verdict": {
+        "n_runs": 3,
+        "meets": false,
+        "success_rate": 0.0,
+        "ttft_p95_s": null,
+        "tpot_p95_s": null
+      },
+      "chrf_pp": {
+        "median": 1.4961901163541822,
+        "min": 1.4961901163541822,
+        "max": 1.4961901163541822
+      },
+      "bleu": {
+        "median": 0.002334736418625022,
+        "min": 0.002334736418625022,
+        "max": 0.002334736418625022
+      },
+      "ttft_p50_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "ttft_p95_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "tpot_p50_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "tpot_p95_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "e2e_p50_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "e2e_p95_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "itl_p50_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "itl_p95_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "achieved_rps": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "output_tokens_per_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "goodput_rps": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "success_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "send_lag_p99_ms": {
+        "median": 1.43224722,
+        "min": 1.4182020400000002,
+        "max": 2.091669540000001
+      }
+    }
+  ],
+  "convention": "per point: median and min-max over repeats with valid send lag (SPEC 7.1)"
+}

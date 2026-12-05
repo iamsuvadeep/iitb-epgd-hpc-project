@@ -1,0 +1,17 @@
+name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+others,56098.0,10203.0,30.0,3435.7687612748887,3739.866666666667,COMPUTATION,0
+"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",395395.0,395395.0,395395.0,0.0,395395.0,COMPUTATION,0
+"std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, c10::Half*, c10::Half const*, float, int, int)",30408.0,30408.0,30408.0,0.0,30408.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn,120698.0,120698.0,120698.0,0.0,120698.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn,101281.0,101281.0,101281.0,0.0,101281.0,COMPUTATION,0
+"void cublasLt::splitKreduce_kernel<32, 16, int, __half, __half, float, __half, true, false, false>(cublasLt::cublasSplitKParams<float>, __half const*, __half const*, __half*, float const*, float const*, __half const*, __half const*, __half*, void*, long, float*, int*)",11207.0,11207.0,11207.0,0.0,11207.0,COMPUTATION,0
+void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params),3353602.0,3353602.0,3353602.0,0.0,3353602.0,COMPUTATION,0
+"void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",25331.0,25331.0,25331.0,0.0,25331.0,COMPUTATION,0
+"void vllm::paged_attention_v2_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false, 512>(float*, float*, unsigned short*, unsigned short const*, unsigned short const*, unsigned short const*, int, float, int const*, int const*, int, float const*, int, int, int, float const*, float const*, int, int, int, int, int)",116644.0,116644.0,116644.0,0.0,116644.0,COMPUTATION,0
+"void vllm::reshape_and_cache_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, int, int, int, int, int, int, float const*, float const*)",20705.0,20705.0,20705.0,0.0,20705.0,COMPUTATION,0
+"void vllm::rotary_embedding_kernel<c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, int, int, int)",21045.0,21045.0,21045.0,0.0,21045.0,COMPUTATION,0
+Memcpy DtoD (Device -> Device),835.0,4.0,0.0,0.5954859498523946,1.0858257477243174,MEMORY,0
+Memcpy DtoH (Device -> Pageable),53.0,1.0,0.0,0.5012626282730047,0.4690265486725664,MEMORY,0
+Memcpy HtoD (Pageable -> Device),-5.0,5.0,-1.0,0.817109239625687,-0.04424778761061947,MEMORY,0
+Memcpy HtoD (Pinned -> Device),1063.0,11.0,-1.0,0.8592145632809776,0.5879424778761062,MEMORY,0
+Memset (Device),-12.0,1.0,-1.0,0.7002790694745477,-0.05357142857142857,MEMORY,0

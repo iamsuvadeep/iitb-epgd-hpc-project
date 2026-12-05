@@ -1,0 +1,22 @@
+# P7-AC0(a) (spec v1.7, ADR-014): the baseline's trace-replay capacity at both tiers on the p7a card. Inputs: this
+# session's service-time runs (p7a-baseline-svc); calibration: the FIXED step-2a idle-start factors of P3
+# (k_S 1.0311, d_F +35.0 ms from p3-baseline-lowload, as carried by results/p4-baseline-replay/replay.json), labelled
+# "trace-replay (calibrated; factors from P3 / P4 validation)"; the uncalibrated replay alongside; P4's (b)-run factors
+# and its (iv) overall scale replayed as a sensitivity. No new validation run (PHASES P7-AC0a). Search and spread as in
+# P3/P4. Runs on the Mac after the merge (no GPU).
+exp_id: p7a-baseline-replay
+phase: 7
+description: Baseline hf_sequential trace-replay capacity at both tiers on the p7a card, fixed P3 factors (P7-AC0a).
+service_time_exp: p7a-baseline-svc
+slo: text
+search:
+  n_requests: 265
+  seed: 1
+  start_rps: 0.01
+  rel_tol: 0.02
+spread:
+  n_seeds: 20
+  first_seed: 1
+fixed_calibration:
+  source_replay_exp: p4-baseline-replay
+  tiers: [strict, relaxed]

@@ -1,0 +1,21 @@
+# P5 session 2: batch-1 service-time runs (back to back, 20 dev warm-up + 265 test samples): B = 1 TPOT/TTFT, the full-manifest
+# chrF++ / output-length comparison against the P3 reference (SPEC 5.4), prefix-cache hit rate. Never a load test.
+exp_id: p5b-fp16pc-svc
+phase: 5
+description: vLLM FP16, prefix caching ON, service-time runs, full test manifest (P5-AC1/AC3).
+backend: configs/backends/vllm_t4_fp16_pc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n265-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10

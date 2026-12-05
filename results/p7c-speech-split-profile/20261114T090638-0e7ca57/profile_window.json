@@ -1,0 +1,27 @@
+{
+  "scheduled_open_unix": 1794647285.8287637,
+  "scheduled_close_unix": 1794647290.8287637,
+  "start_s": 20.0,
+  "duration_s": 5.0,
+  "t_load_start_unix": 1794647265.8287637,
+  "targets": {
+    "llm": {
+      "base": "http://127.0.0.1:8133",
+      "start_sent_unix": 1794647285.8291292,
+      "start_ack_unix": 1794647285.8463712,
+      "stop_sent_unix": 1794647290.8291261,
+      "stop_ack_unix": 1794647290.8484445,
+      "error": null
+    },
+    "asr": {
+      "base": "http://127.0.0.1:8140",
+      "start_sent_unix": 1794647285.8298934,
+      "start_ack_unix": 1794647286.2109566,
+      "stop_sent_unix": 1794647290.8298054,
+      "stop_ack_unix": 1794647294.4317882,
+      "error": null
+    }
+  },
+  "overlap_s": 4.618169546127319,
+  "rule": "every /start_profile sent at t_load_start + start_s, every /stop_profile duration_s later; overlap_s = earliest stop sent - latest start acknowledged (the common window, an upper bound on what both traces can cover)"
+}

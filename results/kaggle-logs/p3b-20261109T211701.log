@@ -1,0 +1,208 @@
+== date
+2026-11-09T21:17:01Z
+== git
+0e2c0cca85120068145b0dd49bbda3552281ca3b
+?? results/kaggle-logs/p3b-20261109T211701.log
+?? results/kaggle-logs/p3b-env.txt
+== nvidia-smi
+Mon Nov  9 21:17:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   48C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   38C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-5e2fea6d-9a78-e298-5efa-156edfef96cf)
+GPU 1: Tesla T4 (UUID: GPU-a24b046b-6864-e238-4fb2-e44724c5fd96)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00,  8.55it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:24<00:00,  2.42s/it]Fetching 10 files: 100%|██████████| 10/10 [00:24<00:00,  2.42s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 24 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 21:18:49 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+245 passed, 5 skipped, 4 deselected, 41 warnings in 140.52s (0:02:20)
+==== 21:21:12 roofs --exp-id p3-roofs
+roofs on Tesla T4: copy 235.6 GB/s, read 269.4 GB/s, FP16 matmul 43.35 TFLOP/s (n=2048) -> results/p3-roofs/20261109T212113-0e2c0cc
+==== 21:21:23 run --config configs/experiments/p3/p3-baseline-validation.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1984.69it/s]
+[p3-baseline-validation rep 0] 20261109T212127-0e2c0cc: trace text-r0.025-n120-s1-ec374b59 (120 requests @ 0.025 req/s)
+  server pid 680 healthy after 16.4 s
+  done: ok 100/100 measured, P95 TTFT 0.887467731649999, P95 TPOT 0.041498372240277775, send-lag P99 1.23 ms, SLO PASS
+run directories:
+  results/p3-baseline-validation/20261109T212127-0e2c0cc
+==== 22:46:20 analyze p3-baseline-validation
+20261109T212127-0e2c0cc: consistent; P95 TTFT 0.887467731649999, P95 TPOT 0.041498372240277775, SLO PASS
+aggregate -> results/p3-baseline-validation/aggregate.json
+==== 22:46:21 !bash platforms/kaggle/vllm_probe.sh
+== date
+2026-11-09T22:46:21Z
+== resolved
+Using Python 3.11.18 environment at: .venv-vllm
+tokenizers==0.21.4
+torch==2.5.1
+transformers==4.49.0
+triton==3.1.0
+vllm==0.7.3
+xformers==0.0.28.post3
+vllm 0.7.3 torch 2.5.1+cu124 cuda 12.4 Tesla T4
+INFO 11-09 22:48:00 __init__.py:207] Automatically detected platform cuda.
+WARNING 11-09 22:48:00 config.py:2448] Casting torch.bfloat16 to torch.float16.
+INFO 11-09 22:48:09 config.py:549] This model supports multiple tasks: {'score', 'classify', 'generate', 'reward', 'embed'}. Defaulting to 'generate'.
+WARNING 11-09 22:48:09 cuda.py:95] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 11-09 22:48:09 config.py:685] Async output processing is not supported on the current platform type cuda.
+INFO 11-09 22:48:09 llm_engine.py:234] Initializing a V0 LLM engine (v0.7.3) with config: model='Qwen/Qwen2.5-0.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-0.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=7ae557604adf67be50417f59c2c2f167def9a775, override_neuron_config=None, tokenizer_revision=7ae557604adf67be50417f59c2c2f167def9a775, trust_remote_code=False, dtype=torch.float16, max_seq_len=1024, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=Qwen/Qwen2.5-0.5B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}, use_cached_outputs=False, 
+ERROR 11-09 22:48:11 config.py:102] Error retrieving file list: 404 Client Error. (Request ID: Root=1-6af24dab-3649288848215c1a6be5f979;d4fd22a1-65e5-4745-a578-b232fbc38b5a)
+ERROR 11-09 22:48:11 config.py:102] 
+ERROR 11-09 22:48:11 config.py:102] Repository Not Found for url: https://huggingface.co/api/models/vllm/tree/main?recursive=True&expand=False.
+ERROR 11-09 22:48:11 config.py:102] Please make sure you specified the correct `repo_id` and `repo_type`.
+ERROR 11-09 22:48:11 config.py:102] If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication, retrying 1 of 2
+ERROR 11-09 22:48:13 config.py:100] Error retrieving file list: 404 Client Error. (Request ID: Root=1-6af24dad-7d89a6eb3e5807731bab7ba0;8f4c55f1-0d1e-4b3b-bf0f-51044f1fb962)
+ERROR 11-09 22:48:13 config.py:100] 
+ERROR 11-09 22:48:13 config.py:100] Repository Not Found for url: https://huggingface.co/api/models/vllm/tree/main?recursive=True&expand=False.
+ERROR 11-09 22:48:13 config.py:100] Please make sure you specified the correct `repo_id` and `repo_type`.
+ERROR 11-09 22:48:13 config.py:100] If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+INFO 11-09 22:48:14 cuda.py:178] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 11-09 22:48:14 cuda.py:226] Using XFormers backend.
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/utils.py", line 1022, in inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 242, in __init__
+    self.llm_engine = self.engine_class.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/engine/llm_engine.py", line 489, in from_engine_args
+    engine = cls(
+             ^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/engine/llm_engine.py", line 273, in __init__
+    self.model_executor = executor_class(vllm_config=vllm_config, )
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/executor/executor_base.py", line 52, in __init__
+    self._init_executor()
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/executor/uniproc_executor.py", line 45, in _init_executor
+    self.collective_rpc("init_worker", args=([kwargs], ))
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/executor/uniproc_executor.py", line 56, in collective_rpc
+    answer = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/utils.py", line 2196, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/worker/worker_base.py", line 567, in init_worker
+    self.worker = worker_class(**kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/worker/worker.py", line 82, in __init__
+    self.model_runner: GPUModelRunnerBase = ModelRunnerClass(
+                                            ^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/worker/model_runner.py", line 1062, in __init__
+    self.attn_backend = get_attn_backend(
+                        ^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/attention/selector.py", line 95, in get_attn_backend
+    return _cached_get_attn_backend(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/attention/selector.py", line 154, in _cached_get_attn_backend
+    return resolve_obj_by_qualname(attention_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/utils.py", line 1877, in resolve_obj_by_qualname
+    module = importlib.import_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/attention/backends/xformers.py", line 20, in <module>
+    from vllm.attention.ops.paged_attn import (PagedAttention,
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/attention/ops/paged_attn.py", line 9, in <module>
+    from vllm.triton_utils import HAS_TRITON
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/triton_utils/__init__.py", line 9, in <module>
+    from vllm.triton_utils.custom_cache_manager import (
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/vllm/triton_utils/custom_cache_manager.py", line 5, in <module>
+    from triton.runtime.cache import (FileCacheManager, default_cache_dir,
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/__init__.py", line 8, in <module>
+    from .runtime import (
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/runtime/__init__.py", line 1, in <module>
+    from .autotuner import (Autotuner, Config, Heuristics, autotune, heuristics)
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/runtime/autotuner.py", line 9, in <module>
+    from ..testing import do_bench, do_bench_cudagraph
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/testing.py", line 7, in <module>
+    from . import language as tl
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/language/__init__.py", line 4, in <module>
+    from . import math
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/language/math.py", line 1, in <module>
+    from . import core
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/language/core.py", line 10, in <module>
+    from ..runtime.jit import jit
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/runtime/jit.py", line 12, in <module>
+    from ..runtime.driver import driver
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/runtime/driver.py", line 1, in <module>
+    from ..backends import backends
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/backends/__init__.py", line 50, in <module>
+    backends = _discover_backends()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/backends/__init__.py", line 44, in _discover_backends
+    driver = _load_module(name, os.path.join(root, name, 'driver.py'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/backends/__init__.py", line 12, in _load_module
+    spec.loader.exec_module(module)
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/backends/amd/driver.py", line 7, in <module>
+    from triton.runtime.build import _build
+  File "/kaggle/working/capstone-llm-serving/.venv-vllm/lib/python3.11/site-packages/triton/runtime/build.py", line 8, in <module>
+    import setuptools
+ModuleNotFoundError: No module named 'setuptools'
+==== batch p3b summary
+rc=0 143s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 11s  roofs --exp-id p3-roofs
+rc=0 5097s  run --config configs/experiments/p3/p3-baseline-validation.yaml
+rc=0 1s  analyze p3-baseline-validation
+rc=1 114s  !bash platforms/kaggle/vllm_probe.sh
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

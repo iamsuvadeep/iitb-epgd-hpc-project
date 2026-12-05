@@ -1,0 +1,37 @@
+{
+  "ranks": [
+    "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz"
+  ],
+  "per_rank": {
+    "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz": {
+      "decode": {
+        "n": 505,
+        "comm_us_median": 1965.2140000000002,
+        "span_us_median": 40642.07470703125,
+        "share_median": 0.047360372225549494,
+        "share_of_total": 0.04831398669989165,
+        "all_reduces_per_forward_median": 75,
+        "decode_rows_median": 2
+      },
+      "mixed": {
+        "n": 20,
+        "comm_us_median": 18487.966,
+        "span_us_median": 74632.41796875,
+        "share_median": 0.2385536290880323,
+        "share_of_total": 0.16581493281724372,
+        "all_reduces_per_forward_median": 75.0,
+        "decode_rows_median": 4.0
+      },
+      "prefill": {
+        "n": 4,
+        "comm_us_median": 18145.232,
+        "span_us_median": 69769.81860351562,
+        "share_median": 0.2064713012666998,
+        "share_of_total": 0.03287950799929237,
+        "all_reduces_per_forward_median": 75.0,
+        "decode_rows_median": 0.0
+      }
+    }
+  },
+  "rule": "comm = NCCL / custom all-reduce kernel time inside each forward (includes waiting for the other rank); share = comm / forward GPU span"
+}

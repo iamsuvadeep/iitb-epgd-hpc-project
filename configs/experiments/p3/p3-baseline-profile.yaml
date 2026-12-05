@@ -1,0 +1,22 @@
+# P3-AC5: profiler window under load. lambda = 1 req/s is far above the predicted service rate (~0.4 req/s at S ~ 2.5 s,
+# a prediction), so the queue is never empty during the window: the GPU trace shows steady-state batch-1 serving.
+# The window opens 30 s after the first request starts and lasts 3 s (bounded trace size). Profiling slows the server
+# inside the window, so these runs are evidence for the bottleneck analysis only, never latency or capacity points.
+exp_id: p3-baseline-profile
+phase: 3
+description: Baseline hf_sequential under load with a 3 s torch.profiler window, for HTA (AC5). Not a latency point.
+backend: configs/backends/hf_sequential_t4.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n40-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  start_s: 30
+  duration_s: 3

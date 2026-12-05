@@ -1,0 +1,12 @@
+{
+  "mode": "bracket_load",
+  "base": "http://127.0.0.1:8171",
+  "error": null,
+  "start_sent_unix": 1794678454.5497644,
+  "start_ack_unix": 1794678454.561825,
+  "start_ack_perf_ns": 1276523872340,
+  "stop_sent_unix": 1794678496.7312615,
+  "stop_sent_perf_ns": 1318693308731,
+  "stop_ack_unix": 1794678496.742063,
+  "rule": "bracket_load: /start_profile before the first request, /stop_profile after the last response; the engine is idle at both edges (P7: TP=2 deadlocked mid-step)"
+}

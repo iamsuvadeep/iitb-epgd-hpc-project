@@ -1,0 +1,21 @@
+# P6-AC3 (batch p6b): low-load per-stage breakdown (F8): open loop at 0.5 req/s (5 users), 70 requests (50 measured; the PHASES
+# low-load exception of SPEC 7.1), 3 runs. ASR batch 1 + best LLM-S at gmu 0.70 on one T4.
+exp_id: p6b-speech-lowload
+phase: 6
+series: p6b-speech-none
+description: Speech mode, low load 0.5 req/s (per-stage breakdown, F8); ASR batch 1 + best LLM-S at gmu 0.70.
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r0.5-n70-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10
+speech:
+  asr: configs/backends/asr_whisper_t4.yaml
+  gateway_port: 8150

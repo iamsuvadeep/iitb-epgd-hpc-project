@@ -1,0 +1,13 @@
+# O1 batcher (P4) on the Kaggle T4: LLM-S FP16, our decode loop (backends/hf_batched.py), same model, dtype and
+# attention kernel (sdpa) as the baseline hf_sequential_t4. Used by `llmserve batchbench` (which ignores the policy)
+# and the T4 smoke check; max_batch 64 is the top of the AC2 lever.
+name: hf_batched
+host: 127.0.0.1
+port: 8120
+model: configs/models/llm_s.yaml
+device: cuda
+attn_implementation: sdpa
+policy:
+  kind: dynamic
+  max_batch: 64
+  max_wait_ms: 0

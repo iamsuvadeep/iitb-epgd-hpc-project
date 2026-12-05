@@ -1,0 +1,15 @@
+# O1 batcher on the T4: static(B = 16, timeout 2 s): requests are grouped on arrival; a group is closed when it holds
+# 16 requests or 2 s after its first request arrived, then waits FIFO for the GPU. Swept setting 2 of P4 batch B
+# (P4-AC3). Chosen with the batching simulator (docs/notes/P4-batching.md §5.2, predictions): among static settings it
+# is monotone in load with a clear knee; a 1 s timeout forms smaller batches and saturates earlier, a 4 s timeout
+# leaves under 1 s of the relaxed 5 s TTFT budget. The timeout is the price: a lone request waits the full 2 s.
+name: hf_batched
+host: 127.0.0.1
+port: 8122
+model: configs/models/llm_s.yaml
+device: cuda
+attn_implementation: sdpa
+policy:
+  kind: static
+  batch_size: 16
+  timeout_ms: 2000

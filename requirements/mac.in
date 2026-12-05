@@ -1,0 +1,21 @@
+# Top-level runtime deps for the Mac (Apple M1, macOS 13.2). Compile with `make lock`.
+# torch 2.5.1 is pinned: newer releases dropped MPS on macOS 13.
+torch==2.5.1
+transformers<5  # 5.x requires torch>=2.6 (verified 2026-11-09); torch is pinned to 2.5.1
+huggingface_hub
+pydantic>=2
+pyyaml
+numpy<2.3
+# P2: serving + harness (ARCH §6 key libs)
+fastapi
+uvicorn
+httpx
+python-multipart  # P6: FastAPI multipart parsing for the ASR server and the gateway (ARCH 3.3 multipart audio)
+aiohttp  # P5: the load generator's streaming client (cheaper per SSE chunk than httpx: docs/notes/P5-engine-quant.md §7)
+sacrebleu
+jiwer
+psutil
+nvidia-ml-py  # pynvml module; only used on NVIDIA hosts, imported lazily
+matplotlib
+safetensors
+markdown==3.7  # P8: report build (report.md -> self-contained HTML; SPEC 9.4)

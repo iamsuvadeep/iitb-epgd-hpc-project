@@ -1,0 +1,17 @@
+# P3-AC7c harness check (M1, fake backend): real open-loop runs that the replay must predict (validation (a) analogue).
+# lambda = 2 req/s with mean S ~ 0.32 s: utilisation ~ 0.65, so queueing dominates TTFT.
+exp_id: p3-fake-replay-a
+phase: 3
+description: Fake backend (hash lengths), real open-loop runs at 2 req/s, replay validation (a) for AC7c.
+backend: configs/backends/fake_replay.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r2-n100-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 120
+telemetry:
+  enabled: true
+  hz: 10

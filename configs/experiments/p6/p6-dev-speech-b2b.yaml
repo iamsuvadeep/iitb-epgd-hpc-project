@@ -1,0 +1,25 @@
+# M1 dress rehearsal of the p6b speech path (DEV-ONLY harness check, never a result, never compared with T4 numbers): real FLEURS
+# test audio (32-bit float WAVs) -> speech client (multipart upload) -> gateway -> ASR server with Whisper tiny on the M1 CPU ->
+# the vLLM-like stepped fake LLM. back to back, 40-request trace, 3 runs. Checks run dirs, per-stage summary, WER and quality end to end.
+exp_id: p6-dev-speech-b2b
+phase: 6
+description: "DEV-ONLY M1 rehearsal of speech mode (back to back): Whisper tiny (CPU) + stepped fake LLM, real FLEURS audio."
+backend: configs/backends/fake_stepped_ab.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r1-n40-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 120
+telemetry:
+  enabled: true
+  hz: 10
+speech:
+  asr: configs/backends/asr_whisper_dev.yaml
+  gateway_port: 8150

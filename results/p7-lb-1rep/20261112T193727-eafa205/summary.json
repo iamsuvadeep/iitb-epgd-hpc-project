@@ -1,0 +1,255 @@
+{
+  "run_id": "20261112T193727-eafa205",
+  "exp_id": "p7-lb-1rep",
+  "n_requests_total": 534,
+  "n_records": 534,
+  "n_warmup_excluded": 54,
+  "n_measured": 480,
+  "n_ok": 480,
+  "success_rate": 1.0,
+  "window_s": 62.1116205,
+  "achieved_rps": 7.72802248815904,
+  "output_tokens_per_s": 542.1851777317579,
+  "goodput_rps": 7.72802248815904,
+  "latency": {
+    "ttft_s": {
+      "n": 480,
+      "mean": 0.06777999687291668,
+      "p50": 0.066404646,
+      "p90": 0.0695400459,
+      "p95": 0.07189735030000001,
+      "p99": 0.08907659006999961
+    },
+    "tpot_s": {
+      "n": 480,
+      "mean": 0.0636754577322515,
+      "p50": 0.06422278553533026,
+      "p90": 0.0685753221226118,
+      "p95": 0.06920679807425373,
+      "p99": 0.07065102094243145
+    },
+    "e2e_s": {
+      "n": 480,
+      "mean": 4.4619355581562505,
+      "p50": 4.365757312,
+      "p90": 6.5430178497,
+      "p95": 6.810340983349997,
+      "p99": 7.286508061319998
+    },
+    "itl_s": {
+      "n": 33196,
+      "mean": 0.06352973437432208,
+      "p50": 0.064507729,
+      "p90": 0.0709688335,
+      "p95": 0.072768094,
+      "p99": 0.07834472740000005
+    }
+  },
+  "output_len": {
+    "n": 480,
+    "mean": 70.15833333333333,
+    "p50": 68.0,
+    "p95": 107.0
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 480,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.07189735030000001,
+    "tpot_p95_s": 0.06920679807425373,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "slo_relaxed": {
+    "name": "text_relaxed",
+    "ttft_p95_max_s": 5.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.07189735030000001,
+    "tpot_p95_s": 0.06920679807425373,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "send_lag_ms": {
+    "n": 534,
+    "p50": 0.6897895,
+    "p99": 4.837263899999943,
+    "max": 17.34372,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "drift": {
+    "split": "by t_send over measured requests",
+    "first_half": {
+      "n": 240,
+      "ttft_p95_s": 0.07150343094999999,
+      "tpot_p95_s": 0.06994142135337995
+    },
+    "second_half": {
+      "n": 240,
+      "ttft_p95_s": 0.07231482295,
+      "tpot_p95_s": 0.06819170129807692
+    }
+  },
+  "test_subset": {
+    "n": 71,
+    "note": "measured successful requests on test samples (the ones with a Hindi reference), for comparison with the P3 reference (SPEC 4.1, 5.4)",
+    "output_len": {
+      "n": 71,
+      "mean": 73.84507042253522,
+      "p50": 77.0,
+      "p95": 108.0
+    },
+    "cap_hit": {
+      "rate": 0.0,
+      "n": 71,
+      "rule": "finish_reason",
+      "max_new_tokens": 256
+    }
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "mac",
+    "n_samples": 713,
+    "achieved_hz": 9.995289532676814,
+    "window_samples": 621,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": null,
+    "mem_util_mean_pct": null,
+    "mem_used_peak_mb": null,
+    "power_mean_w": null,
+    "sm_clock_mean_mhz": null,
+    "cpu_util_mean_pct": 13.559098228663448,
+    "proc_rss_peak_mb": 29.03125,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": null,
+    "temp_peak_c": null,
+    "throttle_share": null
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "requests_cancelled": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "gpu_memory": null
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 50,
+      "batches_run": 1184,
+      "requests_done": 534,
+      "requests_cancelled": 0,
+      "tokens_generated": 37622,
+      "padding_tokens": 0,
+      "gpu_memory": null
+    },
+    "replicas": {
+      "policy": "least_outstanding",
+      "sent": [
+        534
+      ],
+      "outstanding": [
+        0
+      ],
+      "max_outstanding": [
+        50
+      ],
+      "upstreams": [
+        "http://127.0.0.1:8161"
+      ],
+      "requests": 534,
+      "errors": 0
+    },
+    "replica_after": [
+      {
+        "queue_len": 0,
+        "active_batch_size": 0,
+        "max_in_system": 50,
+        "batches_run": 1184,
+        "requests_done": 534,
+        "requests_cancelled": 0,
+        "tokens_generated": 37622,
+        "padding_tokens": 0,
+        "gpu_memory": null
+      }
+    ]
+  },
+  "client": {
+    "workers": 2,
+    "loop_stalls_over_5ms": 101,
+    "max_stall_ms": 63.31,
+    "worst_stalls": [
+      {
+        "t_s": 46.891,
+        "wall_ms": 63.31,
+        "cpu_ms": 1.64
+      },
+      {
+        "t_s": 47.007,
+        "wall_ms": 60.85,
+        "cpu_ms": 1.79
+      },
+      {
+        "t_s": 46.999,
+        "wall_ms": 55.44,
+        "cpu_ms": 2.36
+      },
+      {
+        "t_s": 32.045,
+        "wall_ms": 55.43,
+        "cpu_ms": 2.44
+      },
+      {
+        "t_s": 46.941,
+        "wall_ms": 44.67,
+        "cpu_ms": 1.3
+      },
+      {
+        "t_s": 32.046,
+        "wall_ms": 44.43,
+        "cpu_ms": 1.45
+      },
+      {
+        "t_s": 46.892,
+        "wall_ms": 40.84,
+        "cpu_ms": 1.34
+      },
+      {
+        "t_s": 36.944,
+        "wall_ms": 31.54,
+        "cpu_ms": 2.19
+      },
+      {
+        "t_s": 46.923,
+        "wall_ms": 26.61,
+        "cpu_ms": 1.28
+      },
+      {
+        "t_s": 31.996,
+        "wall_ms": 22.74,
+        "cpu_ms": 1.02
+      }
+    ],
+    "per_worker_max_stall_ms": [
+      63.31,
+      60.85
+    ],
+    "note": "stall = event-loop oversleep > 5 ms in any worker; low cpu_ms => process not scheduled"
+  }
+}

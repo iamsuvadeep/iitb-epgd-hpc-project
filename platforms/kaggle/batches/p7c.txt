@@ -1,0 +1,23 @@
+# needs-vllm
+# needs-audio
+# P7 session C (Kaggle, GPU T4 x2, ONE session, run LAST: ADR-014): P7-AC5 speech placement. Split (ASR on GPU 1, best LLM-S at
+# gmu 0.70 on GPU 0) vs co-located (both on GPU 0, P6's configuration re-measured in this session), each with an aligned profile
+# of both GPU processes; then the CUDA MPS probe and, only if MPS works, the co-located sweep under MPS (COULD). Sustained card
+# test on both GPUs at the start and the end. Predicted ~3.5 GPU-h, ~5-5.5 with the MPS sweep (docs/notes/P7-multigpu.md
+# section 4, committed before the run).
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+!python platforms/kaggle/fetch_weights.py configs/models/asr_whisper_turbo.yaml
+roofs --exp-id p7c-roofs --phase 7 --sustained
+sweep --config configs/experiments/p7/p7c-speech-split-sweep.yaml
+run --config configs/experiments/p7/p7c-speech-split-profile.yaml
+sweep --config configs/experiments/p7/p7c-speech-coloc-recheck.yaml
+run --config configs/experiments/p7/p7c-speech-coloc-profile.yaml
+!bash platforms/kaggle/mps.sh probe
+# COULD: runs only if the daemon starts (the runner also refuses an mps: true run without one); the daemon is stopped after
+!bash platforms/kaggle/mps.sh start && python -u -m llmserve.cli sweep --config configs/experiments/p7/p7c-speech-coloc-mps-recheck.yaml; bash platforms/kaggle/mps.sh stop
+roofs --exp-id p7c-roofs --phase 7 --sustained
+analyze p7c-speech-split-sweep
+analyze p7c-speech-split-profile
+analyze p7c-speech-coloc-recheck
+analyze p7c-speech-coloc-profile
+analyze p7c-speech-coloc-mps-recheck

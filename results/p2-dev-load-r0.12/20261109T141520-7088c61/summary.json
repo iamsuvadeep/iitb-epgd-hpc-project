@@ -1,0 +1,180 @@
+{
+  "run_id": "20261109T141520-7088c61",
+  "exp_id": "p2-dev-load-r0.12",
+  "n_requests_total": 70,
+  "n_records": 70,
+  "n_warmup_excluded": 20,
+  "n_measured": 50,
+  "n_ok": 0,
+  "success_rate": 0.0,
+  "window_s": 0.0,
+  "achieved_rps": null,
+  "output_tokens_per_s": null,
+  "goodput_rps": null,
+  "latency": {
+    "ttft_s": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null
+    },
+    "tpot_s": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null
+    },
+    "e2e_s": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null
+    },
+    "itl_s": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p90": null,
+      "p95": null,
+      "p99": null
+    }
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": null,
+    "tpot_p95_s": null,
+    "success_rate": 0.0,
+    "meets": false
+  },
+  "send_lag_ms": {
+    "n": 23,
+    "p50": 1.085445,
+    "p99": 2.091669540000001,
+    "max": 2.256041,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "early_stopped": true,
+  "gpu": {
+    "source": "mac",
+    "n_samples": 1110,
+    "achieved_hz": 4.99977310355656,
+    "window_samples": 241,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": null,
+    "mem_util_mean_pct": null,
+    "mem_used_peak_mb": null,
+    "power_mean_w": null,
+    "sm_clock_mean_mhz": null,
+    "cpu_util_mean_pct": 17.2253112033195,
+    "proc_rss_peak_mb": 815.40625,
+    "mps_alloc_peak_mb": 967.55126953125,
+    "mps_driver_peak_mb": 1409.015625
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "requests_cancelled": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "gpu_memory": {
+        "device": "mps",
+        "allocated_mb": 942.29296875,
+        "driver_mb": 1390.75
+      },
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "load": {
+        "load_s": 5.17452466674149,
+        "n_params": 494032768,
+        "weight_bytes": 988065536,
+        "dtype": "torch.float16",
+        "device": "mps",
+        "attn_implementation": "eager",
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "warm_s": 2.1968308333307505
+      }
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "batches_run": 10,
+      "requests_done": 10,
+      "requests_cancelled": 13,
+      "tokens_generated": 1358,
+      "padding_tokens": 0,
+      "gpu_memory": {
+        "device": "mps",
+        "allocated_mb": 942.29296875,
+        "driver_mb": 1127.0
+      },
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "load": {
+        "load_s": 5.17452466674149,
+        "n_params": 494032768,
+        "weight_bytes": 988065536,
+        "dtype": "torch.float16",
+        "device": "mps",
+        "attn_implementation": "eager",
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "warm_s": 2.1968308333307505
+      }
+    }
+  },
+  "client": {
+    "loop_stalls_over_5ms": 6,
+    "max_stall_ms": 65.95,
+    "worst_stalls": [
+      {
+        "t_s": 9.011,
+        "wall_ms": 65.95,
+        "cpu_ms": 50.91
+      },
+      {
+        "t_s": 9.235,
+        "wall_ms": 42.1,
+        "cpu_ms": 0.1
+      },
+      {
+        "t_s": 204.443,
+        "wall_ms": 9.07,
+        "cpu_ms": 9.04
+      },
+      {
+        "t_s": 11.332,
+        "wall_ms": 7.38,
+        "cpu_ms": 0.1
+      },
+      {
+        "t_s": 210.984,
+        "wall_ms": 6.35,
+        "cpu_ms": 0.32
+      },
+      {
+        "t_s": 11.358,
+        "wall_ms": 6.19,
+        "cpu_ms": 0.23
+      }
+    ],
+    "note": "stall = event-loop oversleep > 5 ms; low cpu_ms => process not scheduled by the OS"
+  }
+}

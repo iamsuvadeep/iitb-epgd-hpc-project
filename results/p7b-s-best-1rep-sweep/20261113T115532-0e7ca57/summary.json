@@ -1,0 +1,363 @@
+{
+  "run_id": "20261113T115532-0e7ca57",
+  "exp_id": "p7b-s-best-1rep-sweep",
+  "n_requests_total": 834,
+  "n_records": 834,
+  "n_warmup_excluded": 84,
+  "n_measured": 750,
+  "n_ok": 750,
+  "success_rate": 1.0,
+  "window_s": 64.587205673,
+  "achieved_rps": 11.612206971721175,
+  "output_tokens_per_s": 789.583625249153,
+  "goodput_rps": 6.533801789421781,
+  "latency": {
+    "ttft_s": {
+      "n": 750,
+      "mean": 0.19487246007600012,
+      "p50": 0.1864478835,
+      "p90": 0.26392617920000006,
+      "p95": 0.2981127260499998,
+      "p99": 0.3630126106699999
+    },
+    "tpot_s": {
+      "n": 750,
+      "mean": 0.09355984497193437,
+      "p50": 0.09631097992035462,
+      "p90": 0.11384798803375,
+      "p95": 0.11537729349902714,
+      "p99": 0.11821167706652026
+    },
+    "e2e_s": {
+      "n": 750,
+      "mean": 6.454203636861339,
+      "p50": 5.982372485,
+      "p90": 9.645918396999999,
+      "p95": 11.471731237199998,
+      "p99": 15.309575454889998
+    },
+    "itl_s": {
+      "n": 50248,
+      "mean": 0.09213715050069693,
+      "p50": 0.0904608875,
+      "p90": 0.1199516891,
+      "p95": 0.13163438929999996,
+      "p99": 0.18044773966999988
+    }
+  },
+  "output_len": {
+    "n": 750,
+    "mean": 67.996,
+    "p50": 64.0,
+    "p95": 112.0
+  },
+  "cap_hit": {
+    "rate": 0.004,
+    "n": 750,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.2981127260499998,
+    "tpot_p95_s": 0.11537729349902714,
+    "success_rate": 1.0,
+    "meets": false
+  },
+  "slo_relaxed": {
+    "name": "text_relaxed",
+    "ttft_p95_max_s": 5.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.2981127260499998,
+    "tpot_p95_s": 0.11537729349902714,
+    "success_rate": 1.0,
+    "meets": false
+  },
+  "send_lag_ms": {
+    "n": 834,
+    "p50": 0.702367,
+    "p99": 3.937479129999993,
+    "max": 7.643254,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "drift": {
+    "split": "by t_send over measured requests",
+    "first_half": {
+      "n": 375,
+      "ttft_p95_s": 0.2958648925000001,
+      "tpot_p95_s": 0.11482845500192307
+    },
+    "second_half": {
+      "n": 375,
+      "ttft_p95_s": 0.2974944390000001,
+      "tpot_p95_s": 0.1161296640856277
+    }
+  },
+  "test_subset": {
+    "n": 107,
+    "note": "measured successful requests on test samples (the ones with a Hindi reference), for comparison with the P3 reference (SPEC 4.1, 5.4)",
+    "output_len": {
+      "n": 107,
+      "mean": 70.53271028037383,
+      "p50": 63.0,
+      "p95": 126.39999999999998
+    },
+    "cap_hit": {
+      "rate": 0.0,
+      "n": 107,
+      "rule": "finish_reason",
+      "max_new_tokens": 256
+    }
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 735,
+    "achieved_hz": 9.969986565967952,
+    "window_samples": 645,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 90.7984496124031,
+    "mem_util_mean_pct": 60.14883720930233,
+    "mem_used_peak_mb": 15349.1875,
+    "power_mean_w": 65.36411007751937,
+    "sm_clock_mean_mhz": 672.6976744186046,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 78.42325581395349,
+    "temp_peak_c": 82.0,
+    "throttle_share": {
+      "sw_power_cap": 0.9953488372093023
+    }
+  },
+  "backend": {
+    "before": {
+      "source": "vllm /metrics",
+      "gauges": {},
+      "cache_config": {
+        "block_size": "16",
+        "cache_dtype": "auto",
+        "calculate_kv_scales": "False",
+        "cpu_offload_gb": "0",
+        "enable_prefix_caching": "True",
+        "gpu_memory_utilization": "0.9",
+        "is_attention_free": "False",
+        "num_cpu_blocks": "2340",
+        "num_gpu_blocks": "3433",
+        "num_gpu_blocks_override": "None",
+        "sliding_window": "None",
+        "swap_space_bytes": "4294967296"
+      },
+      "request_success": null
+    },
+    "after": {
+      "source": "vllm /metrics",
+      "gauges": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 195150.0,
+        "generation_tokens_total": 57385.0,
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "gpu_cache_usage_perc": 0.0,
+        "gpu_prefix_cache_hit_rate": 0.8464143594953855
+      },
+      "cache_config": {
+        "block_size": "16",
+        "cache_dtype": "auto",
+        "calculate_kv_scales": "False",
+        "cpu_offload_gb": "0",
+        "enable_prefix_caching": "True",
+        "gpu_memory_utilization": "0.9",
+        "is_attention_free": "False",
+        "num_cpu_blocks": "2340",
+        "num_gpu_blocks": "3433",
+        "num_gpu_blocks_override": "None",
+        "sliding_window": "None",
+        "swap_space_bytes": "4294967296"
+      },
+      "request_success": {
+        "stop": 831.0,
+        "length": 3.0
+      }
+    },
+    "replicas": {
+      "policy": "least_outstanding",
+      "sent": [
+        834
+      ],
+      "outstanding": [
+        0
+      ],
+      "max_outstanding": [
+        117
+      ],
+      "upstreams": [
+        "http://127.0.0.1:8133"
+      ],
+      "requests": 834,
+      "errors": 0
+    },
+    "replica_after": [
+      {
+        "source": "vllm /metrics",
+        "gauges": {
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_total": 195150.0,
+          "generation_tokens_total": 57385.0,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "gpu_cache_usage_perc": 0.0,
+          "gpu_prefix_cache_hit_rate": 0.8464143594953855
+        },
+        "cache_config": {
+          "block_size": "16",
+          "cache_dtype": "auto",
+          "calculate_kv_scales": "False",
+          "cpu_offload_gb": "0",
+          "enable_prefix_caching": "True",
+          "gpu_memory_utilization": "0.9",
+          "is_attention_free": "False",
+          "num_cpu_blocks": "2340",
+          "num_gpu_blocks": "3433",
+          "num_gpu_blocks_override": "None",
+          "sliding_window": "None",
+          "swap_space_bytes": "4294967296"
+        },
+        "request_success": {
+          "stop": 831.0,
+          "length": 3.0
+        }
+      }
+    ],
+    "server_facts": {
+      "engine": "vllm V0 (VLLM_USE_V1=0)",
+      "gpu_blocks": 3433,
+      "block_size": 16,
+      "kv_capacity_tokens": 54928,
+      "gpu_memory_utilization": 0.9,
+      "max_num_seqs": 256,
+      "max_model_len": 2048,
+      "chunked_prefill": true,
+      "chunked_prefill_source": "config",
+      "enable_prefix_caching": true,
+      "quantization": null,
+      "cuda_graphs": true,
+      "enforce_eager": false,
+      "eager_ablation": null,
+      "served_decoding": {
+        "repetition_penalty": 1.0,
+        "temperature": 0.0,
+        "top_k": -1,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "weights_gb": 6.016,
+      "prefix_cache_hit_rate": 0.8464143594953855
+    },
+    "server_log": {
+      "sampling_defaults": {
+        "repetition_penalty": 1.0,
+        "temperature": 0.0,
+        "top_k": -1,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "gpu_blocks": 3433,
+      "cpu_blocks": 2340,
+      "max_concurrency": {
+        "tokens_per_request": 2048,
+        "x": 26.82
+      },
+      "weights_gb": 6.016,
+      "memory_gib": {
+        "total_gpu": 14.56,
+        "gpu_memory_utilization": 0.9,
+        "budget": 13.11,
+        "weights": 6.02,
+        "non_torch": 0.05,
+        "activation_peak": 1.17,
+        "kv_cache": 5.87
+      },
+      "kernel_lines": [
+        "INFO 11-13 11:55:55 cuda.py:226] Using XFormers backend."
+      ],
+      "cuda_graph": {
+        "seconds": 19,
+        "gib": 0.17
+      },
+      "init_engine_s": 24.3,
+      "chunked_prefill_line": "INFO 11-13 11:55:48 config.py:1555] Chunked prefill is enabled with max_num_batched_tokens=512.",
+      "eager_fallback_line": null
+    }
+  },
+  "client": {
+    "workers": 2,
+    "loop_stalls_over_5ms": 40,
+    "max_stall_ms": 25.95,
+    "worst_stalls": [
+      {
+        "t_s": 43.548,
+        "wall_ms": 25.95,
+        "cpu_ms": 0.69
+      },
+      {
+        "t_s": 58.348,
+        "wall_ms": 19.36,
+        "cpu_ms": 1.82
+      },
+      {
+        "t_s": 24.507,
+        "wall_ms": 11.74,
+        "cpu_ms": 3.05
+      },
+      {
+        "t_s": 44.015,
+        "wall_ms": 11.49,
+        "cpu_ms": 4.6
+      },
+      {
+        "t_s": 50.114,
+        "wall_ms": 10.45,
+        "cpu_ms": 4.07
+      },
+      {
+        "t_s": 24.505,
+        "wall_ms": 9.7,
+        "cpu_ms": 3.99
+      },
+      {
+        "t_s": 7.285,
+        "wall_ms": 9.26,
+        "cpu_ms": 2.42
+      },
+      {
+        "t_s": 54.514,
+        "wall_ms": 8.62,
+        "cpu_ms": 2.46
+      },
+      {
+        "t_s": 42.811,
+        "wall_ms": 8.44,
+        "cpu_ms": 5.96
+      },
+      {
+        "t_s": 42.811,
+        "wall_ms": 7.6,
+        "cpu_ms": 2.73
+      }
+    ],
+    "per_worker_max_stall_ms": [
+      25.95,
+      19.36
+    ],
+    "note": "stall = event-loop oversleep > 5 ms in any worker; low cpu_ms => process not scheduled"
+  }
+}

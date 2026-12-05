@@ -1,0 +1,2052 @@
+{
+  "figures": [
+    "report/figures/F1_batch_p4-batchbench_20261110t065224-7af9183.png",
+    "report/figures/F2_latency_kaggle_fake.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-1-8b-instruct.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct_p3.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct_p4.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct_p5.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct_p6.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct_p7.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct---openai-whisper-large-v3-turbo--speech.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct---openai-whisper-large-v3-turbo--speech_p6.png",
+    "report/figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct---openai-whisper-large-v3-turbo--speech_p7.png",
+    "report/figures/F2_latency_mac_qwen-qwen2-5-0-5b-instruct.png",
+    "report/figures/F2_latency_mac_fake.png",
+    "report/figures/F2_latency_mac_fake_p2.png",
+    "report/figures/F2_latency_mac_fake_p3.png",
+    "report/figures/F2_latency_mac_fake_p6.png",
+    "report/figures/F2_latency_mac_fake_p7.png",
+    "report/figures/F3_capacity_kaggle_meta-llama-llama-3-1-8b-instruct.png",
+    "report/figures/F3_capacity_kaggle_meta-llama-llama-3-2-3b-instruct.png",
+    "report/figures/F3_capacity_kaggle_meta-llama-llama-3-2-3b-instruct---openai-whisper-large-v3-turbo--speech.png",
+    "report/figures/F4_memory_p5.png",
+    "report/figures/F5_waterfall.png",
+    "report/figures/F5_waterfall_p6a.png",
+    "report/figures/F5_waterfall_p5_v15.png",
+    "report/figures/F7_multigpu.png",
+    "report/figures/F8_speech_stages.png",
+    "report/figures/F6_hta_temporal.png",
+    "report/figures/Fq_quality.png",
+    "report/figures/HoL_p4-o1-bringup_20261110t072154-7af9183.png",
+    "report/figures/HoL_p4-o1-dyn16-censored_20261110t095640-afff406.png",
+    "report/figures/HoL_p4-o1-dyn16-sweep_20261110t090827-afff406.png",
+    "report/figures/HoL_p4-o1-static16-censored_20261110t133228-afff406.png",
+    "report/figures/HoL_p4-o1-static16-sweep_20261110t121646-afff406.png",
+    "report/figures/HoL_p7a-o1-dyn16-recheck_20261112t214942-8b850d0.png",
+    "report/figures/R_roofline_p3.png",
+    "report/figures/R_roofline_p4.png",
+    "report/figures/R_roofline_p5.png",
+    "report/figures/R_roofline_p6.png",
+    "report/figures/R_roofline_p7a.png",
+    "report/figures/R_roofline_p7b.png"
+  ],
+  "source": "results/ only",
+  "replays": {
+    "F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct.png": [
+      "p4-baseline-replay",
+      "p7a-baseline-replay"
+    ],
+    "F2_latency_mac_fake.png": [
+      "p3-fake-replay"
+    ]
+  },
+  "f1": {
+    "F1_batch_p4-batchbench_20261110t065224-7af9183.png": {
+      "run_id": "20261110T065224-7af9183",
+      "roofs_match": "same card GPU-0c2ab7e1 (roofs run p4-roofs/20261110T064938-7af9183)",
+      "overhead_ms": 8.047493115626857,
+      "crossover_batch": 169.58998409254235
+    }
+  },
+  "f3": {
+    "F3_capacity_kaggle_meta-llama-llama-3-1-8b-instruct.png": {
+      "vllm FP16 (prefix cache on, chunked prefill 512) [card GPU-9ece4097, 904 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 90.0,
+          "upper_users": null,
+          "label": "sweep, bracket [90.0, 100.0]",
+          "reportable": true,
+          "source": "p7b-l-fp16tp2-sweep",
+          "clock_mhz": 904.4740973312402
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 90.0,
+          "upper_users": null,
+          "label": "sweep, bracket [90.0, 100.0]",
+          "reportable": true,
+          "source": "p7b-l-fp16tp2-sweep",
+          "clock_mhz": 904.4740973312402
+        }
+      },
+      "vllm INT4-AWQ (prefix cache on, chunked prefill 512) [card GPU-9ece4097, 599 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 16.0,
+          "upper_users": null,
+          "label": "sweep, bracket [16.0, 18.0]",
+          "reportable": true,
+          "source": "p7b-l-int4-1rep-sweep",
+          "clock_mhz": 598.6509146341464
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 16.0,
+          "upper_users": null,
+          "label": "sweep, bracket [16.0, 18.0]",
+          "reportable": true,
+          "source": "p7b-l-int4-1rep-sweep",
+          "clock_mhz": 598.6509146341464
+        }
+      }
+    },
+    "F3_capacity_kaggle_meta-llama-llama-3-2-3b-instruct.png": {
+      "hf_batched dynamic(max 16, wait 0 ms) [card GPU-a0ffb577, 642 MHz]": {
+        "strict": {
+          "kind": "censored",
+          "users": null,
+          "upper_users": 0.5,
+          "label": "< 0.05 req/s (< 0.5 users), censored",
+          "reportable": true,
+          "source": "p4-o1-dyn16-censored",
+          "clock_mhz": 642.1280394490733
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 6.0,
+          "upper_users": null,
+          "label": "sweep, bracket [6.0, 7.0]",
+          "reportable": true,
+          "source": "p4-o1-dyn16-sweep",
+          "clock_mhz": 923.987747957993
+        }
+      },
+      "hf_batched static(B=16, timeout 2000 ms) [card GPU-a0ffb577, 649 MHz]": {
+        "strict": {
+          "kind": "censored",
+          "users": null,
+          "upper_users": 0.5,
+          "label": "< 0.05 req/s (< 0.5 users), censored",
+          "reportable": true,
+          "source": "p4-o1-static16-censored",
+          "clock_mhz": 648.927601425904
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 3.0,
+          "upper_users": null,
+          "label": "sweep, bracket [3.0, 3.5]",
+          "reportable": true,
+          "source": "p4-o1-static16-sweep",
+          "clock_mhz": 904.5044247787611
+        }
+      },
+      "vllm FP16 (prefix cache off) [card GPU-1d5582f7, 564 MHz; v1.5 protocol (\u2248 12\u201345 s windows)]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 35.0,
+          "upper_users": null,
+          "label": "sweep, bracket [35.0, 40.0]",
+          "reportable": true,
+          "source": "p5-fp16-sweep-relaxed",
+          "clock_mhz": 596.1893203883495
+        },
+        "strict": {
+          "kind": "sweep",
+          "users": 40.0,
+          "upper_users": null,
+          "label": "sweep, bracket [40.0, None]",
+          "reportable": true,
+          "source": "p5-fp16-sweep-strict",
+          "clock_mhz": 563.5792349726776
+        }
+      },
+      "vllm FP16 (prefix cache off, chunked prefill 512) [card GPU-6326f303, 805 MHz; v1.5 protocol (\u2248 12\u201345 s windows)]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 60.0,
+          "upper_users": null,
+          "label": "sweep, bracket [60.0, 70.0]",
+          "reportable": true,
+          "source": "p5b-fp16-chk-sweep-relaxed",
+          "clock_mhz": 804.4240837696335
+        },
+        "strict": {
+          "kind": "sweep",
+          "users": 60.0,
+          "upper_users": null,
+          "label": "sweep, bracket [60.0, 70.0]",
+          "reportable": true,
+          "source": "p5b-fp16-chk-sweep-strict",
+          "clock_mhz": 805.0916230366493
+        }
+      },
+      "vllm FP16 (prefix cache off) [card GPU-6326f303, 861 MHz; v1.5 protocol (\u2248 12\u201345 s windows)]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 50.0,
+          "upper_users": null,
+          "label": "sweep, bracket [50.0, 60.0]",
+          "reportable": true,
+          "source": "p5b-fp16-sweep-relaxed",
+          "clock_mhz": 860.5369127516778
+        },
+        "strict": {
+          "kind": "sweep",
+          "users": 50.0,
+          "upper_users": null,
+          "label": "sweep, bracket [50.0, 60.0]",
+          "reportable": true,
+          "source": "p5b-fp16-sweep-strict",
+          "clock_mhz": 860.7847533632287
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512) [card GPU-6326f303, 925 MHz; v1.5 protocol (\u2248 12\u201345 s windows)]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 180.0,
+          "upper_users": null,
+          "label": "sweep, bracket [180.0, 200.0]",
+          "reportable": true,
+          "source": "p5b-fp16pc-chk-sweep-relaxed",
+          "clock_mhz": 935.7303370786517
+        },
+        "strict": {
+          "kind": "sweep",
+          "users": 180.0,
+          "upper_users": null,
+          "label": "sweep, bracket [180.0, 200.0]",
+          "reportable": true,
+          "source": "p5b-fp16pc-chk-sweep-strict",
+          "clock_mhz": 925.2808988764045
+        }
+      },
+      "vllm FP16 (prefix cache on) [card GPU-6326f303, 1002 MHz; v1.5 protocol (\u2248 12\u201345 s windows)]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 100.0,
+          "upper_users": null,
+          "label": "sweep, bracket [100.0, 120.0]",
+          "reportable": true,
+          "source": "p5b-fp16pc-sweep-relaxed",
+          "clock_mhz": 998.3596837944664
+        },
+        "strict": {
+          "kind": "sweep",
+          "users": 100.0,
+          "upper_users": null,
+          "label": "sweep, bracket [100.0, 120.0]",
+          "reportable": true,
+          "source": "p5b-fp16pc-sweep-strict",
+          "clock_mhz": 1001.6798418972332
+        }
+      },
+      "vllm INT4-AWQ (prefix cache on) [card GPU-6326f303, 895 MHz; v1.5 protocol (\u2248 12\u201345 s windows)]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 70.0,
+          "upper_users": null,
+          "label": "sweep, bracket [70.0, 80.0]",
+          "reportable": true,
+          "source": "p5b-int4pc-sweep-relaxed",
+          "clock_mhz": 895.7715133531158
+        },
+        "strict": {
+          "kind": "sweep",
+          "users": 70.0,
+          "upper_users": null,
+          "label": "sweep, bracket [70.0, 80.0]",
+          "reportable": true,
+          "source": "p5b-int4pc-sweep-strict",
+          "clock_mhz": 894.8076923076923
+        }
+      },
+      "vllm FP16 (prefix cache off) [card GPU-f7cdccaf, 496 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 28.119999999999997,
+          "upper_users": null,
+          "label": "sweep, bracket [28.119999999999997, 31.25]",
+          "reportable": true,
+          "source": "p6a-fp16-recheck",
+          "clock_mhz": 495.9078947368421
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 28.119999999999997,
+          "upper_users": null,
+          "label": "sweep, bracket [28.119999999999997, 31.25]",
+          "reportable": true,
+          "source": "p6a-fp16-recheck",
+          "clock_mhz": 495.9078947368421
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512) [card GPU-f7cdccaf, 535 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 90.0,
+          "upper_users": null,
+          "label": "sweep, bracket [90.0, 101.19999999999999]",
+          "reportable": true,
+          "source": "p6a-fp16pc-chk-recheck",
+          "clock_mhz": 534.6462264150944
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 90.0,
+          "upper_users": null,
+          "label": "sweep, bracket [90.0, 101.19999999999999]",
+          "reportable": true,
+          "source": "p6a-fp16pc-chk-recheck",
+          "clock_mhz": 534.6462264150944
+        }
+      },
+      "vllm FP16 (prefix cache on) [card GPU-f7cdccaf, 482 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 56.25,
+          "upper_users": null,
+          "label": "sweep, bracket [56.25, 62.5]",
+          "reportable": true,
+          "source": "p6a-fp16pc-recheck",
+          "clock_mhz": 481.57004830917873
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 56.25,
+          "upper_users": null,
+          "label": "sweep, bracket [56.25, 62.5]",
+          "reportable": true,
+          "source": "p6a-fp16pc-recheck",
+          "clock_mhz": 481.57004830917873
+        }
+      },
+      "vllm INT4-AWQ (prefix cache on) [card GPU-f7cdccaf, 563 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 35.0,
+          "upper_users": null,
+          "label": "sweep, bracket [35.0, 39.38]",
+          "reportable": true,
+          "source": "p6a-int4pc-recheck",
+          "clock_mhz": 563.3360258481422
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 35.0,
+          "upper_users": null,
+          "label": "sweep, bracket [35.0, 39.38]",
+          "reportable": true,
+          "source": "p6a-int4pc-recheck",
+          "clock_mhz": 563.3360258481422
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512, gmu 0.7) [card GPU-ad3468ad, 678 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 113.80000000000001,
+          "upper_users": null,
+          "label": "sweep, bracket [113.80000000000001, 126.5]",
+          "reportable": true,
+          "source": "p6b-text-coloc-recheck",
+          "clock_mhz": 677.6273885350319
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 113.80000000000001,
+          "upper_users": null,
+          "label": "sweep, bracket [113.80000000000001, 126.5]",
+          "reportable": true,
+          "source": "p6b-text-coloc-recheck",
+          "clock_mhz": 677.6273885350319
+        }
+      },
+      "vllm FP16 (prefix cache off) [card GPU-3de20c73, 567 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 35.16,
+          "upper_users": null,
+          "label": "sweep, bracket [35.16, 39.06]",
+          "reportable": true,
+          "source": "p7a-fp16-recheck",
+          "clock_mhz": 566.5714285714286
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 35.16,
+          "upper_users": null,
+          "label": "sweep, bracket [35.16, 39.06]",
+          "reportable": true,
+          "source": "p7a-fp16-recheck",
+          "clock_mhz": 566.5714285714286
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512) [card GPU-3de20c73, 659 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 113.80000000000001,
+          "upper_users": null,
+          "label": "sweep, bracket [113.80000000000001, 126.5]",
+          "reportable": true,
+          "source": "p7a-fp16pc-chk-recheck",
+          "clock_mhz": 658.6535433070866
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 113.80000000000001,
+          "upper_users": null,
+          "label": "sweep, bracket [113.80000000000001, 126.5]",
+          "reportable": true,
+          "source": "p7a-fp16pc-chk-recheck",
+          "clock_mhz": 658.6535433070866
+        }
+      },
+      "vllm FP16 (prefix cache on) [card GPU-3de20c73, 636 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 78.12,
+          "upper_users": null,
+          "label": "sweep, bracket [78.12, 93.75]",
+          "reportable": true,
+          "source": "p7a-fp16pc-recheck",
+          "clock_mhz": 636.2968515742128
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 78.12,
+          "upper_users": null,
+          "label": "sweep, bracket [78.12, 93.75]",
+          "reportable": true,
+          "source": "p7a-fp16pc-recheck",
+          "clock_mhz": 636.2968515742128
+        }
+      },
+      "vllm INT4-AWQ (prefix cache on) [card GPU-3de20c73, 658 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 44.31,
+          "upper_users": null,
+          "label": "sweep, bracket [44.31, 49.230000000000004]",
+          "reportable": true,
+          "source": "p7a-int4pc-recheck",
+          "clock_mhz": 658.475
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 44.31,
+          "upper_users": null,
+          "label": "sweep, bracket [44.31, 49.230000000000004]",
+          "reportable": true,
+          "source": "p7a-int4pc-recheck",
+          "clock_mhz": 658.475
+        }
+      },
+      "hf_batched dynamic(max 16, wait 0 ms) [card GPU-3de20c73, 1021 MHz]": {
+        "relaxed": {
+          "kind": "sweep",
+          "users": 7.0,
+          "upper_users": null,
+          "label": "sweep, bracket [7.0, 7.875]",
+          "reportable": true,
+          "source": "p7a-o1-dyn16-recheck",
+          "clock_mhz": 1020.7497449846991
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512) [card GPU-9ece4097, 674 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 112.5,
+          "upper_users": null,
+          "label": "sweep, bracket [112.5, 125.0]",
+          "reportable": true,
+          "source": "p7b-s-best-1rep-sweep",
+          "clock_mhz": 673.9064976228209
+        },
+        "relaxed": {
+          "kind": "sweep",
+          "users": 112.5,
+          "upper_users": null,
+          "label": "sweep, bracket [112.5, 125.0]",
+          "reportable": true,
+          "source": "p7b-s-best-1rep-sweep",
+          "clock_mhz": 673.9064976228209
+        }
+      },
+      "hf_sequential [card GPU-32471e19, 705 MHz]": {
+        "strict": {
+          "kind": "replay",
+          "users": 0.24304947199609378,
+          "upper_users": null,
+          "label": "trace-replay (calibrated), validated",
+          "reportable": true,
+          "validated": true,
+          "source": "p4-baseline-replay",
+          "clock_mhz": 705.1409313725491
+        },
+        "relaxed": {
+          "kind": "replay",
+          "users": 1.3600850829748188,
+          "upper_users": null,
+          "label": "trace-replay (calibrated); end-to-end check failed by -1.585 s (-24.6%)",
+          "reportable": true,
+          "validated": false,
+          "source": "p4-baseline-replay",
+          "clock_mhz": 705.1409313725491
+        }
+      },
+      "hf_sequential [card GPU-3de20c73, 953 MHz]": {
+        "strict": {
+          "kind": "replay",
+          "users": 0.2378414230005442,
+          "upper_users": null,
+          "label": "trace-replay (calibrated; factors from P3 / P4 validation)",
+          "reportable": true,
+          "validated": false,
+          "source": "p7a-baseline-replay",
+          "clock_mhz": 953.3918918918919
+        },
+        "relaxed": {
+          "kind": "replay",
+          "users": 1.3454342644059434,
+          "upper_users": null,
+          "label": "trace-replay (calibrated; factors from P3 / P4 validation)",
+          "reportable": true,
+          "validated": false,
+          "source": "p7a-baseline-replay",
+          "clock_mhz": 953.3918918918919
+        }
+      }
+    },
+    "F3_capacity_kaggle_meta-llama-llama-3-2-3b-instruct---openai-whisper-large-v3-turbo--speech.png": {
+      "vllm FP16 (prefix cache on, chunked prefill 512, gmu 0.7) + ASR dynamic(8, 0 ms) [card GPU-ad3468ad, 640 MHz]": {
+        "strict": {
+          "kind": "censored",
+          "users": null,
+          "upper_users": 2.5,
+          "label": "unresolved: < 2.5 users (no confirmed passing \u03bb; sweep note: bracket lower point failed on confirmation)",
+          "reportable": true,
+          "source": "p6b-speech-sweep-dyn8",
+          "clock_mhz": 639.7135578476451
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512, gmu 0.7) + ASR batch 1 [card GPU-ad3468ad, 600 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 1.875,
+          "upper_users": null,
+          "label": "sweep, bracket [1.875, 2.1879999999999997]",
+          "reportable": true,
+          "source": "p6b-speech-sweep-none",
+          "clock_mhz": 600.3151260504202
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512, gmu 0.7) + ASR batch 1 [card GPU-d0d66ad8, 972 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 5.470000000000001,
+          "upper_users": null,
+          "label": "sweep, bracket [5.470000000000001, 6.564]",
+          "reportable": true,
+          "source": "p7c-speech-coloc-mps-recheck",
+          "clock_mhz": 972.227027027027
+        }
+      },
+      "vllm FP16 (prefix cache on, chunked prefill 512, gmu 0.7) + ASR batch 1 [card GPU-2545544d, 650 MHz]": {
+        "strict": {
+          "kind": "sweep",
+          "users": 20.0,
+          "upper_users": null,
+          "label": "sweep, bracket [20.0, 22.450000000000003]",
+          "reportable": true,
+          "source": "p7d-speech-split-recheck",
+          "clock_mhz": 650.4337464251669
+        }
+      }
+    }
+  },
+  "f5": {
+    "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+    "sustained_clock_mhz": [
+      585.0,
+      525.0
+    ],
+    "rows": [
+      {
+        "name": "baseline (hf_sequential)",
+        "strict": {
+          "users": 0.2378414230005442,
+          "how": "trace replay"
+        },
+        "relaxed": {
+          "users": 1.3454342644059434,
+          "lo": 1.2204785205956308,
+          "hi": 1.3600850829748188,
+          "how": "trace replay, range (iii)+(iv)"
+        },
+        "tok_s": 9.284511846487353,
+        "tok_how": "derived: \u03bb \u00d7 reference n_out",
+        "card": "GPU-3de20c73",
+        "clock_mhz": 953.3918918918919,
+        "sources": [
+          "p7a-baseline-replay"
+        ],
+        "ref": null,
+        "strict_gain": null,
+        "relaxed_gain": null,
+        "tok_gain": null
+      },
+      {
+        "name": "O1 own dynamic batching",
+        "strict": {
+          "upper": 0.5,
+          "how": "censored"
+        },
+        "relaxed": {
+          "users": 7.0,
+          "how": "sweep, bracket [7.0, 7.875]"
+        },
+        "tok_s": 47.6505391584082,
+        "tok_how": "measured at capacity",
+        "card": "GPU-3de20c73, GPU-a0ffb577",
+        "clock_mhz": 1020.7497449846991,
+        "sources": [
+          "p4-o1-dyn16-censored",
+          "p7a-o1-dyn16-recheck"
+        ],
+        "ref": "baseline (hf_sequential)",
+        "strict_gain": null,
+        "relaxed_gain": [
+          5.14673683846998,
+          5.735455300420844
+        ],
+        "tok_gain": 5.132261118976979
+      },
+      {
+        "name": "O2 vLLM FP16",
+        "strict": {
+          "users": 35.16,
+          "how": "sweep, bracket [35.16, 39.06]"
+        },
+        "relaxed": {
+          "users": 35.16,
+          "how": "sweep, bracket [35.16, 39.06]"
+        },
+        "tok_s": 233.1316635095523,
+        "tok_how": "measured at capacity",
+        "card": "GPU-3de20c73",
+        "clock_mhz": 566.5714285714286,
+        "sources": [
+          "p7a-fp16-recheck"
+        ],
+        "ref": "O1 own dynamic batching",
+        "strict_gain": null,
+        "relaxed_gain": [
+          5.022857142857142,
+          5.022857142857142
+        ],
+        "tok_gain": 4.89252939477842
+      },
+      {
+        "name": "+ prefix caching",
+        "strict": {
+          "users": 78.12,
+          "how": "sweep, bracket [78.12, 93.75]"
+        },
+        "relaxed": {
+          "users": 78.12,
+          "how": "sweep, bracket [78.12, 93.75]"
+        },
+        "tok_s": 480.3357519694112,
+        "tok_how": "measured at capacity",
+        "card": "GPU-3de20c73",
+        "clock_mhz": 636.2968515742128,
+        "sources": [
+          "p7a-fp16pc-recheck"
+        ],
+        "ref": "O2 vLLM FP16",
+        "strict_gain": [
+          2.2218430034129697,
+          2.2218430034129697
+        ],
+        "relaxed_gain": [
+          2.2218430034129697,
+          2.2218430034129697
+        ],
+        "tok_gain": 2.0603625639626166
+      },
+      {
+        "name": "+ INT4-AWQ",
+        "strict": {
+          "users": 44.31,
+          "how": "sweep, bracket [44.31, 49.230000000000004]"
+        },
+        "relaxed": {
+          "users": 44.31,
+          "how": "sweep, bracket [44.31, 49.230000000000004]"
+        },
+        "tok_s": 286.0538886030145,
+        "tok_how": "measured at capacity",
+        "card": "GPU-3de20c73",
+        "clock_mhz": 658.475,
+        "sources": [
+          "p7a-int4pc-recheck"
+        ],
+        "ref": "+ prefix caching",
+        "strict_gain": [
+          0.5672043010752689,
+          0.5672043010752689
+        ],
+        "relaxed_gain": [
+          0.5672043010752689,
+          0.5672043010752689
+        ],
+        "tok_gain": 0.5955290386571745
+      },
+      {
+        "name": "ablation: + chunked prefill\n(on + prefix caching, FP16)",
+        "strict": {
+          "users": 113.80000000000001,
+          "how": "sweep, bracket [113.80000000000001, 126.5]"
+        },
+        "relaxed": {
+          "users": 113.80000000000001,
+          "how": "sweep, bracket [113.80000000000001, 126.5]"
+        },
+        "tok_s": 733.8954415418065,
+        "tok_how": "measured at capacity",
+        "card": "GPU-3de20c73",
+        "clock_mhz": 658.6535433070866,
+        "sources": [
+          "p7a-fp16pc-chk-recheck"
+        ],
+        "ref": "+ prefix caching",
+        "strict_gain": [
+          1.4567332309267793,
+          1.4567332309267793
+        ],
+        "relaxed_gain": [
+          1.4567332309267793,
+          1.4567332309267793
+        ],
+        "tok_gain": 1.527880109970541
+      }
+    ]
+  },
+  "f5_p6a": [
+    {
+      "name": "baseline (hf_sequential)",
+      "strict": {
+        "users": 0.24304947199609378,
+        "how": "trace replay"
+      },
+      "relaxed": {
+        "users": 1.3600850829748188,
+        "lo": 1.2472035201902696,
+        "hi": 1.3748954384979826,
+        "how": "trace replay, range (iii)+(iv)"
+      },
+      "tok_s": 9.385613551834155,
+      "tok_how": "derived: \u03bb \u00d7 reference n_out",
+      "card": "GPU-32471e19",
+      "clock_mhz": 705.1409313725491,
+      "sources": [
+        "p3-baseline-replay",
+        "p4-baseline-replay"
+      ],
+      "ref": null,
+      "strict_gain": null,
+      "relaxed_gain": null,
+      "tok_gain": null
+    },
+    {
+      "name": "O1 own dynamic batching",
+      "strict": {
+        "upper": 0.5,
+        "how": "censored"
+      },
+      "relaxed": {
+        "users": 6.0,
+        "how": "sweep, bracket [6.0, 7.0]"
+      },
+      "tok_s": 41.296805796016315,
+      "tok_how": "measured at capacity",
+      "card": "GPU-a0ffb577",
+      "clock_mhz": 923.987747957993,
+      "sources": [
+        "p4-o1-dyn16-censored",
+        "p4-o1-dyn16-sweep"
+      ],
+      "ref": "baseline (hf_sequential)",
+      "strict_gain": null,
+      "relaxed_gain": [
+        4.363968220415915,
+        4.8107625602954185
+      ],
+      "tok_gain": 4.400011311774712
+    },
+    {
+      "name": "O2 vLLM FP16",
+      "strict": {
+        "users": 28.119999999999997,
+        "how": "sweep, bracket [28.119999999999997, 31.25]"
+      },
+      "relaxed": {
+        "users": 28.119999999999997,
+        "how": "sweep, bracket [28.119999999999997, 31.25]"
+      },
+      "tok_s": 183.7606445886183,
+      "tok_how": "measured at capacity",
+      "card": "GPU-f7cdccaf",
+      "clock_mhz": 495.9078947368421,
+      "sources": [
+        "p6a-fp16-recheck"
+      ],
+      "ref": "O1 own dynamic batching",
+      "strict_gain": null,
+      "relaxed_gain": [
+        4.6866666666666665,
+        4.6866666666666665
+      ],
+      "tok_gain": 4.449754431282061
+    },
+    {
+      "name": "+ prefix caching",
+      "strict": {
+        "users": 56.25,
+        "how": "sweep, bracket [56.25, 62.5]"
+      },
+      "relaxed": {
+        "users": 56.25,
+        "how": "sweep, bracket [56.25, 62.5]"
+      },
+      "tok_s": 365.3459843233984,
+      "tok_how": "measured at capacity",
+      "card": "GPU-f7cdccaf",
+      "clock_mhz": 481.57004830917873,
+      "sources": [
+        "p6a-fp16pc-recheck"
+      ],
+      "ref": "O2 vLLM FP16",
+      "strict_gain": [
+        2.0003556187766716,
+        2.0003556187766716
+      ],
+      "relaxed_gain": [
+        2.0003556187766716,
+        2.0003556187766716
+      ],
+      "tok_gain": 1.988162291992891
+    },
+    {
+      "name": "+ INT4-AWQ",
+      "strict": {
+        "users": 35.0,
+        "how": "sweep, bracket [35.0, 39.38]"
+      },
+      "relaxed": {
+        "users": 35.0,
+        "how": "sweep, bracket [35.0, 39.38]"
+      },
+      "tok_s": 229.1500095227378,
+      "tok_how": "measured at capacity",
+      "card": "GPU-f7cdccaf",
+      "clock_mhz": 563.3360258481422,
+      "sources": [
+        "p6a-int4pc-recheck"
+      ],
+      "ref": "+ prefix caching",
+      "strict_gain": [
+        0.6222222222222222,
+        0.6222222222222222
+      ],
+      "relaxed_gain": [
+        0.6222222222222222,
+        0.6222222222222222
+      ],
+      "tok_gain": 0.6272137079790588
+    },
+    {
+      "name": "ablation: + chunked prefill\n(on + prefix caching, FP16)",
+      "strict": {
+        "users": 90.0,
+        "how": "sweep, bracket [90.0, 101.19999999999999]"
+      },
+      "relaxed": {
+        "users": 90.0,
+        "how": "sweep, bracket [90.0, 101.19999999999999]"
+      },
+      "tok_s": 575.4658126022016,
+      "tok_how": "measured at capacity",
+      "card": "GPU-f7cdccaf",
+      "clock_mhz": 534.6462264150944,
+      "sources": [
+        "p6a-fp16pc-chk-recheck"
+      ],
+      "ref": "+ prefix caching",
+      "strict_gain": [
+        1.6,
+        1.6
+      ],
+      "relaxed_gain": [
+        1.6,
+        1.6
+      ],
+      "tok_gain": 1.5751255995544446
+    }
+  ],
+  "f7": {
+    "rows": [
+      {
+        "group": "LLM-L 8B",
+        "name": "INT4-AWQ, 1 GPU",
+        "exp": "p7b-l-int4-1rep-sweep",
+        "gpus": 1,
+        "users": 16.0,
+        "bracket": [
+          16.0,
+          18.0
+        ],
+        "lower_bound": false,
+        "card": "GPU-9ece4097",
+        "sources": [
+          "p7b-l-int4-1rep-sweep"
+        ],
+        "efficiency": null,
+        "efficiency_is_lower_bound": false
+      },
+      {
+        "group": "LLM-L 8B",
+        "name": "INT4-AWQ, 2 replicas",
+        "exp": "p7b-l-int4-2rep-sweep",
+        "gpus": 2,
+        "scales": "INT4-AWQ, 1 GPU",
+        "users": 32.0,
+        "bracket": [
+          32.0,
+          36.0
+        ],
+        "lower_bound": false,
+        "card": "GPU-9ece4097, GPU-f00129c2",
+        "sources": [
+          "p7b-l-int4-2rep-sweep"
+        ],
+        "efficiency": 1.0,
+        "efficiency_is_lower_bound": false
+      },
+      {
+        "group": "LLM-L 8B",
+        "name": "FP16, TP=2",
+        "exp": "p7b-l-fp16tp2-sweep",
+        "gpus": 2,
+        "users": 90.0,
+        "bracket": [
+          90.0,
+          100.0
+        ],
+        "lower_bound": false,
+        "card": "GPU-9ece4097, GPU-f00129c2",
+        "sources": [
+          "p7b-l-fp16tp2-sweep"
+        ],
+        "efficiency": null,
+        "efficiency_is_lower_bound": false
+      },
+      {
+        "group": "LLM-S 3B",
+        "name": "best, 1 GPU",
+        "exp": "p7b-s-best-1rep-sweep",
+        "gpus": 1,
+        "users": 112.5,
+        "bracket": [
+          112.5,
+          125.0
+        ],
+        "lower_bound": false,
+        "card": "GPU-9ece4097",
+        "sources": [
+          "p7b-s-best-1rep-sweep"
+        ],
+        "efficiency": null,
+        "efficiency_is_lower_bound": false
+      },
+      {
+        "group": "LLM-S 3B",
+        "name": "best, 2 replicas",
+        "exp": "p7b-s-best-2rep-sweep",
+        "gpus": 2,
+        "scales": "best, 1 GPU",
+        "users": 200.0,
+        "lower_bound": true,
+        "bracket": null,
+        "card": "GPU-9ece4097, GPU-f00129c2",
+        "sources": [
+          "p7b-s-best-2rep-sweep"
+        ],
+        "efficiency": 0.8888888888888888,
+        "efficiency_is_lower_bound": true
+      }
+    ],
+    "comm": [
+      {
+        "exp": "p7e-l-fp16tp2-profile-r1",
+        "run_id": "20261114T200215-8e7d14d",
+        "rank": "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz",
+        "kind": "decode",
+        "share_median": 0.047360372225549494,
+        "share_of_total": 0.04831398669989165,
+        "n": 505
+      },
+      {
+        "exp": "p7e-l-fp16tp2-profile-r1",
+        "run_id": "20261114T200215-8e7d14d",
+        "rank": "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz",
+        "kind": "mixed",
+        "share_median": 0.2385536290880323,
+        "share_of_total": 0.16581493281724372,
+        "n": 20
+      },
+      {
+        "exp": "p7e-l-fp16tp2-profile-r1",
+        "run_id": "20261114T200215-8e7d14d",
+        "rank": "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz",
+        "kind": "prefill",
+        "share_median": 0.2064713012666998,
+        "share_of_total": 0.03287950799929237,
+        "n": 4
+      },
+      {
+        "exp": "p7e-l-fp16tp2-profile-r1",
+        "run_id": "20261114T205006-8e7d14d",
+        "rank": "7e48766ae070_2072.1794689596275177883.pt.trace.json.gz",
+        "kind": "decode",
+        "share_median": 0.03990059191826405,
+        "share_of_total": 0.04039908876514336,
+        "n": 507
+      },
+      {
+        "exp": "p7e-l-fp16tp2-profile-r1",
+        "run_id": "20261114T205006-8e7d14d",
+        "rank": "7e48766ae070_2072.1794689596275177883.pt.trace.json.gz",
+        "kind": "mixed",
+        "share_median": 0.2109259078071432,
+        "share_of_total": 0.09433513162995344,
+        "n": 19
+      },
+      {
+        "exp": "p7e-l-fp16tp2-profile-r1",
+        "run_id": "20261114T205006-8e7d14d",
+        "rank": "7e48766ae070_2072.1794689596275177883.pt.trace.json.gz",
+        "kind": "prefill",
+        "share_median": 0.1787774111037449,
+        "share_of_total": 0.036160538426986855,
+        "n": 4
+      }
+    ],
+    "sustained": {
+      "GPU-9ece4097": [
+        600.0,
+        540.0
+      ],
+      "GPU-f00129c2": [
+        615.0,
+        600.0
+      ]
+    }
+  },
+  "f6": {
+    "rows": [
+      {
+        "name": "baseline (hf_sequential)",
+        "exp": "p3-baseline-profile",
+        "run_ids": [
+          "20261109T204759-9bc91b5",
+          "20261109T205122-9bc91b5",
+          "20261109T205448-9bc91b5"
+        ],
+        "n_runs": 3,
+        "offered_rps": 1.0,
+        "card": "GPU-32471e19-e675-c5be-be21-b674ac656981",
+        "idle_pct": 59.19,
+        "idle_range": [
+          58.44,
+          59.48
+        ],
+        "compute_pct": 40.81,
+        "non_compute_pct": 0.0
+      },
+      {
+        "name": "O1 dynamic(16)",
+        "exp": "p4-o1-dyn16-profile",
+        "run_ids": [
+          "20261110T111715-afff406",
+          "20261110T111906-afff406",
+          "20261110T112102-afff406"
+        ],
+        "n_runs": 3,
+        "offered_rps": 1.0,
+        "card": "GPU-a0ffb577-1964-81b8-0a55-82ed78a23957",
+        "idle_pct": 41.6,
+        "idle_range": [
+          39.91,
+          43.88
+        ],
+        "compute_pct": 58.39,
+        "non_compute_pct": 0.0
+      },
+      {
+        "name": "O2 vLLM FP16 + prefix caching",
+        "exp": "p5b-fp16pc-profile",
+        "run_ids": [
+          "20261111T083016-ea2dccd",
+          "20261111T083240-ea2dccd",
+          "20261111T083504-ea2dccd"
+        ],
+        "n_runs": 3,
+        "offered_rps": 8.0,
+        "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+        "idle_pct": 25.07,
+        "idle_range": [
+          24.34,
+          25.78
+        ],
+        "compute_pct": 74.89,
+        "non_compute_pct": 0.04
+      },
+      {
+        "name": "+ INT4-AWQ (prefix caching)",
+        "exp": "p5b-int4pc-profile",
+        "run_ids": [
+          "20261111T083730-ea2dccd",
+          "20261111T083955-ea2dccd",
+          "20261111T084218-ea2dccd"
+        ],
+        "n_runs": 3,
+        "offered_rps": 8.0,
+        "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+        "idle_pct": 21.18,
+        "idle_range": [
+          20.49,
+          22.08
+        ],
+        "compute_pct": 78.76,
+        "non_compute_pct": 0.05
+      },
+      {
+        "name": "best: FP16 + prefix + chunked prefill",
+        "exp": "p5c-fp16pc-chk-profile",
+        "run_ids": [
+          "20261111T124339-3ccaac2",
+          "20261111T124600-3ccaac2",
+          "20261111T124818-3ccaac2"
+        ],
+        "n_runs": 3,
+        "offered_rps": 8.0,
+        "card": "GPU-00e9fc92-376e-645e-72ef-d8c6e3ada77f",
+        "idle_pct": 21.64,
+        "idle_range": [
+          20.55,
+          21.77
+        ],
+        "compute_pct": 78.27,
+        "non_compute_pct": 0.08
+      }
+    ]
+  },
+  "fq": {
+    "ref_exp": "p3-baseline-svc",
+    "ref": {
+      "chrf": 42.91763519843116,
+      "n_out": 69.00754716981132,
+      "cap_hit": 0.0
+    },
+    "rows": [
+      {
+        "name": "baseline HF FP16 (P3 reference)",
+        "exp": "p3-baseline-svc",
+        "model": "LLM-S 3B",
+        "run_ids": [
+          "20261109T184653-9bc91b5",
+          "20261109T190025-9bc91b5",
+          "20261109T191357-9bc91b5"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-32471e19-e675-c5be-be21-b674ac656981",
+        "chrf": 42.91763519843116,
+        "chrf_range": [
+          42.91763519843116,
+          42.91763519843116
+        ],
+        "bleu": 18.19588171940927,
+        "wer": null,
+        "n_out": 69.00754716981132,
+        "cap_hit": 0.0,
+        "d_chrf": 0.0,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": 0.0,
+        "guard_tripped": false
+      },
+      {
+        "name": "vLLM FP16",
+        "exp": "p5-fp16-svc",
+        "model": "LLM-S 3B",
+        "run_ids": [
+          "20261110T181721-6560bd0",
+          "20261110T183705-6560bd0",
+          "20261110T185440-6560bd0"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-1d5582f7-3704-94fa-6a41-17e622f038a6",
+        "chrf": 42.999517739510175,
+        "chrf_range": [
+          42.999517739510175,
+          42.999517739510175
+        ],
+        "bleu": 18.195548657423217,
+        "wer": null,
+        "n_out": 69.07169811320755,
+        "cap_hit": 0.0,
+        "d_chrf": 0.08188254107901827,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": 0.0009296221359436085,
+        "guard_tripped": false
+      },
+      {
+        "name": "vLLM FP16 + prefix caching",
+        "exp": "p5b-fp16pc-svc",
+        "model": "LLM-S 3B",
+        "run_ids": [
+          "20261111T051354-ea2dccd",
+          "20261111T052500-ea2dccd",
+          "20261111T053553-ea2dccd"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+        "chrf": 42.88810599676812,
+        "chrf_range": [
+          42.88810599676812,
+          42.88810599676812
+        ],
+        "bleu": 18.198766334206628,
+        "wer": null,
+        "n_out": 68.86792452830188,
+        "cap_hit": 0.0,
+        "d_chrf": -0.029529201663038407,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": -0.0020232952370535795,
+        "guard_tripped": false
+      },
+      {
+        "name": "vLLM INT4-AWQ + prefix caching",
+        "exp": "p5b-int4pc-svc",
+        "model": "LLM-S 3B",
+        "run_ids": [
+          "20261111T054647-ea2dccd",
+          "20261111T055340-ea2dccd",
+          "20261111T060033-ea2dccd"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+        "chrf": 41.43290020237727,
+        "chrf_range": [
+          41.43290020237727,
+          41.43290020237727
+        ],
+        "bleu": 17.074947132197828,
+        "wer": null,
+        "n_out": 67.48679245283019,
+        "cap_hit": 0.0,
+        "d_chrf": -1.4847349960538878,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": -0.022037512987368002,
+        "guard_tripped": false
+      },
+      {
+        "name": "best (+ chunked prefill), text",
+        "exp": "p6b-text-svc",
+        "model": "LLM-S 3B",
+        "run_ids": [
+          "20261112T064854-97e1f31",
+          "20261112T070404-97e1f31",
+          "20261112T071911-97e1f31"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+        "chrf": 42.88370880594615,
+        "chrf_range": [
+          42.88370880594615,
+          42.88370880594615
+        ],
+        "bleu": 18.22663775865612,
+        "wer": null,
+        "n_out": 68.92075471698114,
+        "cap_hit": 0.0,
+        "d_chrf": -0.033926392485007284,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": -0.0012577240662764444,
+        "guard_tripped": false
+      },
+      {
+        "name": "best, speech (Whisper \u2192 LLM)",
+        "exp": "p6b-speech-svc",
+        "model": "LLM-S 3B",
+        "run_ids": [
+          "20261112T055740-97e1f31",
+          "20261112T061458-97e1f31",
+          "20261112T063157-97e1f31"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+        "chrf": 41.202031291124875,
+        "chrf_range": [
+          41.202031291124875,
+          41.202031291124875
+        ],
+        "bleu": 15.061142711158194,
+        "wer": 0.0587009378256339,
+        "n_out": 69.73584905660377,
+        "cap_hit": 0.0037735849056603774,
+        "d_chrf": -1.7156039073062814,
+        "d_cap_hit_pp": 0.37735849056603776,
+        "d_n_out_rel": 0.010553945425712197,
+        "guard_tripped": false
+      },
+      {
+        "name": "LLM-L FP16, TP=2",
+        "exp": "p7b-l-fp16tp2-svc",
+        "model": "LLM-L 8B",
+        "run_ids": [
+          "20261113T075334-0e7ca57",
+          "20261113T081255-0e7ca57",
+          "20261113T083158-0e7ca57"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+        "chrf": 47.52216940317658,
+        "chrf_range": [
+          47.52216940317658,
+          47.52216940317658
+        ],
+        "bleu": 23.088376446360638,
+        "wer": null,
+        "n_out": 66.28679245283018,
+        "cap_hit": 0.0,
+        "d_chrf": 4.60453420474542,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": -0.039426915295018294,
+        "guard_tripped": false
+      },
+      {
+        "name": "LLM-L INT4-AWQ, 1 GPU",
+        "exp": "p7b-l-int4-1rep-svc",
+        "model": "LLM-L 8B",
+        "run_ids": [
+          "20261113T085049-0e7ca57",
+          "20261113T090804-0e7ca57",
+          "20261113T092502-0e7ca57"
+        ],
+        "n_runs": 3,
+        "n_measured": 265,
+        "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+        "chrf": 45.965583071503794,
+        "chrf_range": [
+          45.965583071503794,
+          45.965583071503794
+        ],
+        "bleu": 21.19059663564907,
+        "wer": null,
+        "n_out": 66.33207547169812,
+        "cap_hit": 0.0,
+        "d_chrf": 3.047947873072637,
+        "d_cap_hit_pp": 0.0,
+        "d_n_out_rel": -0.03877071143435218,
+        "guard_tripped": false
+      }
+    ]
+  },
+  "roofline_phases": {
+    "R_roofline_p3.png": {
+      "phase": "P3",
+      "title": "R3 roofline, P3 baseline: Hugging Face, one request at a time (LLM-S FP16)",
+      "points": [
+        {
+          "label": "decode, batch 1",
+          "intensity": 0.9952152220181254,
+          "tflops": 0.16441060508180275,
+          "flops": 6425499648.0,
+          "bytes": 6456392050.525705,
+          "seconds": 0.03908202664179104,
+          "run": "p3-baseline-svc/20261109T184653-9bc91b5",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-32471e19-e675-c5be-be21-b674ac656981",
+          "same_card": true,
+          "attainable_tflops": 0.2380738050868746,
+          "frac_of_roof": 0.6905867070163738,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.6905867070163738
+        },
+        {
+          "label": "prefill (zero-load TTFT)",
+          "intensity": 233.87620770894864,
+          "tflops": 13.854577451142069,
+          "flops": 1509071000630.4768,
+          "bytes": 6452434881.7408,
+          "seconds": 0.108922196,
+          "run": "p3-baseline-svc/20261109T184653-9bc91b5",
+          "tokens": 234.8566,
+          "n_runs": 3,
+          "note": "TTFT includes request handling",
+          "card": "GPU-32471e19-e675-c5be-be21-b674ac656981",
+          "same_card": true,
+          "attainable_tflops": 42.55994094039111,
+          "frac_of_roof": 0.3255309369565763,
+          "bound": "compute",
+          "frac_of_large_matmul": 0.5732718506628628
+        }
+      ],
+      "card": "GPU-32471e19-e675-c5be-be21-b674ac656981",
+      "roofs_match": "same card GPU-32471e19 (roofs run p3-roofs/20261109T184640-9bc91b5)",
+      "roofs": {
+        "copy_gbps": 239.21841207784365,
+        "read_gbps": 269.6514593682071,
+        "burst_tflops": 42.55994094039111,
+        "large_matmul_tflops": 24.167552331624684,
+        "run": "p3-roofs/20261109T184640-9bc91b5",
+        "ridge_flop_per_byte": 177.91247994130882,
+        "sustained_60s_tflops": null,
+        "sustained_60s_sm_clock_mhz": null
+      },
+      "note": "every point is arithmetic: FLOPs and bytes from model size and measured lengths, time measured"
+    },
+    "R_roofline_p4.png": {
+      "phase": "P4",
+      "title": "R4 roofline, P4: my own request batching (LLM-S FP16, eager Hugging Face)",
+      "points": [
+        {
+          "label": "decode step, batch B B=1",
+          "intensity": 0.995469156473062,
+          "tflops": 0.18117500513968862,
+          "flops": 6425499648,
+          "bytes": 6454745088.0,
+          "seconds": 0.03546570699995755,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 1,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 0.23435150353364653,
+          "frac_of_roof": 0.7730908588503116,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.7730908588503116
+        },
+        {
+          "label": "decode step, batch B B=2",
+          "intensity": 1.9817480522507482,
+          "tflops": 0.35269236894190553,
+          "flops": 12850999296,
+          "bytes": 6484678656.0,
+          "seconds": 0.036436851000075876,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 2,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 0.46653945293020843,
+          "frac_of_roof": 0.755975441576784,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.755975441576784
+        },
+        {
+          "label": "decode step, batch B B=4",
+          "intensity": 3.9282032180468542,
+          "tflops": 0.63338354315516,
+          "flops": 25701998592,
+          "bytes": 6542940160.0,
+          "seconds": 0.04057888600004844,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 4,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 0.9247703199530528,
+          "frac_of_roof": 0.6849090303712543,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.6849090303712543
+        },
+        {
+          "label": "decode step, batch B B=8",
+          "intensity": 7.683477418641877,
+          "tflops": 1.0320350425352869,
+          "flops": 51403997184,
+          "bytes": 6690199552.0,
+          "seconds": 0.04980838349996475,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 8,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 1.8088300111729996,
+          "frac_of_roof": 0.5705539139446428,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.5705539139446428
+        },
+        {
+          "label": "decode step, batch B B=16",
+          "intensity": 14.782096422588456,
+          "tflops": 1.3961845808591484,
+          "flops": 102807994368,
+          "bytes": 6954899456.0,
+          "seconds": 0.07363495900000316,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 16,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 3.4799737384999387,
+          "frac_of_roof": 0.40120549342449385,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.40120549342449385
+        },
+        {
+          "label": "decode step, batch B B=32",
+          "intensity": 27.513452616792183,
+          "tflops": 1.7882643971531382,
+          "flops": 205615988736,
+          "bytes": 7473289216.0,
+          "seconds": 0.11498075399998697,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 32,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 6.477166013853762,
+          "frac_of_roof": 0.27608747302883513,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.27608747302883513
+        },
+        {
+          "label": "decode step, batch B B=64",
+          "intensity": 48.260553375491476,
+          "tflops": 2.0928992210662125,
+          "flops": 411231977472,
+          "bytes": 8521078784.0,
+          "seconds": 0.1964891444999921,
+          "run": "p4-batchbench/20261110T065224-7af9183",
+          "batch": 64,
+          "series": "decode step, batch B",
+          "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+          "same_card": true,
+          "attainable_tflops": 11.361410015939837,
+          "frac_of_roof": 0.184211221858019,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.184211221858019
+        },
+        {
+          "label": "O1 dynamic(16) at relaxed capacity",
+          "intensity": 1.7260412879881775,
+          "tflops": 0.2653526111058272,
+          "flops": 11183669207.976425,
+          "bytes": 6479375253.538563,
+          "seconds": 0.042146444918592436,
+          "run": "p4-o1-dyn16-sweep/20261110T090827-afff406",
+          "streams": 1.7405135507956104,
+          "tok_s": 41.296805796016315,
+          "rate_rps": 0.6,
+          "users": 6.0,
+          "tier": "relaxed",
+          "card": "GPU-a0ffb577-1964-81b8-0a55-82ed78a23957",
+          "same_card": false,
+          "attainable_tflops": 0.40634144048653625,
+          "frac_of_roof": 0.6530286716218388,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.6530286716218388
+        }
+      ],
+      "card": "GPU-0c2ab7e1-8935-26a2-2a56-0b842403427e",
+      "roofs_match": "same card GPU-0c2ab7e1 (roofs run p4-roofs/20261110T064938-7af9183)",
+      "roofs": {
+        "copy_gbps": 235.41814631801526,
+        "read_gbps": 269.27379283105455,
+        "burst_tflops": 41.836202432237776,
+        "large_matmul_tflops": 21.416385850745275,
+        "run": "p4-roofs/20261110T064938-7af9183",
+        "ridge_flop_per_byte": 177.71018541503264,
+        "sustained_60s_tflops": null,
+        "sustained_60s_sm_clock_mhz": null
+      },
+      "note": "every point is arithmetic: FLOPs and bytes from model size and measured lengths, time measured"
+    },
+    "R_roofline_p5.png": {
+      "phase": "P5",
+      "title": "R5 roofline, P5: vLLM, prefix caching, chunked prefill, INT4 (LLM-S, one card)",
+      "points": [
+        {
+          "label": "HF decode, batch 1",
+          "intensity": 0.9952152220181254,
+          "tflops": 0.16008487904010557,
+          "flops": 6425499648.0,
+          "bytes": 6456392050.525705,
+          "seconds": 0.04013807978947368,
+          "run": "p5b-hf-svc/20261111T084449-ea2dccd",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 0.2340393568204423,
+          "frac_of_roof": 0.684008370279895,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.684008370279895
+        },
+        {
+          "label": "vLLM FP16 decode, batch 1",
+          "intensity": 0.9899829891628781,
+          "tflops": 0.2217488518334291,
+          "flops": 6425499648.0,
+          "bytes": 6490515209.188951,
+          "seconds": 0.02897647313559322,
+          "run": "p5b-fp16pc-svc/20261111T051354-ea2dccd",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 0.23280892104626505,
+          "frac_of_roof": 0.9524929321302167,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.9524929321302167
+        },
+        {
+          "label": "vLLM INT4 decode, batch 1",
+          "intensity": 2.763700959461909,
+          "tflops": 0.3708725558021486,
+          "flops": 6425499648.0,
+          "bytes": 2324961977.525615,
+          "seconds": 0.017325357585714286,
+          "run": "p5b-int4pc-svc/20261111T054647-ea2dccd",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 0.6499245396235753,
+          "frac_of_roof": 0.5706394099489632,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.5706394099489632
+        },
+        {
+          "label": "vLLM FP16 at capacity",
+          "intensity": 21.141474935971164,
+          "tflops": 2.030774864304107,
+          "flops": 152047393163.1133,
+          "bytes": 7191900925.720762,
+          "seconds": 0.07487161469039352,
+          "run": "p5b-fp16-sweep-strict/20261111T063532-ea2dccd",
+          "streams": 23.663123724617986,
+          "tok_s": 316.0493308775149,
+          "rate_rps": 5.0,
+          "users": 50.0,
+          "tier": "strict",
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 4.971725800391826,
+          "frac_of_roof": 0.4084647757814922,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.4084647757814922
+        },
+        {
+          "label": "+ prefix caching at capacity",
+          "intensity": 36.65769158659887,
+          "tflops": 3.6049302462832746,
+          "flops": 287598312933.0277,
+          "bytes": 7845510736.910843,
+          "seconds": 0.07977916167158712,
+          "run": "p5b-fp16pc-sweep-strict/20261111T065143-ea2dccd",
+          "streams": 44.75890260495859,
+          "tok_s": 561.0350079787717,
+          "rate_rps": 10.0,
+          "users": 100.0,
+          "tier": "strict",
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 8.620590171493065,
+          "frac_of_roof": 0.41817673437303765,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.41817673437303765
+        },
+        {
+          "label": "+ INT4 at capacity",
+          "intensity": 56.43414600798263,
+          "tflops": 2.610753236930403,
+          "flops": 177557729823.232,
+          "bytes": 3146281859.1800146,
+          "seconds": 0.06801015404734143,
+          "run": "p5b-int4pc-sweep-strict/20261111T070503-ea2dccd",
+          "streams": 27.633295393378255,
+          "tok_s": 406.3113189560326,
+          "rate_rps": 7.0,
+          "users": 70.0,
+          "tier": "strict",
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 13.271311513539771,
+          "frac_of_roof": 0.19672157000209348,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.19672157000209348
+        },
+        {
+          "label": "+ chunked prefill at capacity",
+          "intensity": 50.3205217261417,
+          "tflops": 5.08112167828301,
+          "flops": 429044972436.236,
+          "bytes": 8526242529.265064,
+          "seconds": 0.08443902736476427,
+          "run": "p5b-fp16pc-chk-sweep-strict/20261111T072259-ea2dccd",
+          "streams": 66.7722349918392,
+          "tok_s": 790.7745633235788,
+          "rate_rps": 18.0,
+          "users": 180.0,
+          "tier": "strict",
+          "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+          "same_card": true,
+          "attainable_tflops": 11.833603706114543,
+          "frac_of_roof": 0.42938075369699447,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.42938075369699447
+        }
+      ],
+      "card": "GPU-6326f303-8c99-1b21-82b0-522f09797a84",
+      "roofs_match": "same card GPU-6326f303 (roofs run p5b-roofs/20261111T100322-ea2dccd)",
+      "roofs": {
+        "copy_gbps": 235.16456706304263,
+        "read_gbps": 268.9498292722504,
+        "burst_tflops": 42.134739678014256,
+        "large_matmul_tflops": 22.454766182070117,
+        "run": "p5b-roofs/20261111T100322-ea2dccd",
+        "ridge_flop_per_byte": 179.17129355086402,
+        "sustained_60s_tflops": null,
+        "sustained_60s_sm_clock_mhz": null
+      },
+      "note": "every point is arithmetic: FLOPs and bytes from model size and measured lengths, time measured"
+    },
+    "R_roofline_p6.png": {
+      "phase": "P6",
+      "title": "R6 roofline, P6: Whisper encoder vs the LLM on the same card",
+      "points": [
+        {
+          "label": "Whisper encoder, batch B B=1",
+          "intensity": 1792.96875,
+          "tflops": 15.3067070711538,
+          "flops": 2256076800000,
+          "bytes": 1258291200.0,
+          "seconds": 0.1473913879394531,
+          "run": "p6b-asrbench/20261112T055625-97e1f31",
+          "batch": 1,
+          "series": "Whisper encoder, batch B",
+          "card": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+          "same_card": true,
+          "attainable_tflops": 36.142990129413036,
+          "frac_of_roof": 0.42350417097054893,
+          "bound": "compute",
+          "frac_of_large_matmul": 0.7476071216480838
+        },
+        {
+          "label": "Whisper encoder, batch B B=8",
+          "intensity": 14343.75,
+          "tflops": 13.765482502819586,
+          "flops": 18048614400000,
+          "bytes": 1258291200.0,
+          "seconds": 1.311150146484375,
+          "run": "p6b-asrbench/20261112T055625-97e1f31",
+          "batch": 8,
+          "series": "Whisper encoder, batch B",
+          "card": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+          "same_card": true,
+          "attainable_tflops": 36.142990129413036,
+          "frac_of_roof": 0.380861750882567,
+          "bound": "compute",
+          "frac_of_large_matmul": 0.6723309399070034
+        },
+        {
+          "label": "LLM best config at text capacity",
+          "intensity": 48.91783443539947,
+          "tflops": 4.754224528761926,
+          "flops": 412962091767.92926,
+          "bytes": 8441953666.474831,
+          "seconds": 0.086862134775,
+          "run": "p6b-text-coloc-recheck/20261112T132548-97e1f31",
+          "streams": 64.26925755049535,
+          "tok_s": 739.899585900954,
+          "rate_rps": 11.38,
+          "users": 113.80000000000001,
+          "tier": "strict",
+          "card": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+          "same_card": true,
+          "attainable_tflops": 11.510514495331106,
+          "frac_of_roof": 0.4130331907136152,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.4130331907136152
+        }
+      ],
+      "card": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+      "roofs_match": "same card GPU-ad3468ad (roofs run p6b-roofs/20261112T055613-97e1f31)",
+      "roofs": {
+        "copy_gbps": 235.30302655837733,
+        "read_gbps": 268.2818579290007,
+        "burst_tflops": 36.142990129413036,
+        "large_matmul_tflops": 20.47426599871132,
+        "run": "p6b-roofs/20261112T055613-97e1f31",
+        "ridge_flop_per_byte": 153.60189224105102,
+        "sustained_60s_tflops": null,
+        "sustained_60s_sm_clock_mhz": null
+      },
+      "note": "every point is arithmetic: FLOPs and bytes from model size and measured lengths, time measured"
+    },
+    "R_roofline_p7a.png": {
+      "phase": "P7a",
+      "title": "R7a roofline, P7 one-card waterfall (session p7a, LLM-S)",
+      "points": [
+        {
+          "label": "baseline decode, batch 1",
+          "intensity": 0.9952152220181254,
+          "tflops": 0.16407533404940858,
+          "flops": 6425499648.0,
+          "bytes": 6456392050.525705,
+          "seconds": 0.039161886734693875,
+          "run": "p7a-baseline-svc/20261112T222912-8b850d0",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+          "same_card": true,
+          "attainable_tflops": 0.23448021051095472,
+          "frac_of_roof": 0.6997406463081588,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.6997406463081588,
+          "frac_of_sustained_60s": 0.6997406463081588
+        },
+        {
+          "label": "O1 dynamic(16) at relaxed capacity",
+          "intensity": 2.000628494407612,
+          "tflops": 0.30617852258936207,
+          "flops": 12980119242.544807,
+          "bytes": 6488020778.884404,
+          "seconds": 0.04239395739704896,
+          "run": "p7a-o1-dyn16-recheck/20261112T214352-8b850d0",
+          "streams": 2.02009492702797,
+          "tok_s": 47.6505391584082,
+          "rate_rps": 0.7,
+          "users": 7.0,
+          "tier": "relaxed",
+          "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+          "same_card": true,
+          "attainable_tflops": 0.47136315858557837,
+          "frac_of_roof": 0.6495597227159488,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.6495597227159488,
+          "frac_of_sustained_60s": 0.6495597227159488
+        },
+        {
+          "label": "O2 vLLM FP16 at capacity",
+          "intensity": 16.861983525762863,
+          "tflops": 1.497987421818283,
+          "flops": 118542640027.89285,
+          "bytes": 7030171737.908265,
+          "seconds": 0.07913460306896553,
+          "run": "p7a-fp16-recheck/20261112T193953-8b850d0",
+          "streams": 18.448781654636058,
+          "tok_s": 233.1316635095523,
+          "rate_rps": 3.516,
+          "users": 35.16,
+          "tier": "strict",
+          "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+          "same_card": true,
+          "attainable_tflops": 3.972810462781605,
+          "frac_of_roof": 0.3770598763398975,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.3770598763398975,
+          "frac_of_sustained_60s": 0.3770598763398975
+        },
+        {
+          "label": "+ prefix caching at capacity",
+          "intensity": 34.29097383302209,
+          "tflops": 3.086397205201267,
+          "flops": 265188423392.82324,
+          "bytes": 7733476006.955733,
+          "seconds": 0.08592167688135592,
+          "run": "p7a-fp16pc-recheck/20261112T200856-8b850d0",
+          "streams": 41.27125327527887,
+          "tok_s": 480.3357519694112,
+          "rate_rps": 7.812,
+          "users": 78.12,
+          "tier": "strict",
+          "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+          "same_card": true,
+          "attainable_tflops": 8.079211998674817,
+          "frac_of_roof": 0.38201710831545327,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.38201710831545327,
+          "frac_of_sustained_60s": 0.38201710831545327
+        },
+        {
+          "label": "+ INT4 at capacity",
+          "intensity": 32.842665778780166,
+          "tflops": 1.838039160527701,
+          "flops": 89340037389.9256,
+          "bytes": 2720243173.6722393,
+          "seconds": 0.04860616645636433,
+          "run": "p7a-int4pc-recheck/20261112T204104-8b850d0",
+          "streams": 13.903982924928423,
+          "tok_s": 286.0538886030145,
+          "rate_rps": 4.431,
+          "users": 44.31,
+          "tier": "strict",
+          "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+          "same_card": true,
+          "attainable_tflops": 7.73797970044418,
+          "frac_of_roof": 0.23753476122742903,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.23753476122742903,
+          "frac_of_sustained_60s": 0.23753476122742903
+        },
+        {
+          "label": "+ chunked prefill at capacity",
+          "intensity": 47.61544271779533,
+          "tflops": 4.715644901295682,
+          "flops": 398716512649.2997,
+          "bytes": 8373680677.766485,
+          "seconds": 0.08455185260869566,
+          "run": "p7a-fp16pc-chk-recheck/20261112T211217-8b850d0",
+          "streams": 62.052219203436444,
+          "tok_s": 733.8954415418065,
+          "rate_rps": 11.38,
+          "users": 113.80000000000001,
+          "tier": "strict",
+          "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+          "same_card": true,
+          "attainable_tflops": 11.21855733818108,
+          "frac_of_roof": 0.42034325440816905,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.42034325440816905,
+          "frac_of_sustained_60s": 0.42034325440816905
+        }
+      ],
+      "card": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+      "roofs_match": "same card GPU-3de20c73 (roofs run p7a-roofs/20261112T231007-8b850d0)",
+      "roofs": {
+        "copy_gbps": 235.60754028205994,
+        "read_gbps": 267.598618251707,
+        "burst_tflops": 41.94769971370625,
+        "large_matmul_tflops": 19.5779955389327,
+        "run": "p7a-roofs/20261112T231007-8b850d0",
+        "ridge_flop_per_byte": 178.04056552472022,
+        "sustained_60s_tflops": 28.420749089527344,
+        "sustained_60s_sm_clock_mhz": 525.0
+      },
+      "note": "every point is arithmetic: FLOPs and bytes from model size and measured lengths, time measured"
+    },
+    "R_roofline_p7b.png": {
+      "phase": "P7b",
+      "title": "R7b roofline, P7 two GPUs: LLM-L 8B, per GPU (session p7b)",
+      "points": [
+        {
+          "label": "TP=2 FP16 decode, batch 1 (per GPU)",
+          "intensity": 0.9978273122645146,
+          "tflops": 0.15672867503492957,
+          "flops": 8066270704.4352,
+          "bytes": 8083834352.187894,
+          "seconds": 0.05146646395522388,
+          "run": "p7b-l-fp16tp2-svc/20261113T075334-0e7ca57",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+          "same_card": true,
+          "attainable_tflops": 0.23268868490699351,
+          "frac_of_roof": 0.6735552057358293,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.6735552057358293,
+          "frac_of_sustained_60s": 0.6735552057358293
+        },
+        {
+          "label": "TP=2 FP16 at capacity (per GPU)",
+          "intensity": 41.69722613544971,
+          "tflops": 4.4482920601670655,
+          "flops": 369841084622.2131,
+          "bytes": 8869680765.353968,
+          "seconds": 0.0831422666542095,
+          "run": "p7b-l-fp16tp2-sweep/20261113T063307-0e7ca57",
+          "streams": 45.85031896076309,
+          "tok_s": 551.4682339784597,
+          "rate_rps": 9.0,
+          "users": 90.0,
+          "tier": "strict",
+          "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+          "same_card": true,
+          "attainable_tflops": 9.723599058145723,
+          "frac_of_roof": 0.4574738256448995,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.4574738256448995,
+          "frac_of_sustained_60s": 0.4574738256448995
+        },
+        {
+          "label": "INT4 replica decode, batch 1",
+          "intensity": 2.7790820095626825,
+          "tflops": 0.3452801089712812,
+          "flops": 16132541408.8704,
+          "bytes": 5804989328.619713,
+          "seconds": 0.04672305467272727,
+          "run": "p7b-l-int4-1rep-svc/20261113T085049-0e7ca57",
+          "batch": 1,
+          "n_runs": 3,
+          "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+          "same_card": true,
+          "attainable_tflops": 0.6480689895992762,
+          "frac_of_roof": 0.5327829513718594,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.5327829513718594,
+          "frac_of_sustained_60s": 0.5327829513718594
+        },
+        {
+          "label": "INT4 replica at capacity",
+          "intensity": 19.3892993173434,
+          "tflops": 1.6433952134925742,
+          "flops": 116810082898.26765,
+          "bytes": 6024461275.595607,
+          "seconds": 0.07107850986739865,
+          "run": "p7b-l-int4-1rep-sweep/20261113T065254-0e7ca57",
+          "streams": 7.240649810701258,
+          "tok_s": 101.86834001175794,
+          "rate_rps": 1.6,
+          "users": 16.0,
+          "tier": "strict",
+          "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+          "same_card": true,
+          "attainable_tflops": 4.521494354751337,
+          "frac_of_roof": 0.36346284757950426,
+          "bound": "memory",
+          "frac_of_large_matmul": 0.36346284757950426,
+          "frac_of_sustained_60s": 0.36346284757950426
+        }
+      ],
+      "card": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+      "roofs_match": "same card GPU-9ece4097 (roofs run p7b-roofs/20261113T054544-0e7ca57)",
+      "roofs": {
+        "copy_gbps": 233.19534557429506,
+        "read_gbps": 269.5214624115609,
+        "burst_tflops": 42.93459754941312,
+        "large_matmul_tflops": 23.25672271851,
+        "run": "p7b-roofs/20261113T054544-0e7ca57",
+        "ridge_flop_per_byte": 184.11429886680278,
+        "sustained_60s_tflops": 31.224096899335912,
+        "sustained_60s_sm_clock_mhz": 600.0
+      },
+      "note": "every point is arithmetic: FLOPs and bytes from model size and measured lengths, time measured"
+    }
+  }
+}

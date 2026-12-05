@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "20261111T165210-6122eef",
+  "exp_id": "p6-ab2-httpx",
+  "repeat": 4,
+  "git_commit": "6122eef",
+  "git_dirty": true,
+  "git_dirty_paths": [
+    "platforms/kaggle/fetch_weights.py",
+    "platforms/kaggle/setup.sh"
+  ],
+  "config_path": "configs/experiments/p6/p6-ab2-httpx.yaml",
+  "config": {
+    "exp_id": "p6-ab2-httpx",
+    "phase": 6,
+    "description": "Client A/B (httpx, 1 worker(s)) against the stepped fake server at 2 req/s (P6-AC0b, M1, harness check).",
+    "series": "p6-client-ab2",
+    "backend": {
+      "host": "127.0.0.1",
+      "port": 8161,
+      "name": "fake",
+      "prefill_ms": 60.0,
+      "per_token_ms": 28.0,
+      "output_tokens": 110,
+      "length_mode": "hash",
+      "output_tokens_min": 30,
+      "engine": "stepped",
+      "step_ms_per_seq": 1.0
+    },
+    "model": {
+      "id": "fake",
+      "revision": null,
+      "role": "fake",
+      "dtype": "auto",
+      "tokenizer": "builtin:whitespace",
+      "tokenizer_revision": null,
+      "tokenizer_mirror": null,
+      "chat_template_kwargs": {},
+      "notes": ""
+    },
+    "prompt": {
+      "system_prompt": "You are a professional English→Hindi translator. Output only the Hindi translation.",
+      "few_shot_split": "dev",
+      "few_shot": [
+        {
+          "fleurs_id": 1511,
+          "sample_id": "dev-000001",
+          "en": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+          "hi": "जल्द ही, दंगा संबंधी उपकरणों से लैस अधिकारियों ने अहाते में प्रवेश किया और कैदियों को आंसू गैस की मदद से काबू में कर लिया।"
+        },
+        {
+          "fleurs_id": 1531,
+          "sample_id": "dev-000020",
+          "en": "The East African Islands are in the Indian Ocean off the eastern coast of Africa.",
+          "hi": "पूर्वी अफ्रीकी द्वीप, अफ्रीका के पूर्वी तट के परे हिंद महासागर में हैं।"
+        }
+      ],
+      "max_new_tokens": 256,
+      "temperature": 0.0
+    },
+    "workload": {
+      "mode": "text",
+      "split": "test",
+      "trace": "results/traces/text-r2-n223-s1-ec374b59.jsonl"
+    },
+    "slo": "text",
+    "repeats": 3,
+    "replay_validation": false,
+    "loadgen": {
+      "mode": "open_loop",
+      "warmup_split": null,
+      "warmup_n": null,
+      "warmup_seed": null,
+      "request_timeout_s": 120.0,
+      "workers": 1,
+      "client": "httpx",
+      "early_stop_ttft_s": null
+    },
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "profile": null,
+    "sweep": null,
+    "censored_strict": false,
+    "speech": null,
+    "config_path": "configs/experiments/p6/p6-ab2-httpx.yaml",
+    "backend_path": "configs/backends/fake_stepped_ab.yaml",
+    "model_path": "configs/models/fake.yaml",
+    "prompt_path": "configs/prompt.yaml",
+    "port": 8161
+  },
+  "platform": "mac",
+  "hardware": {
+    "gpu_name": "Apple M1 GPU (MPS)",
+    "gpu_count": 1,
+    "driver": null,
+    "cuda": null,
+    "cpu": "Apple M1",
+    "memory_gb": 8.0,
+    "gpu_uuids": null,
+    "backend_gpu": null,
+    "torch_cuda": null
+  },
+  "versions": {
+    "python": "3.11.1",
+    "torch": "2.5.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "aiohttp": "3.14.5",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "server_versions": null,
+  "models": [
+    {
+      "id": "fake",
+      "revision": null,
+      "role": "fake"
+    },
+    {
+      "id": "builtin:whitespace",
+      "revision": null,
+      "role": "tokenizer"
+    }
+  ],
+  "trace_id": "text-r2-n223-s1-ec374b59",
+  "seed": 1,
+  "start_utc": "2026-11-11T16:52:10Z",
+  "end_utc": "2026-11-11T16:54:08Z",
+  "backend_state": {
+    "method": "restart",
+    "server_pid": 91842,
+    "detail": "new `llmserve serve` process for this run (no cache carried over); server healthy 0.5 s after start"
+  },
+  "offered_rps": 2.0,
+  "tokenizer": {
+    "repo": "builtin:whitespace",
+    "commit": null,
+    "is_mirror": false
+  },
+  "notes": "client A/B (P6-AC0b) repeat 5, order ['httpx', 'aiohttp']"
+}

@@ -1,0 +1,17 @@
+# needs-vllm
+# P7 session E (Kaggle, GPU T4 x2, profile-only top-up, ~1 GPU-h predicted). Sustained card test on both GPUs at the start and end.
+# - AC3: LLM-L FP16 TP=2 profiles, window bracketing a short load (p7b: timed windows deadlocked vLLM 0.7.3 TP=2;
+#   p7d: the bracket worked but no trace was written, because vLLM acknowledges /stop_profile before its workers export
+#   and the runner stopped the server ~1 s later). The runner now waits for one settled trace file per TP rank.
+# - Shorter traces than p7d (24 requests at 1 req/s, 40 at 4 req/s) keep each rank's trace bounded.
+# Predictions: docs/notes/P7-multigpu.md sections 3.2 (comm share, unchanged) and 9, committed before the run.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+!python platforms/kaggle/fetch_weights.py configs/models/llm_l.yaml
+roofs --exp-id p7e-roofs --phase 7 --sustained
+run --config configs/experiments/p7/p7e-l-fp16tp2-profile-r1.yaml
+run --config configs/experiments/p7/p7e-l-fp16tp2-profile-r4.yaml
+roofs --exp-id p7e-roofs --phase 7 --sustained
+analyze p7e-l-fp16tp2-profile-r1
+analyze p7e-l-fp16tp2-profile-r4
+!du -k results/p7e-l-fp16tp2-profile-r*/*/traces/* 2>/dev/null
+!cat results/p7e-l-fp16tp2-profile-r*/*/hta/comm_share.json 2>/dev/null | head -80

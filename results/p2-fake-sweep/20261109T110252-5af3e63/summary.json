@@ -1,0 +1,107 @@
+{
+  "run_id": "20261109T110252-5af3e63",
+  "exp_id": "p2-fake-sweep",
+  "n_requests_total": 200,
+  "n_records": 200,
+  "n_warmup_excluded": 20,
+  "n_measured": 180,
+  "n_ok": 126,
+  "success_rate": 0.7,
+  "window_s": 13.636354417,
+  "achieved_rps": 9.240006247045024,
+  "output_tokens_per_s": 157.0801061997654,
+  "goodput_rps": 1.1000007436958361,
+  "latency": {
+    "ttft_s": {
+      "n": 126,
+      "mean": 2.882484013928572,
+      "p50": 2.8066073544999997,
+      "p90": 4.7425776665,
+      "p95": 4.9400148435,
+      "p99": 5.14374210425
+    },
+    "tpot_s": {
+      "n": 126,
+      "mean": 0.004981090462797619,
+      "p50": 0.004976362,
+      "p90": 0.00503119790625,
+      "p95": 0.005049118468750001,
+      "p99": 0.00514335678125
+    },
+    "e2e_s": {
+      "n": 126,
+      "mean": 2.9621814613333317,
+      "p50": 2.886444459,
+      "p90": 4.822215521,
+      "p95": 5.0195323955,
+      "p99": 5.2239960522499995
+    },
+    "itl_s": {
+      "n": 2016,
+      "mean": 0.004963474862599199,
+      "p50": 0.0049946875,
+      "p90": 0.0054315205,
+      "p95": 0.005583801750000001,
+      "p99": 0.006338474899999999
+    }
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 4.9400148435,
+    "tpot_p95_s": 0.005049118468750001,
+    "success_rate": 0.7,
+    "meets": false
+  },
+  "send_lag_ms": {
+    "n": 200,
+    "p50": 0.42960299999999996,
+    "p99": 1.3430319599999905,
+    "max": 18.819092,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "early_stopped": true,
+  "gpu": {
+    "source": "mac",
+    "n_samples": 78,
+    "achieved_hz": 4.998364658420035,
+    "window_samples": 68,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": null,
+    "mem_util_mean_pct": null,
+    "mem_used_peak_mb": null,
+    "power_mean_w": null,
+    "sm_clock_mean_mhz": null,
+    "cpu_util_mean_pct": 19.945588235294114,
+    "proc_rss_peak_mb": 30.109375,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "requests_cancelled": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "gpu_memory": null
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "batches_run": 148,
+      "requests_done": 148,
+      "requests_cancelled": 52,
+      "tokens_generated": 2499,
+      "padding_tokens": 0,
+      "gpu_memory": null
+    }
+  }
+}

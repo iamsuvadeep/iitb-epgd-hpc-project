@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "run_id": "20261110T191343-6560bd0",
+  "exp_id": "p5-fp16pc-svc",
+  "repeat": 0,
+  "git_commit": "6560bd0",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "configs/experiments/p5/p5-fp16pc-svc.yaml",
+  "config": {
+    "exp_id": "p5-fp16pc-svc",
+    "phase": 5,
+    "description": "vLLM FP16, prefix caching ON, Llama-3.2-3B on 1x T4, service-time runs, full test manifest (P5-AC1/AC2/AC3).",
+    "series": null,
+    "backend": {
+      "host": "127.0.0.1",
+      "port": 8132,
+      "name": "vllm",
+      "model": "configs/models/llm_s.yaml",
+      "device": "cuda",
+      "python": ".venv-vllm/bin/python",
+      "quantization": null,
+      "max_model_len": 2048,
+      "max_num_seqs": 256,
+      "gpu_memory_utilization": 0.9,
+      "enable_prefix_caching": true,
+      "enable_chunked_prefill": null,
+      "max_num_batched_tokens": null,
+      "enforce_eager": false,
+      "eager_ablation": null,
+      "seed": 0
+    },
+    "model": {
+      "id": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "role": "llm_s",
+      "dtype": "float16",
+      "tokenizer": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer_revision": null,
+      "tokenizer_mirror": "unsloth/Llama-3.2-3B-Instruct",
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      },
+      "notes": ""
+    },
+    "prompt": {
+      "system_prompt": "You are a professional English→Hindi translator. Output only the Hindi translation.",
+      "few_shot_split": "dev",
+      "few_shot": [
+        {
+          "fleurs_id": 1511,
+          "sample_id": "dev-000001",
+          "en": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+          "hi": "जल्द ही, दंगा संबंधी उपकरणों से लैस अधिकारियों ने अहाते में प्रवेश किया और कैदियों को आंसू गैस की मदद से काबू में कर लिया।"
+        },
+        {
+          "fleurs_id": 1531,
+          "sample_id": "dev-000020",
+          "en": "The East African Islands are in the Indian Ocean off the eastern coast of Africa.",
+          "hi": "पूर्वी अफ्रीकी द्वीप, अफ्रीका के पूर्वी तट के परे हिंद महासागर में हैं।"
+        }
+      ],
+      "max_new_tokens": 256,
+      "temperature": 0.0
+    },
+    "workload": {
+      "mode": "text",
+      "split": "test",
+      "trace": "results/traces/text-r1-n265-s1-ec374b59.jsonl"
+    },
+    "slo": "text",
+    "repeats": 3,
+    "replay_validation": false,
+    "loadgen": {
+      "mode": "back_to_back",
+      "warmup_split": "dev",
+      "warmup_n": 20,
+      "warmup_seed": 1,
+      "request_timeout_s": 300.0,
+      "early_stop_ttft_s": null,
+      "warmup_sample_ids": [
+        "dev-000053",
+        "dev-000100",
+        "dev-000047",
+        "dev-000113",
+        "dev-000028",
+        "dev-000069",
+        "dev-000063",
+        "dev-000015",
+        "dev-000009",
+        "dev-000078",
+        "dev-000056",
+        "dev-000082",
+        "dev-000039",
+        "dev-000000",
+        "dev-000091",
+        "dev-000011",
+        "dev-000090",
+        "dev-000049",
+        "dev-000098",
+        "dev-000010"
+      ],
+      "warmup_manifest_sha256": "34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf",
+      "note": "trace t_offset_s ignored: requests sent back to back (SPEC 7.5)"
+    },
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "profile": null,
+    "sweep": null,
+    "censored_strict": false,
+    "config_path": "configs/experiments/p5/p5-fp16pc-svc.yaml",
+    "backend_path": "configs/backends/vllm_t4_fp16_pc.yaml",
+    "model_path": "configs/models/llm_s.yaml",
+    "prompt_path": "configs/prompt.yaml",
+    "port": 8132
+  },
+  "platform": "kaggle",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "memory_gb": 31.35,
+    "gpu_uuids": [
+      "GPU-1d5582f7-3704-94fa-6a41-17e622f038a6",
+      "GPU-f0569536-9b5f-d161-bbda-5179cc7833d0"
+    ],
+    "backend_gpu": {
+      "index": 0,
+      "uuid": "GPU-1d5582f7-3704-94fa-6a41-17e622f038a6"
+    },
+    "torch_cuda": "12.1"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "server_versions": {
+    "python": "3.11.18",
+    "vllm": "0.7.3",
+    "torch": "2.5.1",
+    "transformers": "4.49.0",
+    "tokenizers": "0.21.4",
+    "xformers": "0.0.28.post3",
+    "triton": "3.1.0",
+    "fastapi": "0.162.4",
+    "uvicorn": "0.54.0",
+    "numpy": "1.26.4"
+  },
+  "models": [
+    {
+      "id": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "role": "llm_s"
+    }
+  ],
+  "trace_id": "text-r1-n265-s1-ec374b59",
+  "seed": 1,
+  "start_utc": "2026-11-10T19:13:43Z",
+  "end_utc": "2026-11-10T19:30:39Z",
+  "backend_state": {
+    "method": "restart",
+    "server_pid": 1568,
+    "detail": "new `llmserve serve` process for this run (no cache carried over); server healthy 52.8 s after start"
+  },
+  "offered_rps": null,
+  "tokenizer": {
+    "repo": "meta-llama/Llama-3.2-3B-Instruct",
+    "commit": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "is_mirror": false,
+    "tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "chat_template_kwargs": {
+      "date_string": "26 Jul 2024"
+    },
+    "attempts_failed": []
+  },
+  "notes": "repeat 1"
+}

@@ -1,0 +1,16 @@
+# needs-vllm
+# P5 session 3 (Kaggle, GPU T4 x1, one session, one card): P5-AC4 profiler + HTA of the best measured configuration
+# (FP16 + prefix cache + chunked prefill 512), with a same-card anchor (FP16 + prefix cache, chunked OFF) at the same 8 req/s
+# and the same profiler window, so the two traces differ in one setting (SPEC 7.2 v1.5). Profiled runs are evidence only.
+# Predicted ~0.75 GPU-h incl. setup (a prediction, docs/notes/P5-engine-quant.md section 10). One command per line.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+roofs --exp-id p5c-roofs --phase 5
+# the pair at 8 req/s, adjacent: anchor first, then the chunked configuration
+run --config configs/experiments/p5/p5c-fp16pc-profile.yaml
+run --config configs/experiments/p5/p5c-fp16pc-chk-profile.yaml
+# the chunked configuration near its operating point
+run --config configs/experiments/p5/p5c-fp16pc-chk-profile-r16.yaml
+roofs --exp-id p5c-roofs --phase 5
+analyze p5c-fp16pc-profile
+analyze p5c-fp16pc-chk-profile
+analyze p5c-fp16pc-chk-profile-r16

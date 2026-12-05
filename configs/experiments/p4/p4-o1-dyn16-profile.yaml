@@ -1,0 +1,23 @@
+# P4-AC6: profiler window of the O1 server dynamic(16, 0 ms) under heavy load. lambda = 1 req/s is above the predicted
+# relaxed capacity (~0.6 req/s, a prediction), so from ~30 s on the queue never empties and batches are large: the
+# GPU trace shows steady-state batched decode. Window: 3 s, opening 30 s after the first token (bounded trace size).
+# Profiling slows the server inside the window, so these runs are evidence for the bottleneck analysis only, never
+# latency or capacity points (separate runs, carry-forward from P3).
+exp_id: p4-o1-dyn16-profile
+phase: 4
+description: O1 dynamic(16, 0 ms) under load with a 3 s torch.profiler window, for HTA (AC6). Not a latency point.
+backend: configs/backends/hf_batched_t4_dyn16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n40-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  start_s: 30
+  duration_s: 3

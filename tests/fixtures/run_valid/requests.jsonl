@@ -1,0 +1,2 @@
+{"i": 0, "sample_id": "test-000001", "t_sched_ns": 1000, "t_send_ns": 1500, "t_first_ns": 300001500, "t_last_ns": 500001500, "chunk_times_ns": [300001500, 400001500, 500001500], "n_out": 3, "status": "ok", "error": null, "output_text": "नमस्ते दुनिया", "t_asr_ms": null, "warmup": true}
+{"i": 1, "sample_id": "test-000002", "t_sched_ns": 2000000000, "t_send_ns": 2000000400, "t_first_ns": null, "t_last_ns": null, "chunk_times_ns": [], "n_out": null, "status": "error", "error": "connection reset", "output_text": null, "t_asr_ms": null, "warmup": false}

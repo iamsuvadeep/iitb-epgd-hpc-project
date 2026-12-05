@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_id": "20261112T055625-97e1f31",
+  "exp_id": "p6b-asrbench",
+  "repeat": 0,
+  "git_commit": "97e1f31",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "llmserve asrbench configs/backends/asr_whisper_t4.yaml",
+  "config": {
+    "exp_id": "p6b-asrbench",
+    "phase": 6,
+    "kind": "asrbench",
+    "asr": {
+      "host": "127.0.0.1",
+      "port": 8140,
+      "name": "whisper",
+      "model": "configs/models/asr_whisper_turbo.yaml",
+      "device": "cuda",
+      "attn_implementation": "sdpa",
+      "batching": {
+        "kind": "none"
+      },
+      "max_new_tokens": 128,
+      "fake": null
+    },
+    "asr_path": "configs/backends/asr_whisper_t4.yaml",
+    "model": {
+      "id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "role": "asr",
+      "dtype": "float16",
+      "tokenizer": null,
+      "tokenizer_revision": null,
+      "tokenizer_mirror": null,
+      "chat_template_kwargs": {},
+      "notes": "P6 speech front-end"
+    },
+    "sizes": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "repeats": 3,
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "command": "llmserve asrbench"
+  },
+  "platform": "kaggle",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "memory_gb": 31.35,
+    "gpu_uuids": [
+      "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+      "GPU-d2a8cabf-2e72-658d-4b0a-e98ef24de463"
+    ],
+    "backend_gpu": {
+      "index": 0,
+      "uuid": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5"
+    },
+    "torch_cuda": "12.1"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "aiohttp": "3.14.5",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "role": "asr"
+    }
+  ],
+  "trace_id": "none (offline: the 16 shortest and 16 longest test utterances)",
+  "seed": 0,
+  "start_utc": "2026-11-12T05:56:25Z",
+  "end_utc": "2026-11-12T05:57:34Z",
+  "backend_state": {
+    "method": "restart",
+    "detail": "fresh `llmserve asrbench` process, no server"
+  },
+  "notes": "3 timed repeats per (group, B) inside this run (SPEC 7.1)"
+}

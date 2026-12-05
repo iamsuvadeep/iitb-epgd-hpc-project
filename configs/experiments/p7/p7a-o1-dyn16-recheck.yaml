@@ -1,0 +1,28 @@
+# P7-AC0(b) (spec v1.7, ADR-014): O1 dynamic(16, 0 ms) relaxed-tier capacity, re-checked from P4's bracket [0.6, 0.7]
+# req/s (results/p4-o1-dyn16-sweep/sweep.json, card GPU-a0ffb577) under the 60 s steady-state window (SPEC 7.1 v1.6:
+# n_measured >= max(200, ceil(60 x rate)) = 200 here, n <= 265 so traces come from test). 3 runs at each point; the SPEC
+# 7.3 search continues if the capacity moved. The strict tier stays "censored < 0.05 req/s" from P4
+# (p4-o1-dyn16-censored, mechanism-bound: a request arriving mid-batch waits for the batch), cited, not re-run.
+# Device 0 of a T4 x2 session (batch p7a). Same backend config as P4.
+exp_id: p7a-o1-dyn16-recheck
+phase: 7
+series: p7a-o1-dyn16
+description: O1 dynamic(16, 0 ms), Llama-3.2-3B FP16, relaxed-tier capacity re-checked from P4's bracket [0.6, 0.7] req/s (P7-AC0b).
+backend: configs/backends/hf_batched_t4_dyn16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r0.2-n225-s1-ec374b59.jsonl   # P4's start trace; probes make their own traces
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 0.6
+  window_s: 60
+  seed: 1
+  tier: relaxed
+  bracket_rps: [0.6, 0.7]

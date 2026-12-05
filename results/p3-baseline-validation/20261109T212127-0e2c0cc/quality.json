@@ -1,0 +1,28 @@
+{
+  "mode": "text",
+  "n_scored": 120,
+  "n_ok": 120,
+  "convention": "all = every request, failures scored as empty output; ok_only = successful requests only",
+  "all": {
+    "chrf_pp": 43.69267351104362,
+    "bleu": 18.22403713912732
+  },
+  "ok_only": {
+    "chrf_pp": 43.69267351104362,
+    "bleu": 18.22403713912732
+  },
+  "measured": {
+    "n": 100,
+    "chrf_pp": 44.52471336578869,
+    "bleu": 19.25085738857094
+  },
+  "wer": null,
+  "signatures": {
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_pp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  "versions": {
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0"
+  }
+}

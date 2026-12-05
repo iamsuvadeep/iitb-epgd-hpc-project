@@ -1,0 +1,13 @@
+# LLM-L (SPEC 4.4 primary, P7 O4): Llama-3.1-8B-Instruct, served in FP16 (the checkpoint ships bf16 weights; the T4
+# has no bf16, so vLLM casts to float16 at load, SPEC 4.4). Gated on Hugging Face: the student's token has access
+# (checked 2026-11-12 with huggingface_hub.auth_check). Revision = main on 2026-11-12. 32 layers, hidden 4096, 8 KV
+# heads x 128: KV cache 32 x 8 x 128 x 2 (K, V) x 2 B = 128 KiB per token (64 KiB per GPU at TP=2).
+id: meta-llama/Llama-3.1-8B-Instruct
+revision: 0e9e39f249a16976918f6564b8830bc894c89659
+role: llm_l
+dtype: float16
+tokenizer: meta-llama/Llama-3.1-8B-Instruct
+# The Llama 3.1 chat template inserts today's date unless date_string is given (its own fallback is "26 Jul 2024",
+# read from tokenizer_config.json at this revision); pin it so the shared prefix never changes (as for LLM-S).
+chat_template_kwargs:
+  date_string: "26 Jul 2024"

@@ -1,0 +1,5 @@
+# Dev model (M1 only, SPEC 4.4). float16 on MPS; numbers from it are dev-only, never compared with T4 numbers.
+id: Qwen/Qwen2.5-0.5B-Instruct
+revision: 7ae557604adf67be50417f59c2c2f167def9a775  # main on 2026-11-09; weights + tokenizer pinned (P2)
+role: dev
+dtype: float16

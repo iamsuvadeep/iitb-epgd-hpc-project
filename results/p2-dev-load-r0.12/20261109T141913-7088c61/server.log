@@ -1,0 +1,23 @@
+serving hf_sequential on http://127.0.0.1:8102
+INFO:     Started server process [74128]
+INFO:     Waiting for application startup.
+hf_sequential: macOS < 14: exact int64 isin/cumsum replacements active on MPS
+/Users/suvadeepghosh/Documents/iitb/hpc/hpc-study-materials/capstone-llm-serving/.venv/lib/python3.11/site-packages/transformers/generation/utils.py:2845: UserWarning: MPS: no support for int64 for min_max, downcasting to a smaller data type (int32/float32). Native support for int64 has been added in macOS 13.3. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/mps/operations/ReduceOps.mm:601.)
+  this_peer_finished = unfinished_sequences.max() == 0
+hf_sequential: loaded Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775 on mps (494 M params, 0.92 GiB, torch.float16) in 4.7 s, warm-up 2.0 s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+req done: wait 0.050 s, n_in 278, n_new 256, gen 45.478 s, finish length
+req done: wait 42.966 s, n_in 285, n_new 105, gen 14.942 s, finish stop
+req done: wait 13.111 s, n_in 281, n_new 127, gen 17.791 s, finish stop
+req done: wait 27.851 s, n_in 279, n_new 256, gen 35.175 s, finish length
+req done: wait 62.067 s, n_in 290, n_new 159, gen 21.491 s, finish stop
+req done: wait 68.550 s, n_in 323, n_new 68, gen 9.680 s, finish stop
+req done: wait 74.084 s, n_in 270, n_new 65, gen 9.558 s, finish stop
+req done: wait 79.045 s, n_in 289, n_new 69, gen 10.006 s, finish stop
+req done: wait 88.806 s, n_in 288, n_new 126, gen 17.615 s, finish stop
+req done: wait 100.055 s, n_in 313, n_new 136, gen 18.848 s, finish abort
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [74128]

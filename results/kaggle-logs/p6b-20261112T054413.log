@@ -1,0 +1,637 @@
+== date
+2026-11-12T05:44:13Z
+== git
+97e1f31f515a397c9a2ae94b8f057da31a934368
+?? results/kaggle-logs/p6b-20261112T054413.log
+?? results/kaggle-logs/p6b-env.txt
+== nvidia-smi
+Thu Nov 12 05:44:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   51C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   47C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5)
+GPU 1: Tesla T4 (UUID: GPU-d2a8cabf-2e72-658d-4b0a-e98ef24de463)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== vLLM venv (uv): requirements/vllm.txt
+== vLLM venv freeze (full)
+Using Python 3.11.18 environment at: .venv-vllm
+agent-detector==2.0.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+airportsdata==20260905
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+astor==0.8.1
+attrs==26.1.0
+blake3==1.0.11
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+cloudpickle==3.1.2
+compressed-tensors==0.9.1
+cupy-cuda12x==13.6.0
+depyf==0.18.0
+detect-installer==0.2.1
+dill==0.4.1
+diskcache==5.6.3
+dnspython==2.9.2
+einops==0.8.2
+email-validator==2.3.0
+fastapi==0.162.5
+fastapi-cli==0.0.33
+fastapi-cloud-cli==0.28.0
+fastar==0.12.0
+fastrlock==0.8.4
+filelock==4.2.10
+frozenlist==1.8.0
+fsspec==2026.9.0
+gguf==0.10.0
+googleapis-common-protos==1.76.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.16.0
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.16.0
+huggingface-hub==0.36.2
+idna==3.20
+importlib-metadata==10.2.0
+iniconfig==2.3.1
+interegular==0.3.3
+jinja2==3.1.6
+jiter==0.19.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.2.2
+lazy-importer==0.1.0
+llvmlite==0.43.0
+lm-format-enforcer==0.10.12
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mistral-common==1.13.1
+mpmath==1.3.0
+msgpack==1.2.4
+msgspec==0.22.0
+multidict==7.2.1
+nest-asyncio==1.6.0
+networkx==3.6.1
+numba==0.60.0
+numpy==1.26.4
+nvidia-cublas-cu12==12.4.5.8
+nvidia-cuda-cupti-cu12==12.4.127
+nvidia-cuda-nvrtc-cu12==12.4.127
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.2.1.3
+nvidia-curand-cu12==10.3.5.147
+nvidia-cusolver-cu12==11.6.1.9
+nvidia-cusparse-cu12==12.3.1.170
+nvidia-nccl-cu12==2.21.5
+nvidia-nvjitlink-cu12==12.4.127
+nvidia-nvtx-cu12==12.4.127
+openai==3.49.0
+opencv-python-headless==4.11.0.86
+opentelemetry-api==1.45.2
+opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+outlines==0.1.11
+outlines-core==0.1.26
+packaging==26.3
+partial-json-parser==0.2.1.1.post7
+pillow==13.0.0
+pluggy==1.7.0
+prometheus-client==0.26.0
+prometheus-fastapi-instrumentator==8.1.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+py-cpuinfo==9.0.0
+pybind11==3.1.0
+pycountry==26.2.16
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-extra-types==2.11.1
+pydantic-settings==2.16.2
+pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pyyaml==6.0.3
+pyzmq==27.3.0
+ray==2.40.0
+referencing==0.37.0
+regex==2026.11.9
+requests==2.34.2
+rich==15.0.0
+rich-toolkit==0.20.6
+rignore==0.8.1
+rpds-py==2026.9.1
+safetensors==0.8.0
+sentencepiece==0.2.3
+sentry-sdk==2.74.0
+setuptools==84.2.1
+shellingham==1.5.4
+sniffio==1.3.1
+starlette==1.10.0
+sympy==1.13.1
+tiktoken==0.14.0
+tokenizers==0.21.4
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+tqdm==4.70.1
+transformers==4.49.0
+triton==3.1.0
+truststore==0.10.5
+typer==0.29.1
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+uvicorn==0.54.0
+uvloop==0.23.0
+vllm==0.7.3
+watchfiles==1.3.0
+websockets==17.4
+xformers==0.0.28.post3
+xgrammar==0.1.11
+yarl==1.25.1
+zipp==4.1.2
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+load pool: 1974 rows (265 with a test reference, 1709 load-only); per split {"test": 350, "dev": 148, "train": 1476}
+representativeness: pool mean prompt tokens 234.32 vs test 234.86 (-0.23 %, tolerance ±10 %): PASS
+manifest sha256 b3b96422db6ed14dae785c45f40a5f842f6682fc6232fa79ddfa5869476e8a7d
+== FLEURS en_us test audio
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+== FLEURS en_us dev audio
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+== audio files: test 265, dev 126
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 19.22it/s]Fetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.83s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 18 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 05:51:43 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+480 passed, 6 skipped, 10 deselected, 41 warnings in 262.50s (0:04:22)
+==== 05:56:08 !python platforms/kaggle/fetch_weights.py configs/models/asr_whisper_turbo.yaml
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:00<00:00, 26.39it/s]Fetching 11 files: 100%|██████████| 11/11 [00:03<00:00,  3.39it/s]
+weights openai/whisper-large-v3-turbo@41f01f3fe87f28c78e2fbf8b568835947dd65ed9 in 3 s -> /root/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+==== 05:56:11 roofs --exp-id p6b-roofs --phase 6
+roofs on Tesla T4: copy 235.3 GB/s, read 268.3 GB/s, FP16 matmul 36.14 TFLOP/s (n=2048) -> results/p6b-roofs/20261112T055613-97e1f31
+==== 05:56:24 asrbench --config configs/backends/asr_whisper_t4.yaml --exp-id p6b-asrbench --phase 6 --sizes 1 2 4 8 16 --repeats 3
+`torch_dtype` is deprecated! Use `dtype` instead!
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+  short B= 1 rep 1: call    241.0 ms, encoder   149.1 ms,   4.15 utt/s
+  short B= 1 rep 2: call    238.8 ms, encoder   146.4 ms,   4.19 utt/s
+  short B= 1 rep 3: call    238.2 ms, encoder   147.4 ms,   4.20 utt/s
+  short B= 2 rep 1: call    446.6 ms, encoder   303.6 ms,   4.48 utt/s
+  short B= 2 rep 2: call    436.9 ms, encoder   303.4 ms,   4.58 utt/s
+  short B= 2 rep 3: call    442.0 ms, encoder   307.8 ms,   4.53 utt/s
+  short B= 4 rep 1: call    774.2 ms, encoder   629.0 ms,   5.17 utt/s
+  short B= 4 rep 2: call    789.7 ms, encoder   629.5 ms,   5.07 utt/s
+  short B= 4 rep 3: call    780.7 ms, encoder   623.6 ms,   5.12 utt/s
+  short B= 8 rep 1: call   1593.2 ms, encoder  1295.1 ms,   5.02 utt/s
+  short B= 8 rep 2: call   1609.0 ms, encoder  1311.2 ms,   4.97 utt/s
+  short B= 8 rep 3: call   1610.0 ms, encoder  1313.3 ms,   4.97 utt/s
+  short B=16 rep 1: call   3502.3 ms, encoder  2918.2 ms,   4.57 utt/s
+  short B=16 rep 2: call   3536.8 ms, encoder  2972.6 ms,   4.52 utt/s
+  short B=16 rep 3: call   3588.7 ms, encoder  3015.7 ms,   4.46 utt/s
+  long  B= 1 rep 1: call    285.1 ms, encoder    96.8 ms,   3.51 utt/s
+  long  B= 1 rep 2: call    368.5 ms, encoder   184.3 ms,   2.71 utt/s
+  long  B= 1 rep 3: call    400.0 ms, encoder   207.7 ms,   2.50 utt/s
+  long  B= 2 rep 1: call    611.7 ms, encoder   346.5 ms,   3.27 utt/s
+  long  B= 2 rep 2: call    609.5 ms, encoder   347.7 ms,   3.28 utt/s
+  long  B= 2 rep 3: call    615.7 ms, encoder   346.6 ms,   3.25 utt/s
+  long  B= 4 rep 1: call   1027.4 ms, encoder   684.0 ms,   3.89 utt/s
+  long  B= 4 rep 2: call   1038.9 ms, encoder   681.4 ms,   3.85 utt/s
+  long  B= 4 rep 3: call   1010.3 ms, encoder   669.9 ms,   3.96 utt/s
+  long  B= 8 rep 1: call   1958.6 ms, encoder  1403.3 ms,   4.08 utt/s
+  long  B= 8 rep 2: call   1927.9 ms, encoder  1376.8 ms,   4.15 utt/s
+  long  B= 8 rep 3: call   1909.5 ms, encoder  1358.3 ms,   4.19 utt/s
+  long  B=16 rep 1: call   3651.9 ms, encoder  2763.3 ms,   4.38 utt/s
+  long  B=16 rep 2: call   3621.4 ms, encoder  2724.3 ms,   4.42 utt/s
+  long  B=16 rep 3: call   3604.7 ms, encoder  2678.7 ms,   4.44 utt/s
+asrbench -> results/p6b-asrbench/20261112T055625-97e1f31
+==== 05:57:37 run --config configs/experiments/p6/p6b-speech-svc.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2185.29it/s]
+[p6b-speech-svc rep 0] 20261112T055740-97e1f31: trace speech-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1212 healthy after 71.9 s
+  ASR pid 1298 healthy after 8.5 s; gateway pid 1307 after 0.5 s
+  done: ok 265/265 measured, P95 TTFT 0.5037778014, P95 TPOT 0.04251313085575758, send-lag P99 0.02 ms, SLO PASS
+[p6b-speech-svc rep 1] 20261112T061458-97e1f31: trace speech-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1355 healthy after 61.8 s
+  ASR pid 1441 healthy after 7.1 s; gateway pid 1450 after 0.5 s
+  done: ok 265/265 measured, P95 TTFT 0.515856147, P95 TPOT 0.04203718728715824, send-lag P99 0.03 ms, SLO PASS
+[p6b-speech-svc rep 2] 20261112T063157-97e1f31: trace speech-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1478 healthy after 56.3 s
+  ASR pid 1564 healthy after 6.6 s; gateway pid 1573 after 0.5 s
+  done: ok 265/265 measured, P95 TTFT 0.5238517633999998, P95 TPOT 0.041967823499094566, send-lag P99 0.02 ms, SLO PASS
+run directories:
+  results/p6b-speech-svc/20261112T055740-97e1f31
+  results/p6b-speech-svc/20261112T061458-97e1f31
+  results/p6b-speech-svc/20261112T063157-97e1f31
+==== 06:48:50 run --config configs/experiments/p6/p6b-text-svc.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1999.51it/s]
+[p6b-text-svc rep 0] 20261112T064854-97e1f31: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1614 healthy after 56.5 s
+  done: ok 265/265 measured, P95 TTFT 0.09830169799999998, P95 TPOT 0.04283124166779716, send-lag P99 0.03 ms, SLO PASS, relaxed PASS
+[p6b-text-svc rep 1] 20261112T070404-97e1f31: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1727 healthy after 54.2 s
+  done: ok 265/265 measured, P95 TTFT 0.0986852612, P95 TPOT 0.04287584066448412, send-lag P99 0.02 ms, SLO PASS, relaxed PASS
+[p6b-text-svc rep 2] 20261112T071911-97e1f31: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1839 healthy after 59.1 s
+  done: ok 265/265 measured, P95 TTFT 0.09659381759999999, P95 TPOT 0.04246892075047619, send-lag P99 0.03 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p6b-text-svc/20261112T064854-97e1f31
+  results/p6b-text-svc/20261112T070404-97e1f31
+  results/p6b-text-svc/20261112T071911-97e1f31
+==== 07:34:16 run --config configs/experiments/p6/p6b-speech-lowload.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1695.81it/s]
+[p6b-speech-lowload rep 0] 20261112T073420-97e1f31: trace speech-r0.5-n70-s1-ec374b59 (70 requests @ 0.5 req/s)
+  server pid 1964 healthy after 58.8 s
+  ASR pid 2050 healthy after 7.1 s; gateway pid 2059 after 0.5 s
+  done: ok 50/50 measured, P95 TTFT 2.3791587239, P95 TPOT 0.05916281086747311, send-lag P99 1.57 ms, SLO FAIL
+[p6b-speech-lowload rep 1] 20261112T073816-97e1f31: trace speech-r0.5-n70-s1-ec374b59 (70 requests @ 0.5 req/s)
+  server pid 2088 healthy after 58.2 s
+  ASR pid 2174 healthy after 7.1 s; gateway pid 2183 after 0.5 s
+  done: ok 50/50 measured, P95 TTFT 2.38752929525, P95 TPOT 0.05935062951246543, send-lag P99 1.56 ms, SLO FAIL
+[p6b-speech-lowload rep 2] 20261112T074211-97e1f31: trace speech-r0.5-n70-s1-ec374b59 (70 requests @ 0.5 req/s)
+  server pid 2211 healthy after 58.7 s
+  ASR pid 2297 healthy after 7.4 s; gateway pid 2306 after 0.5 s
+  done: ok 50/50 measured, P95 TTFT 2.39799595565, P95 TPOT 0.058536004147142856, send-lag P99 1.20 ms, SLO FAIL
+run directories:
+  results/p6b-speech-lowload/20261112T073420-97e1f31
+  results/p6b-speech-lowload/20261112T073816-97e1f31
+  results/p6b-speech-lowload/20261112T074211-97e1f31
+==== 07:46:07 sweep --config configs/experiments/p6/p6b-speech-sweep-none.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1956.60it/s]
+[p6b-speech-sweep-none rep 0] 20261112T074611-97e1f31: trace speech-r2-n223-s1-ec374b59 (223 requests @ 2 req/s)
+  server pid 2347 healthy after 58.6 s
+  ASR pid 2433 healthy after 7.1 s; gateway pid 2442 after 0.8 s
+  done: ok 7/200 measured, P95 TTFT 9.9671305977, P95 TPOT 0.057464989472458844, send-lag P99 2.16 ms, SLO FAIL (early stop)
+  [start] rate 2 req/s (20 users): FAIL
+[p6b-speech-sweep-none rep 0] 20261112T074802-97e1f31: trace speech-r1-n223-s1-ec374b59 (223 requests @ 1 req/s)
+  server pid 2471 healthy after 58.2 s
+  ASR pid 2557 healthy after 7.4 s; gateway pid 2566 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 3.973294306599997, P95 TPOT 0.0578495593428744, send-lag P99 2.08 ms, SLO FAIL
+  [start] rate 1 req/s (10 users): FAIL
+[p6b-speech-sweep-none rep 0] 20261112T075310-97e1f31: trace speech-r0.5-n223-s1-ec374b59 (223 requests @ 0.5 req/s)
+  server pid 2594 healthy after 58.8 s
+  ASR pid 2680 healthy after 7.1 s; gateway pid 2689 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 2.1667621999, P95 TPOT 0.05454879199242766, send-lag P99 1.26 ms, SLO FAIL
+  [start] rate 0.5 req/s (5 users): FAIL
+[p6b-speech-sweep-none rep 0] 20261112T080203-97e1f31: trace speech-r0.25-n223-s1-ec374b59 (223 requests @ 0.25 req/s)
+  server pid 2717 healthy after 59.3 s
+  ASR pid 2803 healthy after 7.1 s; gateway pid 2812 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.5150734753999964, P95 TPOT 0.060826164675245084, send-lag P99 1.22 ms, SLO FAIL
+  [start] rate 0.25 req/s (2.5 users): FAIL
+[p6b-speech-sweep-none rep 0] 20261112T081830-97e1f31: trace speech-r0.125-n223-s1-ec374b59 (223 requests @ 0.125 req/s)
+  server pid 2840 healthy after 58.2 s
+  ASR pid 2926 healthy after 7.1 s; gateway pid 2935 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.2162130609499988, P95 TPOT 0.06151132310374409, send-lag P99 1.23 ms, SLO PASS
+  [start] rate 0.125 req/s (1.25 users): PASS
+[p6b-speech-sweep-none rep 0] 20261112T085005-97e1f31: trace speech-r0.1875-n223-s1-ec374b59 (223 requests @ 0.1875 req/s)
+  server pid 2963 healthy after 58.8 s
+  ASR pid 3049 healthy after 7.1 s; gateway pid 3058 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.3876820106999994, P95 TPOT 0.06055826466372548, send-lag P99 1.24 ms, SLO PASS
+  [bisect] rate 0.1875 req/s (1.875 users): PASS
+[p6b-speech-sweep-none rep 0] 20261112T091133-97e1f31: trace speech-r0.2188-n223-s1-ec374b59 (223 requests @ 0.2188 req/s)
+  server pid 3086 healthy after 54.2 s
+  ASR pid 3172 healthy after 6.9 s; gateway pid 3181 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.54693024445, P95 TPOT 0.06671308752843132, send-lag P99 1.37 ms, SLO FAIL
+  [bisect] rate 0.2188 req/s (2.188 users): FAIL
+[p6b-speech-sweep-none rep 1] 20261112T093003-97e1f31: trace speech-r0.1875-n223-s1-ec374b59 (223 requests @ 0.1875 req/s)
+  server pid 3209 healthy after 55.3 s
+  ASR pid 3295 healthy after 7.1 s; gateway pid 3304 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.4455060432999989, P95 TPOT 0.07650484852333322, send-lag P99 1.22 ms, SLO PASS
+  [confirm] rate 0.1875 req/s (1.875 users): PASS
+[p6b-speech-sweep-none rep 2] 20261112T095127-97e1f31: trace speech-r0.1875-n223-s1-ec374b59 (223 requests @ 0.1875 req/s)
+  server pid 3332 healthy after 54.7 s
+  ASR pid 3418 healthy after 6.9 s; gateway pid 3427 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.3950657311499999, P95 TPOT 0.08121898909027314, send-lag P99 1.28 ms, SLO PASS
+  [confirm] rate 0.1875 req/s (1.875 users): PASS
+[p6b-speech-sweep-none rep 1] 20261112T101250-97e1f31: trace speech-r0.2188-n223-s1-ec374b59 (223 requests @ 0.2188 req/s)
+  server pid 3455 healthy after 53.1 s
+  ASR pid 3541 healthy after 6.8 s; gateway pid 3550 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.4778945282, P95 TPOT 0.0613927622112179, send-lag P99 1.20 ms, SLO PASS
+  [confirm] rate 0.2188 req/s (2.188 users): FAIL
+[p6b-speech-sweep-none rep 2] 20261112T103119-97e1f31: trace speech-r0.2188-n223-s1-ec374b59 (223 requests @ 0.2188 req/s)
+  server pid 3578 healthy after 55.3 s
+  ASR pid 3664 healthy after 6.8 s; gateway pid 3673 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.52007433655, P95 TPOT 0.06379950842169808, send-lag P99 1.18 ms, SLO FAIL
+  [confirm] rate 0.2188 req/s (2.188 users): FAIL
+capacity (strict): 0.1875 req/s = 1.875 users, bracket [0.1875, 0.2188] req/s
+sweep -> results/p6b-speech-sweep-none/sweep.json
+==== 10:49:50 sweep --config configs/experiments/p6/p6b-speech-sweep-dyn8.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2098.90it/s]
+[p6b-speech-sweep-dyn8 rep 0] 20261112T104954-97e1f31: trace speech-r2-n223-s1-ec374b59 (223 requests @ 2 req/s)
+  server pid 3714 healthy after 56.6 s
+  ASR pid 3800 healthy after 7.1 s; gateway pid 3809 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 5.972159067149998, P95 TPOT 0.08253147226269231, send-lag P99 3.32 ms, SLO FAIL
+  [start] rate 2 req/s (20 users): FAIL
+[p6b-speech-sweep-dyn8 rep 0] 20261112T105311-97e1f31: trace speech-r1-n223-s1-ec374b59 (223 requests @ 1 req/s)
+  server pid 3839 healthy after 56.1 s
+  ASR pid 3925 healthy after 6.9 s; gateway pid 3934 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 2.6797670534, P95 TPOT 0.06118956376439393, send-lag P99 2.64 ms, SLO FAIL
+  [start] rate 1 req/s (10 users): FAIL
+[p6b-speech-sweep-dyn8 rep 0] 20261112T105815-97e1f31: trace speech-r0.5-n223-s1-ec374b59 (223 requests @ 0.5 req/s)
+  server pid 3963 healthy after 57.3 s
+  ASR pid 4049 healthy after 6.8 s; gateway pid 4058 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.9601128444999991, P95 TPOT 0.053536285535624235, send-lag P99 1.29 ms, SLO FAIL
+  [start] rate 0.5 req/s (5 users): FAIL
+[p6b-speech-sweep-dyn8 rep 0] 20261112T110706-97e1f31: trace speech-r0.25-n223-s1-ec374b59 (223 requests @ 0.25 req/s)
+  server pid 4086 healthy after 57.1 s
+  ASR pid 4172 healthy after 7.1 s; gateway pid 4181 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.485549243249999, P95 TPOT 0.06781251491459146, send-lag P99 1.22 ms, SLO PASS
+  [start] rate 0.25 req/s (2.5 users): PASS
+[p6b-speech-sweep-dyn8 rep 0] 20261112T112330-97e1f31: trace speech-r0.375-n223-s1-ec374b59 (223 requests @ 0.375 req/s)
+  server pid 4209 healthy after 57.9 s
+  ASR pid 4295 healthy after 7.1 s; gateway pid 4304 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.6888659399499992, P95 TPOT 0.05887656772123723, send-lag P99 1.17 ms, SLO FAIL
+  [bisect] rate 0.375 req/s (3.75 users): FAIL
+[p6b-speech-sweep-dyn8 rep 0] 20261112T113453-97e1f31: trace speech-r0.3125-n223-s1-ec374b59 (223 requests @ 0.3125 req/s)
+  server pid 4332 healthy after 53.6 s
+  ASR pid 4418 healthy after 6.9 s; gateway pid 4427 after 0.5 s
+  done: ok 199/200 measured, P95 TTFT 1.5880225755, P95 TPOT 0.05559319928542039, send-lag P99 1.19 ms, SLO FAIL
+  [bisect] rate 0.3125 req/s (3.125 users): FAIL
+[p6b-speech-sweep-dyn8 rep 0] 20261112T114812-97e1f31: trace speech-r0.2812-n223-s1-ec374b59 (223 requests @ 0.2812 req/s)
+  server pid 4455 healthy after 53.9 s
+  ASR pid 4541 healthy after 6.6 s; gateway pid 4550 after 0.5 s
+  done: ok 200/200 measured, P95 TTFT 1.5141987524999998, P95 TPOT 0.060590424413599665, send-lag P99 1.31 ms, SLO FAIL
+  [bisect] rate 0.2812 req/s (2.812 users): FAIL
+[p6b-speech-sweep-dyn8 rep 1] 20261112T120252-97e1f31: trace speech-r0.25-n223-s1-ec374b59 (223 requests @ 0.25 req/s)
+  server pid 4578 healthy after 59.3 s
+  ASR pid 4664 healthy after 7.4 s; gateway pid 4673 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.5150719364499996, P95 TPOT 0.06087366105325119, send-lag P99 1.18 ms, SLO FAIL
+  [confirm] rate 0.25 req/s (2.5 users): FAIL
+[p6b-speech-sweep-dyn8 rep 2] 20261112T121920-97e1f31: trace speech-r0.25-n223-s1-ec374b59 (223 requests @ 0.25 req/s)
+  server pid 4701 healthy after 59.5 s
+  ASR pid 4787 healthy after 7.4 s; gateway pid 4796 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.5030518027499997, P95 TPOT 0.06125189377205877, send-lag P99 1.24 ms, SLO FAIL
+  [confirm] rate 0.25 req/s (2.5 users): FAIL
+[p6b-speech-sweep-dyn8 rep 1] 20261112T123548-97e1f31: trace speech-r0.2812-n223-s1-ec374b59 (223 requests @ 0.2812 req/s)
+  server pid 4824 healthy after 58.6 s
+  ASR pid 4910 healthy after 7.1 s; gateway pid 4919 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.5354538067999999, P95 TPOT 0.05367013129443679, send-lag P99 1.72 ms, SLO FAIL
+  [confirm] rate 0.2812 req/s (2.812 users): FAIL
+[p6b-speech-sweep-dyn8 rep 2] 20261112T125033-97e1f31: trace speech-r0.2812-n223-s1-ec374b59 (223 requests @ 0.2812 req/s)
+  server pid 4947 healthy after 59.1 s
+  ASR pid 5033 healthy after 7.4 s; gateway pid 5042 after 0.8 s
+  done: ok 200/200 measured, P95 TTFT 1.5013704980999998, P95 TPOT 0.05723173805313378, send-lag P99 1.21 ms, SLO FAIL
+  [confirm] rate 0.2812 req/s (2.812 users): FAIL
+capacity (strict): None req/s = None users, bracket [None, 0.25] req/s
+sweep -> results/p6b-speech-sweep-dyn8/sweep.json
+==== 13:05:21 sweep --config configs/experiments/p6/p6b-text-coloc-recheck.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1861.10it/s]
+[p6b-text-coloc-recheck rep 0] 20261112T130525-97e1f31: trace text-r9-n600-s1-b3b96422 (600 requests @ 9 req/s)
+  server pid 5083 healthy after 59.9 s
+  done: ok 540/540 measured, P95 TTFT 0.18897100649999998, P95 TPOT 0.07377137873944362, send-lag P99 1.89 ms, SLO PASS, relaxed PASS
+  [recheck] rate 9 req/s (90 users): PASS
+[p6b-text-coloc-recheck rep 1] 20261112T130742-97e1f31: trace text-r9-n600-s1-b3b96422 (600 requests @ 9 req/s)
+  server pid 5205 healthy after 59.6 s
+  done: ok 540/540 measured, P95 TTFT 0.19070719505, P95 TPOT 0.0737296371029829, send-lag P99 2.00 ms, SLO PASS, relaxed PASS
+  [recheck] rate 9 req/s (90 users): PASS
+[p6b-text-coloc-recheck rep 2] 20261112T130959-97e1f31: trace text-r9-n600-s1-b3b96422 (600 requests @ 9 req/s)
+  server pid 5325 healthy after 60.8 s
+  done: ok 540/540 measured, P95 TTFT 0.19139766114999998, P95 TPOT 0.07321004899368506, send-lag P99 2.24 ms, SLO PASS, relaxed PASS
+  [recheck] rate 9 req/s (90 users): PASS
+[p6b-text-coloc-recheck rep 0] 20261112T131217-97e1f31: trace text-r10.12-n676-s1-b3b96422 (676 requests @ 10.12 req/s)
+  server pid 5445 healthy after 59.4 s
+  done: ok 608/608 measured, P95 TTFT 0.21086607104999996, P95 TPOT 0.07789642945415601, send-lag P99 2.23 ms, SLO PASS, relaxed PASS
+  [recheck] rate 10.12 req/s (101.2 users): PASS
+[p6b-text-coloc-recheck rep 1] 20261112T131437-97e1f31: trace text-r10.12-n676-s1-b3b96422 (676 requests @ 10.12 req/s)
+  server pid 5565 healthy after 59.7 s
+  done: ok 608/608 measured, P95 TTFT 0.2210492489, P95 TPOT 0.07976600365391891, send-lag P99 2.35 ms, SLO PASS, relaxed PASS
+  [recheck] rate 10.12 req/s (101.2 users): PASS
+[p6b-text-coloc-recheck rep 2] 20261112T131656-97e1f31: trace text-r10.12-n676-s1-b3b96422 (676 requests @ 10.12 req/s)
+  server pid 5685 healthy after 59.4 s
+  done: ok 608/608 measured, P95 TTFT 0.21484167904999998, P95 TPOT 0.07904269586823229, send-lag P99 2.10 ms, SLO PASS, relaxed PASS
+  [recheck] rate 10.12 req/s (101.2 users): PASS
+[p6b-text-coloc-recheck rep 0] 20261112T131915-97e1f31: trace text-r20.24-n1350-s1-b3b96422 (1350 requests @ 20.24 req/s)
+  server pid 5805 healthy after 59.1 s
+  done: ok 271/1215 measured, P95 TTFT 2.1096763464999997, P95 TPOT 0.24947110704010694, send-lag P99 5.26 ms, SLO FAIL (early stop)
+  [double] rate 20.24 req/s (202.4 users): FAIL
+[p6b-text-coloc-recheck rep 0] 20261112T132100-97e1f31: trace text-r15.18-n1013-s1-b3b96422 (1013 requests @ 15.18 req/s)
+  server pid 5925 healthy after 59.3 s
+  done: ok 911/911 measured, P95 TTFT 0.5401215575, P95 TPOT 0.21847420223766623, send-lag P99 3.68 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 15.18 req/s (151.8 users): FAIL
+[p6b-text-coloc-recheck rep 0] 20261112T132326-97e1f31: trace text-r12.65-n844-s1-b3b96422 (844 requests @ 12.65 req/s)
+  server pid 6045 healthy after 59.1 s
+  done: ok 759/759 measured, P95 TTFT 0.3028541499, P95 TPOT 0.12553276188092838, send-lag P99 2.26 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 12.65 req/s (126.5 users): FAIL
+[p6b-text-coloc-recheck rep 0] 20261112T132548-97e1f31: trace text-r11.38-n759-s1-b3b96422 (759 requests @ 11.38 req/s)
+  server pid 6165 healthy after 59.4 s
+  done: ok 683/683 measured, P95 TTFT 0.2559239647, P95 TPOT 0.09737200059000001, send-lag P99 2.89 ms, SLO PASS, relaxed PASS
+  [bisect] rate 11.38 req/s (113.8 users): PASS
+[p6b-text-coloc-recheck rep 1] 20261112T132806-97e1f31: trace text-r11.38-n759-s1-b3b96422 (759 requests @ 11.38 req/s)
+  server pid 6284 healthy after 59.4 s
+  done: ok 683/683 measured, P95 TTFT 0.267015353, P95 TPOT 0.09788370860048386, send-lag P99 3.14 ms, SLO PASS, relaxed PASS
+  [confirm] rate 11.38 req/s (113.8 users): PASS
+[p6b-text-coloc-recheck rep 2] 20261112T133023-97e1f31: trace text-r11.38-n759-s1-b3b96422 (759 requests @ 11.38 req/s)
+  server pid 6404 healthy after 59.4 s
+  done: ok 683/683 measured, P95 TTFT 0.2494328877, P95 TPOT 0.0958991575597779, send-lag P99 2.65 ms, SLO PASS, relaxed PASS
+  [confirm] rate 11.38 req/s (113.8 users): PASS
+[p6b-text-coloc-recheck rep 1] 20261112T133241-97e1f31: trace text-r12.65-n844-s1-b3b96422 (844 requests @ 12.65 req/s)
+  server pid 6524 healthy after 59.3 s
+  done: ok 759/759 measured, P95 TTFT 0.3252064323, P95 TPOT 0.12956527229384615, send-lag P99 3.48 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 12.65 req/s (126.5 users): FAIL
+[p6b-text-coloc-recheck rep 2] 20261112T133503-97e1f31: trace text-r12.65-n844-s1-b3b96422 (844 requests @ 12.65 req/s)
+  server pid 6643 healthy after 59.6 s
+  done: ok 759/759 measured, P95 TTFT 0.3092605741, P95 TPOT 0.12513135408223983, send-lag P99 2.75 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 12.65 req/s (126.5 users): FAIL
+capacity (strict): 11.38 req/s = 113.80000000000001 users, bracket [11.38, 12.65] req/s; re-check: upper point passed: searched upward
+  [recheck] rate 11.38 req/s (113.8 users): PASS
+  [recheck] rate 11.38 req/s (113.8 users): PASS
+  [recheck] rate 11.38 req/s (113.8 users): PASS
+  [recheck] rate 12.65 req/s (126.5 users): FAIL
+  [recheck] rate 12.65 req/s (126.5 users): FAIL
+  [recheck] rate 12.65 req/s (126.5 users): FAIL
+capacity (relaxed): 11.38 req/s = 113.80000000000001 users, bracket [11.38, 12.65] req/s; re-check: bracket held
+sweep -> results/p6b-text-coloc-recheck/sweep.json
+==== 13:37:25 run --config configs/experiments/p6/p6b-speech-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1793.72it/s]
+[p6b-speech-profile rep 0] 20261112T133729-97e1f31: trace speech-r3-n223-s1-ec374b59 (223 requests @ 3 req/s)
+  server pid 6776 healthy after 59.7 s
+  ASR pid 6862 healthy after 7.1 s; gateway pid 6871 after 0.8 s
+  vLLM profiler window: {'started': 33.12444772099843, 'stopped': 35.15020172399818}
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T133729-97e1f31/traces/670f0fc84b5d_6793.1794490754204708287.pt.trace.json.gz time = 1.36 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T133729-97e1f31/traces/670f0fc84b5d_6793.1794490754204708287.pt.trace.json.gz backend=ParserBackend.JSON in 3.91 seconds; current PID:6759
+  profile: ['670f0fc84b5d_6793.1794490754204708287.pt.trace.json.gz']; HTA error: TypeError: Invalid value '[131701 131709 131715 ... 181017 181021 181025]' for dtype 'int16'
+  done: ok 200/200 measured, P95 TTFT 102.89162518545, P95 TPOT 0.06351600348642937, send-lag P99 1.93 ms, SLO FAIL
+[p6b-speech-profile rep 1] 20261112T134200-97e1f31: trace speech-r3-n223-s1-ec374b59 (223 requests @ 3 req/s)
+  server pid 6905 healthy after 60.1 s
+  ASR pid 6991 healthy after 7.4 s; gateway pid 7000 after 0.8 s
+  vLLM profiler window: {'started': 33.03021190600339, 'stopped': 35.050286328001675}
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134200-97e1f31/traces/670f0fc84b5d_6922.1794491025862274440.pt.trace.json.gz time = 0.93 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134200-97e1f31/traces/670f0fc84b5d_6922.1794491025862274440.pt.trace.json.gz backend=ParserBackend.JSON in 2.95 seconds; current PID:6759
+  profile: ['670f0fc84b5d_6922.1794491025862274440.pt.trace.json.gz']; HTA error: TypeError: Invalid value '[107305 107313 107319 ... 148289 148293 148297]' for dtype 'int16'
+  done: ok 200/200 measured, P95 TTFT 101.94180493604999, P95 TPOT 0.06279940710210623, send-lag P99 3.43 ms, SLO FAIL
+[p6b-speech-profile rep 2] 20261112T134629-97e1f31: trace speech-r3-n223-s1-ec374b59 (223 requests @ 3 req/s)
+  server pid 7033 healthy after 60.1 s
+  ASR pid 7119 healthy after 7.6 s; gateway pid 7128 after 0.8 s
+  vLLM profiler window: {'started': 33.06806306400176, 'stopped': 35.08545780700297}
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134629-97e1f31/traces/670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz time = 0.99 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134629-97e1f31/traces/670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz backend=ParserBackend.JSON in 3.28 seconds; current PID:6759
+  profile: ['670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz']; HTA error: TypeError: Invalid value '[116597 116605 116611 ... 162027 162033 162037]' for dtype 'int16'
+  done: ok 200/200 measured, P95 TTFT 100.81096035519998, P95 TPOT 0.06447310321421022, send-lag P99 3.06 ms, SLO FAIL
+run directories:
+  results/p6b-speech-profile/20261112T133729-97e1f31
+  results/p6b-speech-profile/20261112T134200-97e1f31
+  results/p6b-speech-profile/20261112T134629-97e1f31
+==== 13:50:58 roofs --exp-id p6b-roofs --phase 6
+roofs on Tesla T4: copy 235.0 GB/s, read 268.2 GB/s, FP16 matmul 41.57 TFLOP/s (n=2048) -> results/p6b-roofs/20261112T135058-97e1f31
+==== 13:51:10 analyze p6b-speech-svc
+20261112T055740-97e1f31: consistent; P95 TTFT 0.5037778014, P95 TPOT 0.04251313085575758, SLO PASS
+20261112T061458-97e1f31: consistent; P95 TTFT 0.515856147, P95 TPOT 0.04203718728715824, SLO PASS
+20261112T063157-97e1f31: consistent; P95 TTFT 0.5238517633999998, P95 TPOT 0.041967823499094566, SLO PASS
+aggregate -> results/p6b-speech-svc/aggregate.json
+==== 13:51:11 analyze p6b-text-svc
+20261112T064854-97e1f31: consistent; P95 TTFT 0.09830169799999998, P95 TPOT 0.04283124166779716, SLO PASS
+20261112T070404-97e1f31: consistent; P95 TTFT 0.0986852612, P95 TPOT 0.04287584066448412, SLO PASS
+20261112T071911-97e1f31: consistent; P95 TTFT 0.09659381759999999, P95 TPOT 0.04246892075047619, SLO PASS
+aggregate -> results/p6b-text-svc/aggregate.json
+==== 13:51:11 analyze p6b-speech-lowload
+20261112T073420-97e1f31: consistent; P95 TTFT 2.3791587239, P95 TPOT 0.05916281086747311, SLO FAIL
+20261112T073816-97e1f31: consistent; P95 TTFT 2.38752929525, P95 TPOT 0.05935062951246543, SLO FAIL
+20261112T074211-97e1f31: consistent; P95 TTFT 2.39799595565, P95 TPOT 0.058536004147142856, SLO FAIL
+aggregate -> results/p6b-speech-lowload/aggregate.json
+==== 13:51:12 analyze p6b-speech-sweep-none
+20261112T074611-97e1f31: consistent; P95 TTFT 9.9671305977, P95 TPOT 0.057464989472458844, SLO FAIL
+20261112T074802-97e1f31: consistent; P95 TTFT 3.973294306599997, P95 TPOT 0.0578495593428744, SLO FAIL
+20261112T075310-97e1f31: consistent; P95 TTFT 2.1667621999, P95 TPOT 0.05454879199242766, SLO FAIL
+20261112T080203-97e1f31: consistent; P95 TTFT 1.5150734753999964, P95 TPOT 0.060826164675245084, SLO FAIL
+20261112T081830-97e1f31: consistent; P95 TTFT 1.2162130609499988, P95 TPOT 0.06151132310374409, SLO PASS
+20261112T085005-97e1f31: consistent; P95 TTFT 1.3876820106999994, P95 TPOT 0.06055826466372548, SLO PASS
+20261112T091133-97e1f31: consistent; P95 TTFT 1.54693024445, P95 TPOT 0.06671308752843132, SLO FAIL
+20261112T093003-97e1f31: consistent; P95 TTFT 1.4455060432999989, P95 TPOT 0.07650484852333322, SLO PASS
+20261112T095127-97e1f31: consistent; P95 TTFT 1.3950657311499999, P95 TPOT 0.08121898909027314, SLO PASS
+20261112T101250-97e1f31: consistent; P95 TTFT 1.4778945282, P95 TPOT 0.0613927622112179, SLO PASS
+20261112T103119-97e1f31: consistent; P95 TTFT 1.52007433655, P95 TPOT 0.06379950842169808, SLO FAIL
+aggregate -> results/p6b-speech-sweep-none/aggregate.json
+==== 13:51:12 analyze p6b-speech-sweep-dyn8
+20261112T104954-97e1f31: consistent; P95 TTFT 5.972159067149998, P95 TPOT 0.08253147226269231, SLO FAIL
+20261112T105311-97e1f31: consistent; P95 TTFT 2.6797670534, P95 TPOT 0.06118956376439393, SLO FAIL
+20261112T105815-97e1f31: consistent; P95 TTFT 1.9601128444999991, P95 TPOT 0.053536285535624235, SLO FAIL
+20261112T110706-97e1f31: consistent; P95 TTFT 1.485549243249999, P95 TPOT 0.06781251491459146, SLO PASS
+20261112T112330-97e1f31: consistent; P95 TTFT 1.6888659399499992, P95 TPOT 0.05887656772123723, SLO FAIL
+20261112T113453-97e1f31: consistent; P95 TTFT 1.5880225755, P95 TPOT 0.05559319928542039, SLO FAIL
+20261112T114812-97e1f31: consistent; P95 TTFT 1.5141987524999998, P95 TPOT 0.060590424413599665, SLO FAIL
+20261112T120252-97e1f31: consistent; P95 TTFT 1.5150719364499996, P95 TPOT 0.06087366105325119, SLO FAIL
+20261112T121920-97e1f31: consistent; P95 TTFT 1.5030518027499997, P95 TPOT 0.06125189377205877, SLO FAIL
+20261112T123548-97e1f31: consistent; P95 TTFT 1.5354538067999999, P95 TPOT 0.05367013129443679, SLO FAIL
+20261112T125033-97e1f31: consistent; P95 TTFT 1.5013704980999998, P95 TPOT 0.05723173805313378, SLO FAIL
+aggregate -> results/p6b-speech-sweep-dyn8/aggregate.json
+==== 13:51:13 analyze p6b-text-coloc-recheck
+20261112T130525-97e1f31: consistent; P95 TTFT 0.18897100649999998, P95 TPOT 0.07377137873944362, SLO PASS
+20261112T130742-97e1f31: consistent; P95 TTFT 0.19070719505, P95 TPOT 0.0737296371029829, SLO PASS
+20261112T130959-97e1f31: consistent; P95 TTFT 0.19139766114999998, P95 TPOT 0.07321004899368506, SLO PASS
+20261112T131217-97e1f31: consistent; P95 TTFT 0.21086607104999996, P95 TPOT 0.07789642945415601, SLO PASS
+20261112T131437-97e1f31: consistent; P95 TTFT 0.2210492489, P95 TPOT 0.07976600365391891, SLO PASS
+20261112T131656-97e1f31: consistent; P95 TTFT 0.21484167904999998, P95 TPOT 0.07904269586823229, SLO PASS
+20261112T131915-97e1f31: consistent; P95 TTFT 2.1096763464999997, P95 TPOT 0.24947110704010694, SLO FAIL
+20261112T132100-97e1f31: consistent; P95 TTFT 0.5401215575, P95 TPOT 0.21847420223766623, SLO FAIL
+20261112T132326-97e1f31: consistent; P95 TTFT 0.3028541499, P95 TPOT 0.12553276188092838, SLO FAIL
+20261112T132548-97e1f31: consistent; P95 TTFT 0.2559239647, P95 TPOT 0.09737200059000001, SLO PASS
+20261112T132806-97e1f31: consistent; P95 TTFT 0.267015353, P95 TPOT 0.09788370860048386, SLO PASS
+20261112T133023-97e1f31: consistent; P95 TTFT 0.2494328877, P95 TPOT 0.0958991575597779, SLO PASS
+20261112T133241-97e1f31: consistent; P95 TTFT 0.3252064323, P95 TPOT 0.12956527229384615, SLO FAIL
+20261112T133503-97e1f31: consistent; P95 TTFT 0.3092605741, P95 TPOT 0.12513135408223983, SLO FAIL
+aggregate -> results/p6b-text-coloc-recheck/aggregate.json
+==== 13:51:14 analyze p6b-speech-profile
+20261112T133729-97e1f31: consistent; P95 TTFT 102.89162518545, P95 TPOT 0.06351600348642937, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T133729-97e1f31/traces/670f0fc84b5d_6793.1794490754204708287.pt.trace.json.gz time = 1.36 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T133729-97e1f31/traces/670f0fc84b5d_6793.1794490754204708287.pt.trace.json.gz backend=ParserBackend.JSON in 3.89 seconds; current PID:7247
+  traces ['670f0fc84b5d_6793.1794490754204708287.pt.trace.json.gz']: GPU busy 0.8803321894570535, HTA error: TypeError: Invalid value '[131701 131709 131715 ... 181017 181021 181025]' for dtype 'int16'
+20261112T134200-97e1f31: consistent; P95 TTFT 101.94180493604999, P95 TPOT 0.06279940710210623, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134200-97e1f31/traces/670f0fc84b5d_6922.1794491025862274440.pt.trace.json.gz time = 1.01 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134200-97e1f31/traces/670f0fc84b5d_6922.1794491025862274440.pt.trace.json.gz backend=ParserBackend.JSON in 3.11 seconds; current PID:7247
+  traces ['670f0fc84b5d_6922.1794491025862274440.pt.trace.json.gz']: GPU busy 0.9110733045549242, HTA error: TypeError: Invalid value '[107305 107313 107319 ... 148289 148293 148297]' for dtype 'int16'
+20261112T134629-97e1f31: consistent; P95 TTFT 100.81096035519998, P95 TPOT 0.06447310321421022, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134629-97e1f31/traces/670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz time = 1.11 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p6b-speech-profile/20261112T134629-97e1f31/traces/670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz backend=ParserBackend.JSON in 3.37 seconds; current PID:7247
+  traces ['670f0fc84b5d_7050.1794491294727304231.pt.trace.json.gz']: GPU busy 0.8961950837827738, HTA error: TypeError: Invalid value '[116597 116605 116611 ... 162027 162033 162037]' for dtype 'int16'
+aggregate -> results/p6b-speech-profile/aggregate.json
+==== batch p6b summary
+rc=0 265s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 3s  !python platforms/kaggle/fetch_weights.py configs/models/asr_whisper_turbo.yaml
+rc=0 13s  roofs --exp-id p6b-roofs --phase 6
+rc=0 73s  asrbench --config configs/backends/asr_whisper_t4.yaml --exp-id p6b-asrbench --phase 6 --sizes 1 2 4 8 16 --repeats 3
+rc=0 3073s  run --config configs/experiments/p6/p6b-speech-svc.yaml
+rc=0 2726s  run --config configs/experiments/p6/p6b-text-svc.yaml
+rc=0 711s  run --config configs/experiments/p6/p6b-speech-lowload.yaml
+rc=0 11023s  sweep --config configs/experiments/p6/p6b-speech-sweep-none.yaml
+rc=0 8131s  sweep --config configs/experiments/p6/p6b-speech-sweep-dyn8.yaml
+rc=0 1924s  sweep --config configs/experiments/p6/p6b-text-coloc-recheck.yaml
+rc=0 813s  run --config configs/experiments/p6/p6b-speech-profile.yaml
+rc=0 12s  roofs --exp-id p6b-roofs --phase 6
+rc=0 1s  analyze p6b-speech-svc
+rc=0 0s  analyze p6b-text-svc
+rc=0 1s  analyze p6b-speech-lowload
+rc=0 0s  analyze p6b-speech-sweep-none
+rc=0 1s  analyze p6b-speech-sweep-dyn8
+rc=0 1s  analyze p6b-text-coloc-recheck
+rc=0 16s  analyze p6b-speech-profile
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

@@ -1,0 +1,14 @@
+# O1 batcher on the T4: dynamic(max_batch 16, max_wait 0 ms): when the GPU frees up, everything waiting (up to 16)
+# runs as one batch. Used for the P4 batch A bring-up check (diagnostic) and, unchanged, as swept setting 1 of batch
+# B (P4-AC3): the batching simulator predicts the highest relaxed capacity for it (docs/notes/P4-batching.md §5.2;
+# max_batch 8..64 predicted equal, batches at the knee stay below 16).
+name: hf_batched
+host: 127.0.0.1
+port: 8121
+model: configs/models/llm_s.yaml
+device: cuda
+attn_implementation: sdpa
+policy:
+  kind: dynamic
+  max_batch: 16
+  max_wait_ms: 0

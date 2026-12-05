@@ -1,0 +1,16 @@
+# LLM-S INT4 (SPEC 4.4 "LLM-S INT4", P5-AC3): a PREBUILT AWQ checkpoint of the same model, not self-quantised.
+# Source: casperhansen/llama-3.2-3b-instruct-awq (AutoAWQ's author), 4-bit, group size 128, GEMM kernel format,
+# zero point, FP16 activations (its config.json: quant_method awq, bits 4, group_size 128, version gemm, zero_point true).
+# Method and calibration data are those of the checkpoint's author (not recorded in the repo: disclosed in the
+# analysis note as a threat to validity). Revision pinned on 2026-11-11 (the checkpoint's last commit, 2024-12-06).
+# The tokenizer and chat template are the OFFICIAL Llama-3.2-3B-Instruct ones at the same pinned revision as llm_s.yaml, so
+# the prompt, the date pin and the n_out counting are identical across every configuration (SPEC 4.3, 5.1).
+id: casperhansen/llama-3.2-3b-instruct-awq
+revision: 272b3bde867b606760447deb9a4d2719fbdfd3ae
+role: llm_s_int4
+dtype: float16
+tokenizer: meta-llama/Llama-3.2-3B-Instruct
+tokenizer_revision: 0cb88a4f764b7a12671c53f0838cd831a0843b95
+tokenizer_mirror: unsloth/Llama-3.2-3B-Instruct
+chat_template_kwargs:
+  date_string: "26 Jul 2024"

@@ -1,0 +1,22 @@
+p7-lb-direct: 6 runs
+  20261112T193229-eafa205  dirty=False  send-lag P99  2.58 ms valid=True  ttft p50   64.63  ttft p95   67.27  tpot p50   64.13  tpot p95   69.18 ms
+  20261112T193344-eafa205  dirty=True   send-lag P99  3.57 ms valid=True  ttft p50   64.45  ttft p95   68.43  tpot p50   64.11  tpot p95   69.23 ms
+  20261112T193458-eafa205  dirty=True   send-lag P99  3.07 ms valid=True  ttft p50   64.46  ttft p95   67.22  tpot p50   64.19  tpot p95   69.20 ms
+  20261112T195135-bb8b1d6  dirty=False  send-lag P99  3.00 ms valid=True  ttft p50   64.54  ttft p95   67.49  tpot p50   64.15  tpot p95   69.20 ms
+  20261112T195249-bb8b1d6  dirty=False  send-lag P99  4.24 ms valid=True  ttft p50   64.83  ttft p95   68.27  tpot p50   64.11  tpot p95   69.19 ms
+  20261112T195403-bb8b1d6  dirty=False  send-lag P99  3.31 ms valid=True  ttft p50   64.60  ttft p95   69.49  tpot p50   64.18  tpot p95   69.23 ms
+  clean runs: 4; medians: ttft p50 64.62 ms, ttft p95 67.88 ms, tpot p50 64.14 ms, tpot p95 69.20 ms
+p7-lb-1rep: 6 runs
+  20261112T193612-eafa205  dirty=True   send-lag P99  4.20 ms valid=True  ttft p50   66.43  ttft p95   71.56  tpot p50   64.16  tpot p95   69.14 ms
+  20261112T193727-eafa205  dirty=True   send-lag P99  4.84 ms valid=True  ttft p50   66.40  ttft p95   71.90  tpot p50   64.22  tpot p95   69.21 ms
+  20261112T193842-eafa205  dirty=True   send-lag P99  2.93 ms valid=True  ttft p50   66.16  ttft p95   70.55  tpot p50   64.12  tpot p95   69.30 ms
+  20261112T195517-bb8b1d6  dirty=False  send-lag P99  1.57 ms valid=True  ttft p50   66.76  ttft p95   70.69  tpot p50   64.28  tpot p95   69.23 ms
+  20261112T195632-bb8b1d6  dirty=False  send-lag P99  2.65 ms valid=True  ttft p50   67.13  ttft p95   72.33  tpot p50   64.24  tpot p95   69.18 ms
+  20261112T195747-bb8b1d6  dirty=False  send-lag P99  1.99 ms valid=True  ttft p50   66.88  ttft p95   71.70  tpot p50   64.23  tpot p95   69.36 ms
+  clean runs: 3; medians: ttft p50 66.88 ms, ttft p95 71.70 ms, tpot p50 64.24 ms, tpot p95 69.23 ms
+
+balancer hop = 1rep - direct (medians of clean runs):
+  ttft p50: +2.27 ms
+  ttft p95: +3.82 ms
+  tpot p50: +0.10 ms
+  tpot p95: +0.03 ms

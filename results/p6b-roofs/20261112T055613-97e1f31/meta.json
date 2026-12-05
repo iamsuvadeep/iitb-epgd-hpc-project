@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "20261112T055613-97e1f31",
+  "exp_id": "p6b-roofs",
+  "repeat": 0,
+  "git_commit": "97e1f31",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "llmserve roofs (CLI arguments)",
+  "config": {
+    "exp_id": "p6b-roofs",
+    "phase": 6,
+    "kind": "roofs",
+    "device": "cuda",
+    "repeats": 3,
+    "copy_mib": 1024,
+    "matmul_sizes": [
+      2048,
+      4096,
+      8192
+    ],
+    "iters": 20,
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "command": "llmserve roofs"
+  },
+  "platform": "kaggle",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "memory_gb": 31.35,
+    "gpu_uuids": [
+      "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5",
+      "GPU-d2a8cabf-2e72-658d-4b0a-e98ef24de463"
+    ],
+    "backend_gpu": {
+      "index": 0,
+      "uuid": "GPU-ad3468ad-b305-cb52-6184-7b1e352f7bc5"
+    },
+    "torch_cuda": "12.1"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "aiohttp": "3.14.5",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "none",
+      "revision": null,
+      "role": "microbenchmark (no model)"
+    }
+  ],
+  "trace_id": "none (microbenchmark)",
+  "seed": 0,
+  "start_utc": "2026-11-12T05:56:13Z",
+  "end_utc": "2026-11-12T05:56:21Z",
+  "backend_state": {
+    "method": "restart",
+    "detail": "fresh `llmserve roofs` process; no serving backend"
+  },
+  "notes": "3 timed repeats per roof inside this run (SPEC 7.1)"
+}

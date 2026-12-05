@@ -1,0 +1,36 @@
+# needs-vllm
+# P5 session 1 (Kaggle, GPU T4 x1, ONE session, ONE card): the FP16 pair, prefix caching OFF vs ON (P5-AC2, H4).
+# Predicted ~6 GPU-h (a prediction: docs/notes/P5-engine-quant.md section 6: setup + vLLM venv + tests ~0.4 h, roofs +
+# bring-up ~0.3 h, service-time runs 2 x ~0.5 h, saturation runs 2 x ~0.2 h, strict and relaxed sweeps 4 x ~0.7 h,
+# profiled run ~0.2 h). Both members of every pair run back to back, so the card's clock drift between them is minimal.
+# Ordered by importance: if the session must stop early, the profiled run (last) is the one to lose.
+# One command per line.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+# roofs of THIS card at the start (SPEC 7.2/8.4); a second set at the end shows clock drift within the session
+roofs --exp-id p5-roofs --phase 5
+# bring-up (diagnostic): the whole vLLM path on the T4, served decoding parameters, KV blocks, graphs
+run --config configs/experiments/p5/p5-vllm-bringup.yaml
+# batch-1 service-time runs (quality, TPOT at B = 1, TTFT), the pair adjacent
+run --config configs/experiments/p5/p5-fp16-svc.yaml
+run --config configs/experiments/p5/p5-fp16pc-svc.yaml
+# saturation throughput, the pair adjacent
+run --config configs/experiments/p5/p5-fp16-sat.yaml
+run --config configs/experiments/p5/p5-fp16pc-sat.yaml
+# capacity sweeps: strict pair, then relaxed pair
+sweep --config configs/experiments/p5/p5-fp16-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5-fp16pc-sweep-strict.yaml
+sweep --config configs/experiments/p5/p5-fp16-sweep-relaxed.yaml
+sweep --config configs/experiments/p5/p5-fp16pc-sweep-relaxed.yaml
+# P5-AC4: profiled run of FP16 + prefix caching under load (evidence only, never a latency point)
+run --config configs/experiments/p5/p5-fp16pc-profile.yaml
+roofs --exp-id p5-roofs --phase 5
+analyze p5-vllm-bringup
+analyze p5-fp16-svc
+analyze p5-fp16pc-svc
+analyze p5-fp16-sat
+analyze p5-fp16pc-sat
+analyze p5-fp16-sweep-strict
+analyze p5-fp16pc-sweep-strict
+analyze p5-fp16-sweep-relaxed
+analyze p5-fp16pc-sweep-relaxed
+analyze p5-fp16pc-profile

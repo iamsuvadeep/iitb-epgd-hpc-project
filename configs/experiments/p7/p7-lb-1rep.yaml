@@ -1,0 +1,27 @@
+# P7 harness check (M1, fake backend, no GPU; never a model result): the cost of the balancer's extra local HTTP hop.
+# Same trace and stepped fake server as the P6 client A/B (P6-AC0b), aiohttp client with 2 workers, 3 runs: through our load balancer with ONE replica.
+# p7-lb-direct vs p7-lb-1rep differ only in that hop, so their TTFT/TPOT gap is the hop's cost (O4b/O4c on the T4 are
+# measured through the balancer for this reason; O4a TP=2 is direct).
+exp_id: p7-lb-1rep
+phase: 7
+series: p7-lb-hop
+description: Balancer hop check, through our load balancer with ONE replica, stepped fake server at 8 req/s (M1, harness check).
+backend: configs/backends/fake_stepped_ab.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r8-n534-s1-b3b96422.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 120
+  client: aiohttp
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+replicas:
+  gpus: [[0]]
+  ports: [8161]
+  balancer_port: 8169
+

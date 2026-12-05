@@ -1,0 +1,29 @@
+# P4-AC3 (spec v1.4, SPEC 7.5 Tiers): trace-replay capacity of the baseline at BOTH SLO tiers, same inputs and
+# calibration as P3 (service times p3-baseline-svc, idle-start factors from p3-baseline-lowload). Each tier has its
+# own (b) validation run: strict = P3's run (p3-baseline-validation); relaxed = one real run on the T4 at the relaxed
+# replay capacity (planned by this file, run in P4 Kaggle batch A). The P3 file results/p3-baseline-replay/ stays
+# as committed (ARCH 3.6).
+exp_id: p4-baseline-replay
+phase: 4
+description: Baseline hf_sequential trace-replay capacity at the strict and relaxed text SLO tiers (P4-AC3).
+service_time_exp: p3-baseline-svc
+slo: text
+search:
+  n_requests: 265
+  seed: 1
+  start_rps: 0.01
+  rel_tol: 0.02
+spread:
+  n_seeds: 20
+  first_seed: 1
+validation:
+  a_exp: p3-baseline-lowload
+tiers:
+  strict:
+    b_exp: p3-baseline-validation
+    b_n_requests: 120
+    b_seed: 1
+  relaxed:
+    b_exp: p4-baseline-validation-relaxed
+    b_n_requests: 120
+    b_seed: 1

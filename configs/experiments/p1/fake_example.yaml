@@ -1,0 +1,19 @@
+# Example experiment for the fake backend (P1-AC7). The runner that executes it arrives in P2.
+# Fake service time 690 ms/request, sequential -> capacity ~1.45 req/s; this trace offers 1.0 req/s.
+exp_id: p1-fake-example
+phase: 1
+description: Fake backend replaying a 120-request text trace at 1 req/s (harness example).
+backend: configs/backends/fake.yaml
+model: configs/models/dev.yaml
+prompt: configs/prompt.yaml
+workload:
+  mode: text
+  split: test
+  trace: results/traces/text-r1-n120-s2-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 60
+telemetry:
+  enabled: true
+  hz: 5

@@ -1,0 +1,7 @@
+# M1 smoke checks only (P6): Whisper tiny (39 M parameters), fp32 on the M1 CPU. Exercises WhisperEngine, the ASR server and asrbench
+# on real FLEURS audio without the 1.6 GB turbo download. Numbers from it are dev-only, never compared with T4 numbers (SPEC 10).
+id: openai/whisper-tiny
+revision: 169d4a4341b33bc18d8881c4b69c2e104e1cc0af  # main on 2026-11-11
+role: dev
+dtype: float32
+notes: M1 smoke checks of the speech path

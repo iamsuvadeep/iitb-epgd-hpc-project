@@ -1,0 +1,22 @@
+# P2-AC5: `llmserve sweep` against the fake backend must recover the analytic capacity within +-20 %.
+# Expected lambda* = 8.59 req/s (85.9 users); see configs/backends/fake_sweep.yaml and tests/test_capacity.py.
+# Harness check only (fake model), not a model result.
+exp_id: p2-fake-sweep
+phase: 2
+description: Capacity search against the deterministic fake backend (S = 100 ms), n = 200 requests per probe.
+backend: configs/backends/fake_sweep.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r2-n200-s1-ec374b59.jsonl   # the sweep's start point; probes make their own traces
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 120
+telemetry:
+  enabled: true
+  hz: 5
+sweep:
+  start_rps: 2
+  n_requests: 200
+  seed: 1

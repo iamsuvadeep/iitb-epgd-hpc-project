@@ -1,0 +1,302 @@
+== date
+2026-11-10T08:28:28Z
+== git
+afff406f04efc985330a3e1e56afcfcb70892b54
+?? results/kaggle-logs/p4b-20261110T082827.log
+?? results/kaggle-logs/p4b-env.txt
+== nvidia-smi
+Tue Nov 10 08:28:28 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   57C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   59C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-a0ffb577-1964-81b8-0a55-82ed78a23957)
+GPU 1: Tesla T4 (UUID: GPU-724dfffa-0e13-3331-edca-52d585685254)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:01<00:00,  4.47it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:28<00:00,  2.89s/it]Fetching 10 files: 100%|██████████| 10/10 [00:28<00:00,  2.89s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 29 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 08:30:14 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+329 passed, 5 skipped, 7 deselected, 41 warnings in 165.89s (0:02:45)
+==== 08:33:05 roofs --exp-id p4-roofs --phase 4
+roofs on Tesla T4: copy 235.2 GB/s, read 269.1 GB/s, FP16 matmul 42.22 TFLOP/s (n=2048) -> results/p4-roofs/20261110T083305-afff406
+==== 08:33:15 !LLMSERVE_BATCHED_BACKEND=configs/backends/hf_batched_t4.yaml python -m pytest -q -s -p no:cacheprovider -m smoke tests/test_smoke_batched.py -k "not server" 2>&1 | tail -8
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.08s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.99s/it]
+.batched B=4 vs B=1: 4/4 rows identical
+.
+2 passed, 1 deselected in 34.32s
+==== 08:33:51 sweep --config configs/experiments/p4/p4-o1-dyn16-sweep.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2282.82it/s]
+[p4-o1-dyn16-sweep rep 0] 20261110T083355-afff406: trace text-r0.2-n225-s1-ec374b59 (225 requests @ 0.2 req/s)
+  server pid 737 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 2.9017865639999996, P95 TPOT 0.043203231744194985, send-lag P99 1.21 ms, SLO FAIL, relaxed PASS
+  [start] rate 0.2 req/s (2 users): PASS
+[p4-o1-dyn16-sweep rep 0] 20261110T085319-afff406: trace text-r0.4-n225-s1-ec374b59 (225 requests @ 0.4 req/s)
+  server pid 759 healthy after 14.5 s
+  done: ok 202/202 measured, P95 TTFT 3.88066206145, P95 TPOT 0.047206958695984846, send-lag P99 1.24 ms, SLO FAIL, relaxed PASS
+  [double] rate 0.4 req/s (4 users): PASS
+[p4-o1-dyn16-sweep rep 0] 20261110T090314-afff406: trace text-r0.8-n225-s1-ec374b59 (225 requests @ 0.8 req/s)
+  server pid 780 healthy after 14.5 s
+  done: ok 202/202 measured, P95 TTFT 5.937774246699996, P95 TPOT 0.05198822917579545, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [double] rate 0.8 req/s (8 users): FAIL
+[p4-o1-dyn16-sweep rep 0] 20261110T090827-afff406: trace text-r0.6-n225-s1-ec374b59 (225 requests @ 0.6 req/s)
+  server pid 801 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 4.36479918175, P95 TPOT 0.051422297445435895, send-lag P99 1.24 ms, SLO FAIL, relaxed PASS
+  [bisect] rate 0.6 req/s (6 users): PASS
+[p4-o1-dyn16-sweep rep 0] 20261110T091512-afff406: trace text-r0.7-n225-s1-ec374b59 (225 requests @ 0.7 req/s)
+  server pid 822 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 4.742358889799998, P95 TPOT 0.051608120629878046, send-lag P99 1.20 ms, SLO FAIL, relaxed PASS
+  [bisect] rate 0.7 req/s (7 users): PASS
+[p4-o1-dyn16-sweep rep 1] 20261110T092102-afff406: trace text-r0.7-n225-s1-ec374b59 (225 requests @ 0.7 req/s)
+  server pid 843 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 5.262461854699998, P95 TPOT 0.05094862402916667, send-lag P99 1.19 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 0.7 req/s (7 users): FAIL
+[p4-o1-dyn16-sweep rep 2] 20261110T092653-afff406: trace text-r0.7-n225-s1-ec374b59 (225 requests @ 0.7 req/s)
+  server pid 864 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 5.204089885899998, P95 TPOT 0.05076905382707692, send-lag P99 1.24 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 0.7 req/s (7 users): FAIL
+[p4-o1-dyn16-sweep rep 1] 20261110T093244-afff406: trace text-r0.8-n225-s1-ec374b59 (225 requests @ 0.8 req/s)
+  server pid 885 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 5.917470641799996, P95 TPOT 0.0523283058736014, send-lag P99 1.22 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 0.8 req/s (8 users): FAIL
+[p4-o1-dyn16-sweep rep 2] 20261110T093753-afff406: trace text-r0.8-n225-s1-ec374b59 (225 requests @ 0.8 req/s)
+  server pid 906 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 5.915068952949996, P95 TPOT 0.05202345150815476, send-lag P99 1.18 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 0.8 req/s (8 users): FAIL
+[p4-o1-dyn16-sweep rep 1] 20261110T094306-afff406: trace text-r0.6-n225-s1-ec374b59 (225 requests @ 0.6 req/s)
+  server pid 927 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 4.38753978975, P95 TPOT 0.05110742382733333, send-lag P99 1.21 ms, SLO FAIL, relaxed PASS
+  [confirm] rate 0.6 req/s (6 users): PASS
+[p4-o1-dyn16-sweep rep 2] 20261110T094951-afff406: trace text-r0.6-n225-s1-ec374b59 (225 requests @ 0.6 req/s)
+  server pid 948 healthy after 14.4 s
+  done: ok 202/202 measured, P95 TTFT 4.317321838149999, P95 TPOT 0.05143611726174359, send-lag P99 1.24 ms, SLO FAIL, relaxed PASS
+  [confirm] rate 0.6 req/s (6 users): PASS
+capacity (relaxed): 0.6 req/s = 6.0 users, bracket [0.6, 0.7] req/s
+sweep -> results/p4-o1-dyn16-sweep/sweep.json
+==== 09:56:37 sweep --config configs/experiments/p4/p4-o1-dyn16-censored.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2316.02it/s]
+[p4-o1-dyn16-censored rep 0] 20261110T095640-afff406: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 982 healthy after 14.2 s
+  done: ok 50/50 measured, P95 TTFT 1.6556509058999955, P95 TPOT 0.04627559245682959, send-lag P99 1.28 ms, SLO FAIL, relaxed PASS
+[p4-o1-dyn16-censored rep 1] 20261110T102331-afff406: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1004 healthy after 14.2 s
+  done: ok 50/50 measured, P95 TTFT 1.5298565379499953, P95 TPOT 0.04496016439806559, send-lag P99 1.23 ms, SLO FAIL, relaxed PASS
+[p4-o1-dyn16-censored rep 2] 20261110T105021-afff406: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1025 healthy after 14.2 s
+  done: ok 50/50 measured, P95 TTFT 1.6832287807999955, P95 TPOT 0.045463138633344495, send-lag P99 1.27 ms, SLO FAIL, relaxed PASS
+censored strict test: median P95 TTFT 1.6556509058999955 s over 3 runs -> < 0.05 req/s (< 0.5 users), censored
+sweep -> results/p4-o1-dyn16-censored/sweep.json
+==== 11:17:12 run --config configs/experiments/p4/p4-o1-dyn16-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2133.06it/s]
+[p4-o1-dyn16-profile rep 0] 20261110T111715-afff406: trace text-r1-n40-s1-ec374b59 (40 requests @ 1 req/s)
+  server pid 1059 healthy after 14.4 s
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111715-afff406/traces/serving.pt.trace.json.gz time = 6.58 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111715-afff406/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 12.55 seconds; current PID:1049
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111715-afff406/traces/serving.pt.trace.json.gz in 21.89 seconds; current PID:1049
+leaving parse_multiple_ranks duration=22.06 seconds
+leaving parse_traces duration=22.06 seconds
+  profile: ['serving.pt.trace.json.gz']; HTA ok
+  done: ok 20/20 measured, P95 TTFT 7.25009928395, P95 TPOT 0.24742028598437504, send-lag P99 1.16 ms, SLO FAIL, relaxed FAIL
+[p4-o1-dyn16-profile rep 1] 20261110T111906-afff406: trace text-r1-n40-s1-ec374b59 (40 requests @ 1 req/s)
+  server pid 1083 healthy after 14.2 s
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111906-afff406/traces/serving.pt.trace.json.gz time = 6.69 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111906-afff406/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.42 seconds; current PID:1049
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111906-afff406/traces/serving.pt.trace.json.gz in 25.10 seconds; current PID:1049
+leaving parse_multiple_ranks duration=25.31 seconds
+leaving parse_traces duration=25.31 seconds
+  profile: ['serving.pt.trace.json.gz']; HTA ok
+  done: ok 20/20 measured, P95 TTFT 7.619477432950006, P95 TPOT 0.19237470738007248, send-lag P99 1.13 ms, SLO FAIL, relaxed FAIL
+[p4-o1-dyn16-profile rep 2] 20261110T112102-afff406: trace text-r1-n40-s1-ec374b59 (40 requests @ 1 req/s)
+  server pid 1106 healthy after 14.2 s
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T112102-afff406/traces/serving.pt.trace.json.gz time = 6.69 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T112102-afff406/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.38 seconds; current PID:1049
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T112102-afff406/traces/serving.pt.trace.json.gz in 25.07 seconds; current PID:1049
+leaving parse_multiple_ranks duration=25.28 seconds
+leaving parse_traces duration=25.28 seconds
+  profile: ['serving.pt.trace.json.gz']; HTA ok
+  done: ok 20/20 measured, P95 TTFT 9.84570826315, P95 TPOT 0.1804596911709746, send-lag P99 1.19 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p4-o1-dyn16-profile/20261110T111715-afff406
+  results/p4-o1-dyn16-profile/20261110T111906-afff406
+  results/p4-o1-dyn16-profile/20261110T112102-afff406
+==== 11:22:57 sweep --config configs/experiments/p4/p4-o1-static16-sweep.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2269.65it/s]
+[p4-o1-static16-sweep rep 0] 20261110T112300-afff406: trace text-r0.2-n225-s1-ec374b59 (225 requests @ 0.2 req/s)
+  server pid 1142 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 3.9111267944, P95 TPOT 0.04400960582737441, send-lag P99 1.25 ms, SLO FAIL, relaxed PASS
+  [start] rate 0.2 req/s (2 users): PASS
+[p4-o1-static16-sweep rep 0] 20261110T114226-afff406: trace text-r0.4-n225-s1-ec374b59 (225 requests @ 0.4 req/s)
+  server pid 1164 healthy after 14.4 s
+  done: ok 202/202 measured, P95 TTFT 5.270061070849999, P95 TPOT 0.04607965330748428, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [double] rate 0.4 req/s (4 users): FAIL
+[p4-o1-static16-sweep rep 0] 20261110T115223-afff406: trace text-r0.3-n225-s1-ec374b59 (225 requests @ 0.3 req/s)
+  server pid 1185 healthy after 14.2 s
+  done: ok 202/202 measured, P95 TTFT 4.576990150799999, P95 TPOT 0.044977319611875, send-lag P99 1.23 ms, SLO FAIL, relaxed PASS
+  [bisect] rate 0.3 req/s (3 users): PASS
+[p4-o1-static16-sweep rep 0] 20261110T120528-afff406: trace text-r0.35-n225-s1-ec374b59 (225 requests @ 0.35 req/s)
+  server pid 1206 healthy after 14.4 s
+  done: ok 202/202 measured, P95 TTFT 5.318869546299997, P95 TPOT 0.04545968249437266, send-lag P99 1.28 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 0.35 req/s (3.5 users): FAIL
+[p4-o1-static16-sweep rep 1] 20261110T121646-afff406: trace text-r0.3-n225-s1-ec374b59 (225 requests @ 0.3 req/s)
+  server pid 1227 healthy after 14.5 s
+  done: ok 202/202 measured, P95 TTFT 4.296997094199999, P95 TPOT 0.04488784313845109, send-lag P99 1.19 ms, SLO FAIL, relaxed PASS
+  [confirm] rate 0.3 req/s (3 users): PASS
+[p4-o1-static16-sweep rep 2] 20261110T122951-afff406: trace text-r0.3-n225-s1-ec374b59 (225 requests @ 0.3 req/s)
+  server pid 1248 healthy after 14.5 s
+  done: ok 202/202 measured, P95 TTFT 4.2057073791, P95 TPOT 0.04490074967219697, send-lag P99 1.19 ms, SLO FAIL, relaxed PASS
+  [confirm] rate 0.3 req/s (3 users): PASS
+[p4-o1-static16-sweep rep 1] 20261110T124256-afff406: trace text-r0.35-n225-s1-ec374b59 (225 requests @ 0.35 req/s)
+  server pid 1269 healthy after 14.4 s
+  done: ok 202/202 measured, P95 TTFT 5.273971070699999, P95 TPOT 0.04525364650410088, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 0.35 req/s (3.5 users): FAIL
+[p4-o1-static16-sweep rep 2] 20261110T125414-afff406: trace text-r0.35-n225-s1-ec374b59 (225 requests @ 0.35 req/s)
+  server pid 1290 healthy after 14.5 s
+  done: ok 202/202 measured, P95 TTFT 5.248510425199999, P95 TPOT 0.045954281919522146, send-lag P99 1.20 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 0.35 req/s (3.5 users): FAIL
+capacity (relaxed): 0.3 req/s = 3.0 users, bracket [0.3, 0.35] req/s
+sweep -> results/p4-o1-static16-sweep/sweep.json
+==== 13:05:32 sweep --config configs/experiments/p4/p4-o1-static16-censored.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2184.91it/s]
+[p4-o1-static16-censored rep 0] 20261110T130535-afff406: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1324 healthy after 14.5 s
+  done: ok 50/50 measured, P95 TTFT 2.2091834725, P95 TPOT 0.0416261273082794, send-lag P99 1.27 ms, SLO FAIL, relaxed PASS
+[p4-o1-static16-censored rep 1] 20261110T133228-afff406: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1346 healthy after 14.4 s
+  done: ok 50/50 measured, P95 TTFT 2.2196914977, P95 TPOT 0.041809354922141766, send-lag P99 1.30 ms, SLO FAIL, relaxed PASS
+[p4-o1-static16-censored rep 2] 20261110T135921-afff406: trace text-r0.05-n70-s1-ec374b59 (70 requests @ 0.05 req/s)
+  server pid 1367 healthy after 14.2 s
+  done: ok 50/50 measured, P95 TTFT 2.22152011955, P95 TPOT 0.04244097313560393, send-lag P99 1.25 ms, SLO FAIL, relaxed PASS
+censored strict test: median P95 TTFT 2.2196914977 s over 3 runs -> < 0.05 req/s (< 0.5 users), censored
+sweep -> results/p4-o1-static16-censored/sweep.json
+==== 14:26:14 analyze p4-o1-dyn16-sweep
+20261110T083355-afff406: consistent; P95 TTFT 2.9017865639999996, P95 TPOT 0.043203231744194985, SLO FAIL
+20261110T085319-afff406: consistent; P95 TTFT 3.88066206145, P95 TPOT 0.047206958695984846, SLO FAIL
+20261110T090314-afff406: consistent; P95 TTFT 5.937774246699996, P95 TPOT 0.05198822917579545, SLO FAIL
+20261110T090827-afff406: consistent; P95 TTFT 4.36479918175, P95 TPOT 0.051422297445435895, SLO FAIL
+20261110T091512-afff406: consistent; P95 TTFT 4.742358889799998, P95 TPOT 0.051608120629878046, SLO FAIL
+20261110T092102-afff406: consistent; P95 TTFT 5.262461854699998, P95 TPOT 0.05094862402916667, SLO FAIL
+20261110T092653-afff406: consistent; P95 TTFT 5.204089885899998, P95 TPOT 0.05076905382707692, SLO FAIL
+20261110T093244-afff406: consistent; P95 TTFT 5.917470641799996, P95 TPOT 0.0523283058736014, SLO FAIL
+20261110T093753-afff406: consistent; P95 TTFT 5.915068952949996, P95 TPOT 0.05202345150815476, SLO FAIL
+20261110T094306-afff406: consistent; P95 TTFT 4.38753978975, P95 TPOT 0.05110742382733333, SLO FAIL
+20261110T094951-afff406: consistent; P95 TTFT 4.317321838149999, P95 TPOT 0.05143611726174359, SLO FAIL
+aggregate -> results/p4-o1-dyn16-sweep/aggregate.json
+==== 14:26:14 analyze p4-o1-dyn16-censored
+20261110T095640-afff406: consistent; P95 TTFT 1.6556509058999955, P95 TPOT 0.04627559245682959, SLO FAIL
+20261110T102331-afff406: consistent; P95 TTFT 1.5298565379499953, P95 TPOT 0.04496016439806559, SLO FAIL
+20261110T105021-afff406: consistent; P95 TTFT 1.6832287807999955, P95 TPOT 0.045463138633344495, SLO FAIL
+aggregate -> results/p4-o1-dyn16-censored/aggregate.json
+==== 14:26:14 analyze p4-o1-dyn16-profile
+20261110T111715-afff406: consistent; P95 TTFT 7.25009928395, P95 TPOT 0.24742028598437504, SLO FAIL
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111715-afff406/traces/serving.pt.trace.json.gz time = 5.62 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111715-afff406/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 11.63 seconds; current PID:1411
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111715-afff406/traces/serving.pt.trace.json.gz in 21.05 seconds; current PID:1411
+leaving parse_multiple_ranks duration=21.23 seconds
+leaving parse_traces duration=21.23 seconds
+  traces ['serving.pt.trace.json.gz']: GPU busy 0.6227860237107518, HTA ok
+20261110T111906-afff406: consistent; P95 TTFT 7.619477432950006, P95 TPOT 0.19237470738007248, SLO FAIL
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111906-afff406/traces/serving.pt.trace.json.gz time = 6.32 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111906-afff406/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.06 seconds; current PID:1411
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T111906-afff406/traces/serving.pt.trace.json.gz in 24.74 seconds; current PID:1411
+leaving parse_multiple_ranks duration=24.95 seconds
+leaving parse_traces duration=24.95 seconds
+  traces ['serving.pt.trace.json.gz']: GPU busy 0.5822328917671808, HTA ok
+20261110T112102-afff406: consistent; P95 TTFT 9.84570826315, P95 TPOT 0.1804596911709746, SLO FAIL
+If the trace file does not have the rank specified in it, then add the following snippet key to the json files to use HTA; "distributedInfo": {"rank": 0}. If there are multiple traces files, then each file should have a unique rank value.For now we will default to rank = 0.
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T112102-afff406/traces/serving.pt.trace.json.gz time = 6.46 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T112102-afff406/traces/serving.pt.trace.json.gz backend=ParserBackend.JSON in 13.20 seconds; current PID:1411
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p4-o1-dyn16-profile/20261110T112102-afff406/traces/serving.pt.trace.json.gz in 24.89 seconds; current PID:1411
+leaving parse_multiple_ranks duration=25.09 seconds
+leaving parse_traces duration=25.09 seconds
+  traces ['serving.pt.trace.json.gz']: GPU busy 0.5995552623682876, HTA ok
+aggregate -> results/p4-o1-dyn16-profile/aggregate.json
+==== 14:28:01 analyze p4-o1-static16-sweep
+20261110T112300-afff406: consistent; P95 TTFT 3.9111267944, P95 TPOT 0.04400960582737441, SLO FAIL
+20261110T114226-afff406: consistent; P95 TTFT 5.270061070849999, P95 TPOT 0.04607965330748428, SLO FAIL
+20261110T115223-afff406: consistent; P95 TTFT 4.576990150799999, P95 TPOT 0.044977319611875, SLO FAIL
+20261110T120528-afff406: consistent; P95 TTFT 5.318869546299997, P95 TPOT 0.04545968249437266, SLO FAIL
+20261110T121646-afff406: consistent; P95 TTFT 4.296997094199999, P95 TPOT 0.04488784313845109, SLO FAIL
+20261110T122951-afff406: consistent; P95 TTFT 4.2057073791, P95 TPOT 0.04490074967219697, SLO FAIL
+20261110T124256-afff406: consistent; P95 TTFT 5.273971070699999, P95 TPOT 0.04525364650410088, SLO FAIL
+20261110T125414-afff406: consistent; P95 TTFT 5.248510425199999, P95 TPOT 0.045954281919522146, SLO FAIL
+aggregate -> results/p4-o1-static16-sweep/aggregate.json
+==== 14:28:02 analyze p4-o1-static16-censored
+20261110T130535-afff406: consistent; P95 TTFT 2.2091834725, P95 TPOT 0.0416261273082794, SLO FAIL
+20261110T133228-afff406: consistent; P95 TTFT 2.2196914977, P95 TPOT 0.041809354922141766, SLO FAIL
+20261110T135921-afff406: consistent; P95 TTFT 2.22152011955, P95 TPOT 0.04244097313560393, SLO FAIL
+aggregate -> results/p4-o1-static16-censored/aggregate.json
+==== batch p4b summary
+rc=0 171s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 10s  roofs --exp-id p4-roofs --phase 4
+rc=0 36s  !LLMSERVE_BATCHED_BACKEND=configs/backends/hf_batched_t4.yaml python -m pytest -q -s -p no:cacheprovider -m smoke tests/test_smoke_batched.py -k "not server" 2>&1 | tail -8
+rc=0 4966s  sweep --config configs/experiments/p4/p4-o1-dyn16-sweep.yaml
+rc=0 4835s  sweep --config configs/experiments/p4/p4-o1-dyn16-censored.yaml
+rc=0 345s  run --config configs/experiments/p4/p4-o1-dyn16-profile.yaml
+rc=0 6155s  sweep --config configs/experiments/p4/p4-o1-static16-sweep.yaml
+rc=0 4842s  sweep --config configs/experiments/p4/p4-o1-static16-censored.yaml
+rc=0 0s  analyze p4-o1-dyn16-sweep
+rc=0 0s  analyze p4-o1-dyn16-censored
+rc=0 107s  analyze p4-o1-dyn16-profile
+rc=0 1s  analyze p4-o1-static16-sweep
+rc=0 0s  analyze p4-o1-static16-censored
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

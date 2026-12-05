@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "run_id": "20261109T110139-5af3e63",
+  "exp_id": "p2-fake-sweep",
+  "repeat": 0,
+  "git_commit": "5af3e63",
+  "git_dirty": true,
+  "config_path": "configs/experiments/p2/fake_sweep.yaml",
+  "config": {
+    "exp_id": "p2-fake-sweep",
+    "phase": 2,
+    "description": "Capacity search against the deterministic fake backend (S = 100 ms), n = 200 requests per probe.",
+    "backend": {
+      "host": "127.0.0.1",
+      "port": 8101,
+      "name": "fake",
+      "prefill_ms": 20.0,
+      "per_token_ms": 5.0,
+      "output_tokens": 17
+    },
+    "model": {
+      "id": "fake",
+      "revision": null,
+      "role": "fake",
+      "dtype": "auto",
+      "tokenizer": "builtin:whitespace",
+      "tokenizer_mirror": null,
+      "chat_template_kwargs": {},
+      "notes": ""
+    },
+    "prompt": {
+      "system_prompt": "You are a professional English→Hindi translator. Output only the Hindi translation.",
+      "few_shot_split": "dev",
+      "few_shot": [
+        {
+          "fleurs_id": 1511,
+          "sample_id": "dev-000001",
+          "en": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+          "hi": "जल्द ही, दंगा संबंधी उपकरणों से लैस अधिकारियों ने अहाते में प्रवेश किया और कैदियों को आंसू गैस की मदद से काबू में कर लिया।"
+        },
+        {
+          "fleurs_id": 1531,
+          "sample_id": "dev-000020",
+          "en": "The East African Islands are in the Indian Ocean off the eastern coast of Africa.",
+          "hi": "पूर्वी अफ्रीकी द्वीप, अफ्रीका के पूर्वी तट के परे हिंद महासागर में हैं।"
+        }
+      ],
+      "max_new_tokens": 256,
+      "temperature": 0.0
+    },
+    "workload": {
+      "mode": "text",
+      "split": "test",
+      "trace": "results/traces/text-r8-n200-s1-ec374b59.jsonl"
+    },
+    "slo": "text",
+    "repeats": 3,
+    "loadgen": {
+      "request_timeout_s": 120.0
+    },
+    "telemetry": {
+      "enabled": true,
+      "hz": 5.0
+    },
+    "profile": null,
+    "sweep": {
+      "start_rps": 2.0,
+      "n_requests": 200,
+      "seed": 1,
+      "max_bisect_steps": 3,
+      "rel_tol": 0.1,
+      "early_stop_ttft_factor": 5.0
+    },
+    "config_path": "configs/experiments/p2/fake_sweep.yaml",
+    "backend_path": "configs/backends/fake_sweep.yaml",
+    "model_path": "configs/models/fake.yaml",
+    "prompt_path": "configs/prompt.yaml",
+    "port": 8101
+  },
+  "platform": "mac",
+  "hardware": {
+    "gpu_name": "Apple M1 GPU (MPS)",
+    "gpu_count": 1,
+    "driver": null,
+    "cuda": null,
+    "cpu": "Apple M1",
+    "memory_gb": 8.0
+  },
+  "versions": {
+    "python": "3.11.1",
+    "torch": "2.5.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "fake",
+      "revision": null,
+      "role": "fake"
+    },
+    {
+      "id": "builtin:whitespace",
+      "revision": null,
+      "role": "tokenizer"
+    }
+  ],
+  "trace_id": "text-r8-n200-s1-ec374b59",
+  "seed": 1,
+  "start_utc": "2026-11-09T11:01:39Z",
+  "end_utc": "2026-11-09T11:02:07Z",
+  "backend_state": {
+    "method": "restart",
+    "server_pid": 63943,
+    "detail": "new `llmserve serve` process for this run (no cache carried over); server healthy 0.5 s after start"
+  },
+  "offered_rps": 8.0,
+  "tokenizer": {
+    "repo": "builtin:whitespace",
+    "commit": null,
+    "is_mirror": false
+  },
+  "notes": "sweep rate 8 req/s repeat 1"
+}

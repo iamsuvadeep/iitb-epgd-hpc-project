@@ -1,0 +1,15 @@
+# Example capacity-sweep config for the fake backend (SPEC 7.3). `llmserve sweep` arrives in P2.
+exp_id: p1-fake-sweep-example
+phase: 1
+description: Capacity search against the fake backend (deterministic 690 ms service time).
+backend: configs/backends/fake.yaml
+model: configs/models/dev.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n120-s2-ec374b59.jsonl
+slo: text
+repeats: 3
+sweep:
+  start_rps: 0.25
+  n_requests: 120
+  seed: 1

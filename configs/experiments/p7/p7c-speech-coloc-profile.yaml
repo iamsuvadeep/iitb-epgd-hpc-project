@@ -1,0 +1,23 @@
+# P7-AC5 / H7 evidence (coloc placement): both GPU processes profiled in ONE window opened at the same wall-clock instant
+# (runner-aligned, profile_window.json), 20 s after load start, 5 s long, at 1 req/s. Evidence only, never a latency point.
+exp_id: p7c-speech-coloc-profile
+phase: 7
+description: Speech mode at 1 req/s, coloc placement, aligned 5 s profiler windows in vLLM and the ASR server (P7-AC5, H7). Not a latency point.
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc_gpu0.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r1-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  start_s: 20
+  duration_s: 5
+speech:
+  asr: configs/backends/asr_whisper_t4_gpu0.yaml
+  gateway_port: 8150

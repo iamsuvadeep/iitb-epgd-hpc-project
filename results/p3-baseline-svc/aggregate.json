@@ -1,0 +1,145 @@
+{
+  "exp_id": "p3-baseline-svc",
+  "series": "p3-baseline-svc",
+  "n_runs": 3,
+  "points": [
+    {
+      "offered_rps": null,
+      "users": null,
+      "mode": "back_to_back",
+      "n_runs": 3,
+      "n_valid": 3,
+      "run_ids": [
+        "20261109T184653-9bc91b5",
+        "20261109T190025-9bc91b5",
+        "20261109T191357-9bc91b5"
+      ],
+      "trace_ids": [
+        "text-r1-n265-s1-ec374b59"
+      ],
+      "platform": "kaggle",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "backend": "hf_sequential",
+      "early_stopped": [
+        false,
+        false,
+        false
+      ],
+      "all_valid_early_stopped": false,
+      "early_stop_ttft_s": null,
+      "verdict": {
+        "n_runs": 3,
+        "meets": true,
+        "success_rate": 1.0,
+        "ttft_p95_s": 0.11437416360000001,
+        "tpot_p95_s": 0.040141052689727466
+      },
+      "chrf_pp": {
+        "median": 42.994885765310656,
+        "min": 42.994885765310656,
+        "max": 42.994885765310656
+      },
+      "bleu": {
+        "median": 18.173487623095355,
+        "min": 18.173487623095355,
+        "max": 18.173487623095355
+      },
+      "chrf_pp_measured": {
+        "median": 42.91763519843116,
+        "min": 42.91763519843116,
+        "max": 42.91763519843116
+      },
+      "bleu_measured": {
+        "median": 18.19588171940927,
+        "min": 18.19588171940927,
+        "max": 18.19588171940927
+      },
+      "ttft_p50_s": {
+        "median": 0.108922196,
+        "min": 0.108722933,
+        "max": 0.109082942
+      },
+      "ttft_p95_s": {
+        "median": 0.11437416360000001,
+        "min": 0.1140102818,
+        "max": 0.114554669
+      },
+      "tpot_p50_s": {
+        "median": 0.03908202664179104,
+        "min": 0.03891514516393443,
+        "max": 0.039196408465753424
+      },
+      "tpot_p95_s": {
+        "median": 0.040141052689727466,
+        "min": 0.039758038582263955,
+        "max": 0.04020677296869694
+      },
+      "e2e_p50_s": {
+        "median": 2.589968719,
+        "min": 2.5594696,
+        "max": 2.599132841
+      },
+      "e2e_p95_s": {
+        "median": 4.580112058399998,
+        "min": 4.5604113738,
+        "max": 4.6134021881999985
+      },
+      "itl_p50_s": {
+        "median": 0.038179465,
+        "min": 0.038012667,
+        "max": 0.038318152
+      },
+      "itl_p95_s": {
+        "median": 0.040523095,
+        "min": 0.0403120526,
+        "max": 0.0408634504
+      },
+      "achieved_rps": {
+        "median": 0.36080763327089305,
+        "min": 0.3595661469282014,
+        "max": 0.36232802890741855
+      },
+      "output_tokens_per_s": {
+        "median": 24.898449772169137,
+        "min": 24.812777844815166,
+        "max": 25.003368545773444
+      },
+      "goodput_rps": {
+        "median": 0.36080763327089305,
+        "min": 0.3595661469282014,
+        "max": 0.36232802890741855
+      },
+      "success_rate": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "send_lag_p99_ms": {
+        "median": 0.013508800000000015,
+        "min": 0.010641200000000002,
+        "max": 0.01595616000000003
+      },
+      "n_out_mean": {
+        "median": 69.00754716981132,
+        "min": 69.00754716981132,
+        "max": 69.00754716981132
+      },
+      "n_out_p50": {
+        "median": 64.0,
+        "min": 64.0,
+        "max": 64.0
+      },
+      "n_out_p95": {
+        "median": 115.79999999999998,
+        "min": 115.79999999999998,
+        "max": 115.79999999999998
+      },
+      "cap_hit_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  ],
+  "convention": "per point: median and min-max over repeats with valid send lag (SPEC 7.1)"
+}

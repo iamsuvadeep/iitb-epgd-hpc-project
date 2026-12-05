@@ -1,0 +1,73 @@
+== date
+2026-11-09T16:11:52Z
+== git
+a3c94a43cfd7e861afc4e2e0eb4a50004da93313
+?? results/p2-kaggle-smoke-env.txt
+== nvidia-smi
+Mon Nov  9 16:11:52 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   45C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   40C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-6e3cbd6c-90aa-c022-f122-92a0a82d639e)
+GPU 1: Tesla T4 (UUID: GPU-50fea1e2-f183-d8b4-2e3c-c554221fa064)
+== kaggle system python
+Python 3.13.16
+== kaggle system torch
+2.11.0+cu130 13.0 True
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices 2 ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== venv fp16 matmul on GPU
+ok True
+== pip freeze (key)
+fastapi==0.162.2
+httpx==0.28.1
+jiwer==4.0.0
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pydantic==2.14.3
+sacrebleu==2.6.0
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+FAILED tests/test_analysis.py::test_figures_write_f2_per_platform_model_group
+FAILED tests/test_analysis.py::test_saturated_early_stopped_point_is_censored
+2 failed, 186 passed, 5 skipped, 2 deselected in 38.58s
+test: 265 samples ({'en_extra_recordings': 297, 'en_ids_without_hi': 85, 'hi_ids_without_en': 0, 'hi_extra_recordings': 153}) -> data/manifests/fleurs_en_hi_test.jsonl
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+[p2-kaggle-smoke rep 0] 20261109T161353-a3c94a4: trace text-r5-n60-s1-ec374b59 (60 requests @ 5 req/s)
+  server pid 780 healthy after 0.6 s
+  done: ok 40/40 measured, P95 TTFT 0.20577831309999978, P95 TPOT 0.005064404496875, send-lag P99 1.18 ms, SLO PASS
+[p2-kaggle-smoke rep 1] 20261109T161408-a3c94a4: trace text-r5-n60-s1-ec374b59 (60 requests @ 5 req/s)
+  server pid 790 healthy after 0.5 s
+  done: ok 40/40 measured, P95 TTFT 0.2043938706499998, P95 TPOT 0.005068077840625, send-lag P99 1.32 ms, SLO PASS
+[p2-kaggle-smoke rep 2] 20261109T161424-a3c94a4: trace text-r5-n60-s1-ec374b59 (60 requests @ 5 req/s)
+  server pid 799 healthy after 0.5 s
+  done: ok 40/40 measured, P95 TTFT 0.2063881313999998, P95 TPOT 0.00504748121875, send-lag P99 1.27 ms, SLO PASS
+run directories:
+  results/p2-kaggle-smoke/20261109T161353-a3c94a4
+  results/p2-kaggle-smoke/20261109T161408-a3c94a4
+  results/p2-kaggle-smoke/20261109T161424-a3c94a4

@@ -1,0 +1,214 @@
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1861.10it/s]
+vllm command: /kaggle/working/capstone-llm-serving/.venv-vllm/bin/python -u -m vllm.entrypoints.openai.api_server --model hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4 --served-model-name hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4 --dtype float16 --host 127.0.0.1 --port 8173 --max-model-len 2048 --max-num-seqs 256 --gpu-memory-utilization 0.9 --seed 0 --enable-prefix-caching --override-generation-config {"min_p": 0.0, "repetition_penalty": 1.0, "temperature": 0.0, "top_k": -1, "top_p": 1.0} --disable-log-requests --uvicorn-log-level warning --revision db1f81ad4b8c7e39777509fac66c652eb0a52f91 --tokenizer meta-llama/Llama-3.1-8B-Instruct --tokenizer-revision 0e9e39f249a16976918f6564b8830bc894c89659 --quantization awq --enable-chunked-prefill=true --max-num-batched-tokens 512 --chat-template /kaggle/working/capstone-llm-serving/data/vllm/chat_template-c68cf9ced704.jinja
+vllm pinned chat template: chat_template-c68cf9ced704.jinja (chat_template_kwargs {'date_string': '26 Jul 2024'})
+INFO 11-13 06:53:03 __init__.py:207] Automatically detected platform cuda.
+INFO 11-13 06:53:03 api_server.py:912] vLLM API server version 0.7.3
+INFO 11-13 06:53:03 api_server.py:913] args: Namespace(host='127.0.0.1', port=8173, uvicorn_log_level='warning', allow_credentials=False, allowed_origins=['*'], allowed_methods=['*'], allowed_headers=['*'], api_key=None, lora_modules=None, prompt_adapters=None, chat_template='/kaggle/working/capstone-llm-serving/data/vllm/chat_template-c68cf9ced704.jinja', chat_template_content_format='auto', response_role='assistant', ssl_keyfile=None, ssl_certfile=None, ssl_ca_certs=None, ssl_cert_reqs=0, root_path=None, middleware=[], return_tokens_as_token_ids=False, disable_frontend_multiprocessing=False, enable_request_id_headers=False, enable_auto_tool_choice=False, enable_reasoning=False, reasoning_parser=None, tool_call_parser=None, tool_parser_plugin='', model='hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4', task='auto', tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, revision='db1f81ad4b8c7e39777509fac66c652eb0a52f91', code_revision=None, tokenizer_revision='0e9e39f249a16976918f6564b8830bc894c89659', tokenizer_mode='auto', trust_remote_code=False, allowed_local_media_path=None, download_dir=None, load_format='auto', config_format=<ConfigFormat.AUTO: 'auto'>, dtype='float16', kv_cache_dtype='auto', max_model_len=2048, guided_decoding_backend='xgrammar', logits_processor_pattern=None, model_impl='auto', distributed_executor_backend=None, pipeline_parallel_size=1, tensor_parallel_size=1, max_parallel_loading_workers=None, ray_workers_use_nsight=False, block_size=None, enable_prefix_caching=True, disable_sliding_window=False, use_v2_block_manager=True, num_lookahead_slots=0, seed=0, swap_space=4, cpu_offload_gb=0, gpu_memory_utilization=0.9, num_gpu_blocks_override=None, max_num_batched_tokens=512, max_num_partial_prefills=1, max_long_partial_prefills=1, long_prefill_token_threshold=0, max_num_seqs=256, max_logprobs=20, disable_log_stats=False, quantization='awq', rope_scaling=None, rope_theta=None, hf_overrides=None, enforce_eager=False, max_seq_len_to_capture=8192, disable_custom_all_reduce=False, tokenizer_pool_size=0, tokenizer_pool_type='ray', tokenizer_pool_extra_config=None, limit_mm_per_prompt=None, mm_processor_kwargs=None, disable_mm_preprocessor_cache=False, enable_lora=False, enable_lora_bias=False, max_loras=1, max_lora_rank=16, lora_extra_vocab_size=256, lora_dtype='auto', long_lora_scaling_factors=None, max_cpu_loras=None, fully_sharded_loras=False, enable_prompt_adapter=False, max_prompt_adapters=1, max_prompt_adapter_token=0, device='auto', num_scheduler_steps=1, multi_step_stream_outputs=True, scheduler_delay_factor=0.0, enable_chunked_prefill=True, speculative_model=None, speculative_model_quantization=None, num_speculative_tokens=None, speculative_disable_mqa_scorer=False, speculative_draft_tensor_parallel_size=None, speculative_max_model_len=None, speculative_disable_by_batch_size=None, ngram_prompt_lookup_max=None, ngram_prompt_lookup_min=None, spec_decoding_acceptance_method='rejection_sampler', typical_acceptance_sampler_posterior_threshold=None, typical_acceptance_sampler_posterior_alpha=None, disable_logprobs_during_spec_decoding=None, model_loader_extra_config=None, ignore_patterns=[], preemption_mode=None, served_model_name=['hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4'], qlora_adapter_name_or_path=None, otlp_traces_endpoint=None, collect_detailed_traces=None, disable_async_output_proc=False, scheduling_policy='fcfs', scheduler_cls='vllm.core.scheduler.Scheduler', override_neuron_config=None, override_pooler_config=None, compilation_config=None, kv_transfer_config=None, worker_cls='auto', generation_config=None, override_generation_config={'min_p': 0.0, 'repetition_penalty': 1.0, 'temperature': 0.0, 'top_k': -1, 'top_p': 1.0}, enable_sleep_mode=False, calculate_kv_scales=False, additional_config=None, disable_log_requests=True, max_log_len=None, disable_fastapi_docs=False, enable_prompt_tokens_details=False)
+INFO 11-13 06:53:03 api_server.py:209] Started engine process with PID 4299
+INFO 11-13 06:53:08 __init__.py:207] Automatically detected platform cuda.
+INFO 11-13 06:53:11 config.py:549] This model supports multiple tasks: {'embed', 'score', 'reward', 'classify', 'generate'}. Defaulting to 'generate'.
+WARNING 11-13 06:53:12 config.py:628] awq quantization is not fully optimized yet. The speed can be slower than non-quantized models.
+INFO 11-13 06:53:12 config.py:1555] Chunked prefill is enabled with max_num_batched_tokens=512.
+INFO 11-13 06:53:16 config.py:549] This model supports multiple tasks: {'reward', 'embed', 'classify', 'generate', 'score'}. Defaulting to 'generate'.
+WARNING 11-13 06:53:17 config.py:628] awq quantization is not fully optimized yet. The speed can be slower than non-quantized models.
+INFO 11-13 06:53:17 config.py:1555] Chunked prefill is enabled with max_num_batched_tokens=512.
+INFO 11-13 06:53:17 llm_engine.py:234] Initializing a V0 LLM engine (v0.7.3) with config: model='hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4', speculative_config=None, tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=db1f81ad4b8c7e39777509fac66c652eb0a52f91, override_neuron_config=None, tokenizer_revision=0e9e39f249a16976918f6564b8830bc894c89659, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=awq, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":256}, use_cached_outputs=True, 
+INFO 11-13 06:53:17 cuda.py:178] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 11-13 06:53:17 cuda.py:226] Using XFormers backend.
+INFO 11-13 06:53:18 model_runner.py:1110] Starting to load model hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4...
+INFO 11-13 06:53:18 weight_utils.py:254] Using model weights format ['*.safetensors']
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:17<00:17, 17.28s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:20<00:00,  8.85s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:20<00:00, 10.11s/it]
+
+INFO 11-13 06:53:39 model_runner.py:1115] Loading model weights took 5.3736 GB
+INFO 11-13 06:53:40 worker.py:267] Memory profiling takes 1.21 seconds
+INFO 11-13 06:53:40 worker.py:267] the current vLLM instance can use total_gpu_memory (14.56GiB) x gpu_memory_utilization (0.90) = 13.11GiB
+INFO 11-13 06:53:40 worker.py:267] model weights take 5.37GiB; non_torch_memory takes 0.05GiB; PyTorch activation peak memory takes 1.17GiB; the rest of the memory reserved for KV Cache is 6.51GiB.
+INFO 11-13 06:53:40 executor_base.py:111] # cuda blocks: 3333, # CPU blocks: 2048
+INFO 11-13 06:53:40 executor_base.py:116] Maximum concurrency for 2048 tokens per request: 26.04x
+INFO 11-13 06:53:43 model_runner.py:1434] Capturing cudagraphs for decoding. This may lead to unexpected consequences if the model is not static. To run the model in eager mode, set 'enforce_eager=True' or use '--enforce-eager' in the CLI. If out-of-memory error occurs during cudagraph capture, consider decreasing `gpu_memory_utilization` or switching to eager mode. You can also reduce the `max_num_seqs` as needed to decrease memory usage.
+Capturing CUDA graph shapes:   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graph shapes:   3%|▎         | 1/35 [00:01<00:48,  1.43s/it]Capturing CUDA graph shapes:   6%|▌         | 2/35 [00:03<00:53,  1.63s/it]Capturing CUDA graph shapes:   9%|▊         | 3/35 [00:04<00:53,  1.67s/it]Capturing CUDA graph shapes:  11%|█▏        | 4/35 [00:06<00:52,  1.69s/it]Capturing CUDA graph shapes:  14%|█▍        | 5/35 [00:08<00:50,  1.70s/it]Capturing CUDA graph shapes:  17%|█▋        | 6/35 [00:10<00:49,  1.70s/it]Capturing CUDA graph shapes:  20%|██        | 7/35 [00:11<00:47,  1.69s/it]Capturing CUDA graph shapes:  23%|██▎       | 8/35 [00:13<00:45,  1.69s/it]Capturing CUDA graph shapes:  26%|██▌       | 9/35 [00:14<00:42,  1.65s/it]Capturing CUDA graph shapes:  29%|██▊       | 10/35 [00:16<00:40,  1.62s/it]Capturing CUDA graph shapes:  31%|███▏      | 11/35 [00:17<00:37,  1.57s/it]Capturing CUDA graph shapes:  34%|███▍      | 12/35 [00:19<00:35,  1.54s/it]Capturing CUDA graph shapes:  37%|███▋      | 13/35 [00:20<00:32,  1.49s/it]Capturing CUDA graph shapes:  40%|████      | 14/35 [00:22<00:30,  1.46s/it]Capturing CUDA graph shapes:  43%|████▎     | 15/35 [00:23<00:28,  1.42s/it]Capturing CUDA graph shapes:  46%|████▌     | 16/35 [00:24<00:26,  1.39s/it]Capturing CUDA graph shapes:  49%|████▊     | 17/35 [00:26<00:24,  1.34s/it]Capturing CUDA graph shapes:  51%|█████▏    | 18/35 [00:27<00:22,  1.30s/it]Capturing CUDA graph shapes:  54%|█████▍    | 19/35 [00:28<00:19,  1.25s/it]Capturing CUDA graph shapes:  57%|█████▋    | 20/35 [00:29<00:18,  1.20s/it]Capturing CUDA graph shapes:  60%|██████    | 21/35 [00:30<00:16,  1.15s/it]Capturing CUDA graph shapes:  63%|██████▎   | 22/35 [00:31<00:14,  1.11s/it]Capturing CUDA graph shapes:  66%|██████▌   | 23/35 [00:32<00:12,  1.06s/it]Capturing CUDA graph shapes:  69%|██████▊   | 24/35 [00:33<00:11,  1.03s/it]Capturing CUDA graph shapes:  71%|███████▏  | 25/35 [00:34<00:09,  1.03it/s]Capturing CUDA graph shapes:  74%|███████▍  | 26/35 [00:35<00:08,  1.08it/s]Capturing CUDA graph shapes:  77%|███████▋  | 27/35 [00:35<00:06,  1.15it/s]Capturing CUDA graph shapes:  80%|████████  | 28/35 [00:36<00:05,  1.21it/s]Capturing CUDA graph shapes:  83%|████████▎ | 29/35 [00:37<00:04,  1.30it/s]Capturing CUDA graph shapes:  86%|████████▌ | 30/35 [00:37<00:03,  1.38it/s]Capturing CUDA graph shapes:  89%|████████▊ | 31/35 [00:38<00:02,  1.44it/s]Capturing CUDA graph shapes:  91%|█████████▏| 32/35 [00:38<00:01,  1.56it/s]Capturing CUDA graph shapes:  94%|█████████▍| 33/35 [00:39<00:01,  1.67it/s]Capturing CUDA graph shapes:  97%|█████████▋| 34/35 [00:40<00:00,  1.72it/s]Capturing CUDA graph shapes: 100%|██████████| 35/35 [00:40<00:00,  1.76it/s]Capturing CUDA graph shapes: 100%|██████████| 35/35 [00:40<00:00,  1.16s/it]
+INFO 11-13 06:54:24 model_runner.py:1562] Graph capturing finished in 41 secs, took 0.45 GiB
+INFO 11-13 06:54:24 llm_engine.py:436] init engine (profile, create kv cache, warmup model) took 45.14 seconds
+INFO 11-13 06:54:24 api_server.py:820] Using supplied chat template:
+INFO 11-13 06:54:24 api_server.py:820] {%- set date_string = "26 Jul 2024" %}{{- bos_token }}
+INFO 11-13 06:54:24 api_server.py:820] {%- if custom_tools is defined %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set tools = custom_tools %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {%- if not tools_in_user_message is defined %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set tools_in_user_message = true %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {%- if not date_string is defined %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set date_string = "26 Jul 2024" %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {%- if not tools is defined %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set tools = none %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] 
+INFO 11-13 06:54:24 api_server.py:820] {#- This block extracts the system message, so we can slot it into the right place. #}
+INFO 11-13 06:54:24 api_server.py:820] {%- if messages[0]['role'] == 'system' %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set system_message = messages[0]['content']|trim %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set messages = messages[1:] %}
+INFO 11-13 06:54:24 api_server.py:820] {%- else %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- set system_message = "" %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] 
+INFO 11-13 06:54:24 api_server.py:820] {#- System message + builtin tools #}
+INFO 11-13 06:54:24 api_server.py:820] {{- "<|start_header_id|>system<|end_header_id|>\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820] {%- if builtin_tools is defined or tools is not none %}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "Environment: ipython\n" }}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {%- if builtin_tools is defined %}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "Tools: " + builtin_tools | reject('equalto', 'code_interpreter') | join(", ") + "\n\n"}}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {{- "Cutting Knowledge Date: December 2023\n" }}
+INFO 11-13 06:54:24 api_server.py:820] {{- "Today Date: " + date_string + "\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820] {%- if tools is not none and not tools_in_user_message %}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "You have access to the following functions. To call a function, please respond with JSON for a function call." }}
+INFO 11-13 06:54:24 api_server.py:820]     {{- 'Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.' }}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "Do not use variables.\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820]     {%- for t in tools %}
+INFO 11-13 06:54:24 api_server.py:820]         {{- t | tojson(indent=4) }}
+INFO 11-13 06:54:24 api_server.py:820]         {{- "\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820]     {%- endfor %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {{- system_message }}
+INFO 11-13 06:54:24 api_server.py:820] {{- "<|eot_id|>" }}
+INFO 11-13 06:54:24 api_server.py:820] 
+INFO 11-13 06:54:24 api_server.py:820] {#- Custom tools are passed in a user message with some extra guidance #}
+INFO 11-13 06:54:24 api_server.py:820] {%- if tools_in_user_message and not tools is none %}
+INFO 11-13 06:54:24 api_server.py:820]     {#- Extract the first user message so we can plug it in here #}
+INFO 11-13 06:54:24 api_server.py:820]     {%- if messages | length != 0 %}
+INFO 11-13 06:54:24 api_server.py:820]         {%- set first_user_message = messages[0]['content']|trim %}
+INFO 11-13 06:54:24 api_server.py:820]         {%- set messages = messages[1:] %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- else %}
+INFO 11-13 06:54:24 api_server.py:820]         {{- raise_exception("Cannot put tools in the first user message when there's no first user message!") }}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820]     {{- '<|start_header_id|>user<|end_header_id|>\n\n' -}}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "Given the following functions, please respond with a JSON for a function call " }}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "with its proper arguments that best answers the given prompt.\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820]     {{- 'Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.' }}
+INFO 11-13 06:54:24 api_server.py:820]     {{- "Do not use variables.\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820]     {%- for t in tools %}
+INFO 11-13 06:54:24 api_server.py:820]         {{- t | tojson(indent=4) }}
+INFO 11-13 06:54:24 api_server.py:820]         {{- "\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820]     {%- endfor %}
+INFO 11-13 06:54:24 api_server.py:820]     {{- first_user_message + "<|eot_id|>"}}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] 
+INFO 11-13 06:54:24 api_server.py:820] {%- for message in messages %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}
+INFO 11-13 06:54:24 api_server.py:820]         {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' }}
+INFO 11-13 06:54:24 api_server.py:820]     {%- elif 'tool_calls' in message %}
+INFO 11-13 06:54:24 api_server.py:820]         {%- if not message.tool_calls|length == 1 %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- raise_exception("This model only supports single tool-calls at once!") }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820]         {%- set tool_call = message.tool_calls[0].function %}
+INFO 11-13 06:54:24 api_server.py:820]         {%- if builtin_tools is defined and tool_call.name in builtin_tools %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- '<|start_header_id|>assistant<|end_header_id|>\n\n' -}}
+INFO 11-13 06:54:24 api_server.py:820]             {{- "<|python_tag|>" + tool_call.name + ".call(" }}
+INFO 11-13 06:54:24 api_server.py:820]             {%- for arg_name, arg_val in tool_call.arguments | items %}
+INFO 11-13 06:54:24 api_server.py:820]                 {{- arg_name + '="' + arg_val + '"' }}
+INFO 11-13 06:54:24 api_server.py:820]                 {%- if not loop.last %}
+INFO 11-13 06:54:24 api_server.py:820]                     {{- ", " }}
+INFO 11-13 06:54:24 api_server.py:820]                 {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820]                 {%- endfor %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- ")" }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- else  %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- '<|start_header_id|>assistant<|end_header_id|>\n\n' -}}
+INFO 11-13 06:54:24 api_server.py:820]             {{- '{"name": "' + tool_call.name + '", ' }}
+INFO 11-13 06:54:24 api_server.py:820]             {{- '"parameters": ' }}
+INFO 11-13 06:54:24 api_server.py:820]             {{- tool_call.arguments | tojson }}
+INFO 11-13 06:54:24 api_server.py:820]             {{- "}" }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820]         {%- if builtin_tools is defined %}
+INFO 11-13 06:54:24 api_server.py:820]             {#- This means we're in ipython mode #}
+INFO 11-13 06:54:24 api_server.py:820]             {{- "<|eom_id|>" }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- else %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- "<|eot_id|>" }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820]     {%- elif message.role == "tool" or message.role == "ipython" %}
+INFO 11-13 06:54:24 api_server.py:820]         {{- "<|start_header_id|>ipython<|end_header_id|>\n\n" }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- if message.content is mapping or message.content is iterable %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- message.content | tojson }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- else %}
+INFO 11-13 06:54:24 api_server.py:820]             {{- message.content }}
+INFO 11-13 06:54:24 api_server.py:820]         {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820]         {{- "<|eot_id|>" }}
+INFO 11-13 06:54:24 api_server.py:820]     {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] {%- endfor %}
+INFO 11-13 06:54:24 api_server.py:820] {%- if add_generation_prompt %}
+INFO 11-13 06:54:24 api_server.py:820]     {{- '<|start_header_id|>assistant<|end_header_id|>\n\n' }}
+INFO 11-13 06:54:24 api_server.py:820] {%- endif %}
+INFO 11-13 06:54:24 api_server.py:820] 
+INFO 11-13 06:54:24 serving_chat.py:111] Overwriting default chat sampling param with: {'repetition_penalty': 1.0, 'temperature': 0.0, 'top_k': -1, 'top_p': 1.0, 'min_p': 0.0}
+INFO 11-13 06:54:24 serving_completion.py:56] Overwriting default completion sampling param with: {'repetition_penalty': 1.0, 'temperature': 0.0, 'top_k': -1, 'top_p': 1.0, 'min_p': 0.0}
+INFO 11-13 06:54:24 api_server.py:958] Starting vLLM API server on http://127.0.0.1:8173
+INFO 11-13 06:54:24 launcher.py:23] Available routes are:
+INFO 11-13 06:54:24 launcher.py:31] Route: /openapi.json, Methods: GET, HEAD
+INFO 11-13 06:54:24 launcher.py:31] Route: /docs, Methods: GET, HEAD
+INFO 11-13 06:54:24 launcher.py:31] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+INFO 11-13 06:54:24 launcher.py:31] Route: /redoc, Methods: GET, HEAD
+INFO 11-13 06:54:28 chat_utils.py:332] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INFO 11-13 06:54:30 metrics.py:455] Avg prompt throughput: 35.6 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:54:30 metrics.py:471] Prefix cache hit rate: GPU: 42.86%, CPU: 0.00%
+INFO 11-13 06:54:35 metrics.py:455] Avg prompt throughput: 517.1 tokens/s, Avg generation throughput: 79.4 tokens/s, Running: 9 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.7%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:54:35 metrics.py:471] Prefix cache hit rate: GPU: 78.26%, CPU: 0.00%
+INFO 11-13 06:54:41 metrics.py:455] Avg prompt throughput: 459.5 tokens/s, Avg generation throughput: 123.7 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.2%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:54:41 metrics.py:471] Prefix cache hit rate: GPU: 81.29%, CPU: 0.00%
+INFO 11-13 06:54:46 metrics.py:455] Avg prompt throughput: 276.8 tokens/s, Avg generation throughput: 102.8 tokens/s, Running: 7 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.6%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:54:46 metrics.py:471] Prefix cache hit rate: GPU: 82.03%, CPU: 0.00%
+INFO 11-13 06:54:51 metrics.py:455] Avg prompt throughput: 46.7 tokens/s, Avg generation throughput: 55.7 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:54:51 metrics.py:471] Prefix cache hit rate: GPU: 82.15%, CPU: 0.00%
+INFO 11-13 06:54:56 metrics.py:455] Avg prompt throughput: 280.3 tokens/s, Avg generation throughput: 48.8 tokens/s, Running: 6 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.2%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:54:56 metrics.py:471] Prefix cache hit rate: GPU: 82.51%, CPU: 0.00%
+INFO 11-13 06:55:01 metrics.py:455] Avg prompt throughput: 324.8 tokens/s, Avg generation throughput: 91.9 tokens/s, Running: 6 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:01 metrics.py:471] Prefix cache hit rate: GPU: 83.03%, CPU: 0.00%
+INFO 11-13 06:55:06 metrics.py:455] Avg prompt throughput: 412.1 tokens/s, Avg generation throughput: 102.0 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 2 reqs, GPU KV cache usage: 2.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:06 metrics.py:471] Prefix cache hit rate: GPU: 83.72%, CPU: 0.00%
+INFO 11-13 06:55:11 metrics.py:455] Avg prompt throughput: 692.6 tokens/s, Avg generation throughput: 115.9 tokens/s, Running: 16 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.8%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:11 metrics.py:471] Prefix cache hit rate: GPU: 83.51%, CPU: 0.00%
+INFO 11-13 06:55:16 metrics.py:455] Avg prompt throughput: 93.4 tokens/s, Avg generation throughput: 153.1 tokens/s, Running: 4 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.2%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:16 metrics.py:471] Prefix cache hit rate: GPU: 83.61%, CPU: 0.00%
+INFO 11-13 06:55:21 metrics.py:455] Avg prompt throughput: 500.9 tokens/s, Avg generation throughput: 87.6 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:21 metrics.py:471] Prefix cache hit rate: GPU: 83.80%, CPU: 0.00%
+INFO 11-13 06:55:26 metrics.py:455] Avg prompt throughput: 319.1 tokens/s, Avg generation throughput: 105.4 tokens/s, Running: 6 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.2%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:26 metrics.py:471] Prefix cache hit rate: GPU: 83.95%, CPU: 0.00%
+INFO 11-13 06:55:31 metrics.py:455] Avg prompt throughput: 561.9 tokens/s, Avg generation throughput: 143.3 tokens/s, Running: 13 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.9%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:31 metrics.py:471] Prefix cache hit rate: GPU: 83.92%, CPU: 0.00%
+INFO 11-13 06:55:36 metrics.py:455] Avg prompt throughput: 231.8 tokens/s, Avg generation throughput: 117.7 tokens/s, Running: 3 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.8%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:36 metrics.py:471] Prefix cache hit rate: GPU: 84.01%, CPU: 0.00%
+INFO 11-13 06:55:41 metrics.py:455] Avg prompt throughput: 458.7 tokens/s, Avg generation throughput: 88.6 tokens/s, Running: 6 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:41 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 06:55:46 metrics.py:455] Avg prompt throughput: 331.4 tokens/s, Avg generation throughput: 108.1 tokens/s, Running: 4 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.1%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:46 metrics.py:471] Prefix cache hit rate: GPU: 84.10%, CPU: 0.00%
+INFO 11-13 06:55:52 metrics.py:455] Avg prompt throughput: 429.7 tokens/s, Avg generation throughput: 123.5 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.6%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:52 metrics.py:471] Prefix cache hit rate: GPU: 83.93%, CPU: 0.00%
+INFO 11-13 06:55:57 metrics.py:455] Avg prompt throughput: 182.5 tokens/s, Avg generation throughput: 76.9 tokens/s, Running: 2 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.6%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:55:57 metrics.py:471] Prefix cache hit rate: GPU: 83.94%, CPU: 0.00%
+INFO 11-13 06:56:02 metrics.py:455] Avg prompt throughput: 459.9 tokens/s, Avg generation throughput: 80.8 tokens/s, Running: 9 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.7%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:02 metrics.py:471] Prefix cache hit rate: GPU: 84.02%, CPU: 0.00%
+INFO 11-13 06:56:07 metrics.py:455] Avg prompt throughput: 326.5 tokens/s, Avg generation throughput: 97.0 tokens/s, Running: 7 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:07 metrics.py:471] Prefix cache hit rate: GPU: 84.02%, CPU: 0.00%
+INFO 11-13 06:56:12 metrics.py:455] Avg prompt throughput: 333.8 tokens/s, Avg generation throughput: 92.6 tokens/s, Running: 7 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.5%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:12 metrics.py:471] Prefix cache hit rate: GPU: 83.95%, CPU: 0.00%
+INFO 11-13 06:56:17 metrics.py:455] Avg prompt throughput: 373.9 tokens/s, Avg generation throughput: 110.8 tokens/s, Running: 9 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.0%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:17 metrics.py:471] Prefix cache hit rate: GPU: 84.03%, CPU: 0.00%
+INFO 11-13 06:56:22 metrics.py:455] Avg prompt throughput: 457.0 tokens/s, Avg generation throughput: 125.0 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.7%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:22 metrics.py:471] Prefix cache hit rate: GPU: 84.13%, CPU: 0.00%
+INFO 11-13 06:56:27 metrics.py:455] Avg prompt throughput: 466.0 tokens/s, Avg generation throughput: 118.6 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.7%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:27 metrics.py:471] Prefix cache hit rate: GPU: 84.18%, CPU: 0.00%
+INFO 11-13 06:56:32 metrics.py:455] Avg prompt throughput: 290.6 tokens/s, Avg generation throughput: 105.8 tokens/s, Running: 7 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.7%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:32 metrics.py:471] Prefix cache hit rate: GPU: 84.07%, CPU: 0.00%
+INFO 11-13 06:56:37 metrics.py:455] Avg prompt throughput: 382.7 tokens/s, Avg generation throughput: 110.7 tokens/s, Running: 10 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:37 metrics.py:471] Prefix cache hit rate: GPU: 83.93%, CPU: 0.00%
+INFO 11-13 06:56:42 metrics.py:455] Avg prompt throughput: 406.6 tokens/s, Avg generation throughput: 129.2 tokens/s, Running: 11 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.2%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:42 metrics.py:471] Prefix cache hit rate: GPU: 83.98%, CPU: 0.00%
+INFO 11-13 06:56:47 metrics.py:455] Avg prompt throughput: 519.1 tokens/s, Avg generation throughput: 126.0 tokens/s, Running: 12 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 2.4%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:47 metrics.py:471] Prefix cache hit rate: GPU: 83.98%, CPU: 0.00%
+INFO 11-13 06:56:52 metrics.py:455] Avg prompt throughput: 193.6 tokens/s, Avg generation throughput: 139.8 tokens/s, Running: 4 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 1.3%, CPU KV cache usage: 0.0%.
+INFO 11-13 06:56:52 metrics.py:471] Prefix cache hit rate: GPU: 83.91%, CPU: 0.00%
+INFO 11-13 06:56:55 launcher.py:62] Shutting down FastAPI HTTP server.
+[rank0]:[W1113 06:56:56.406893347 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())

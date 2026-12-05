@@ -1,0 +1,193 @@
+{
+  "run_id": "20261112T222912-8b850d0",
+  "exp_id": "p7a-baseline-svc",
+  "n_requests_total": 285,
+  "n_records": 285,
+  "n_warmup_excluded": 20,
+  "n_measured": 265,
+  "n_ok": 265,
+  "success_rate": 1.0,
+  "window_s": 742.605902287,
+  "achieved_rps": 0.3568514594132375,
+  "output_tokens_per_s": 24.625443918074996,
+  "goodput_rps": 0.3568514594132375,
+  "latency": {
+    "ttft_s": {
+      "n": 265,
+      "mean": 0.12329652076603767,
+      "p50": 0.122084477,
+      "p90": 0.12681287419999998,
+      "p95": 0.1284278822,
+      "p99": 0.16462229872
+    },
+    "tpot_s": {
+      "n": 265,
+      "mean": 0.03939963834323774,
+      "p50": 0.03929521109302325,
+      "p90": 0.040013119720309166,
+      "p95": 0.04019819040363636,
+      "p99": 0.040799154544242426
+    },
+    "e2e_s": {
+      "n": 265,
+      "mean": 2.8022055534113215,
+      "p50": 2.58022101,
+      "p90": 3.9975090388,
+      "p95": 4.678798883599999,
+      "p99": 5.997044726200006
+    },
+    "itl_s": {
+      "n": 18009,
+      "mean": 0.038834281123715966,
+      "p50": 0.038414178,
+      "p90": 0.039922992600000005,
+      "p95": 0.040733425399999995,
+      "p99": 0.04799979763999987
+    }
+  },
+  "output_len": {
+    "n": 265,
+    "mean": 69.00754716981132,
+    "p50": 64.0,
+    "p95": 115.79999999999998
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 265,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.1284278822,
+    "tpot_p95_s": 0.04019819040363636,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "slo_relaxed": {
+    "name": "text_relaxed",
+    "ttft_p95_max_s": 5.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.1284278822,
+    "tpot_p95_s": 0.04019819040363636,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "send_lag_ms": {
+    "n": 285,
+    "p50": 0.004777,
+    "p99": 0.01861640000000007,
+    "max": 0.056531,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "drift": {
+    "split": "by t_send over measured requests",
+    "first_half": {
+      "n": 132,
+      "ttft_p95_s": 0.1284018058,
+      "tpot_p95_s": 0.04006526356604651
+    },
+    "second_half": {
+      "n": 133,
+      "ttft_p95_s": 0.1290797034,
+      "tpot_p95_s": 0.04035349273725491
+    }
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 8025,
+    "achieved_hz": 9.999997769192921,
+    "window_samples": 7426,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 92.12537032049556,
+    "mem_util_mean_pct": 87.10584433072987,
+    "mem_used_peak_mb": 6877.1875,
+    "power_mean_w": 65.4607586856992,
+    "sm_clock_mean_mhz": 955.2996229464045,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 76.95677349851871,
+    "temp_peak_c": 78.0,
+    "throttle_share": {
+      "sw_power_cap": 1.0
+    }
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "requests_cancelled": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 6196.4228515625,
+        "reserved_mb": 6252.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 7.895480810999288,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 1.0294127970009868
+      }
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 1,
+      "batches_run": 285,
+      "requests_done": 285,
+      "requests_cancelled": 0,
+      "tokens_generated": 20032,
+      "padding_tokens": 0,
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 6216.20068359375,
+        "reserved_mb": 6296.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 7.895480810999288,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 1.0294127970009868
+      }
+    }
+  },
+  "client": {
+    "mode": "back_to_back",
+    "note": "requests sent one after another; never a load test"
+  }
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmserve"
+version = "0.1.0"
+description = "High-performance LLM inference and serving for English->Hindi translation (ME 766 capstone)"
+requires-python = ">=3.11,<3.12"
+readme = "README.md"
+# Loose lower bounds only. Exact pins live in requirements/{mac,cuda,dev}.txt so that installing the package
+# never replaces the platform's torch (Kaggle ships its own CUDA build).
+dependencies = [
+    "pydantic>=2",
+    "pyyaml",
+    "numpy",
+    "huggingface_hub",
+]
+
+[project.scripts]
+llmserve = "llmserve.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not smoke and not gpu and not slow'"
+markers = [
+    "smoke: opt-in, needs a downloaded dev model or tokenizer (run with -m smoke)",
+    "gpu: only on Kaggle GPUs",
+    "slow: opt-in, real-time harness runs of minutes (run with -m slow)",
+]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# .claude/ holds the protected project-control hooks (owned by the student/guide session, not by this package);
+# development sessions cannot edit them, so they are not linted as project code.
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

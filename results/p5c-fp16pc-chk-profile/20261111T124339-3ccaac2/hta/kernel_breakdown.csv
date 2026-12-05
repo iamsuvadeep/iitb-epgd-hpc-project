@@ -1,0 +1,18 @@
+name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+_fwd_kernel,21954.0,21954.0,21954.0,0.0,21954.0,COMPUTATION,0
+others,50424.0,7221.0,45.0,2806.0682986526363,3601.714285714286,COMPUTATION,0
+"std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, c10::Half*, c10::Half const*, float, int, int)",12945.0,12945.0,12945.0,0.0,12945.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn,82961.0,82961.0,82961.0,0.0,82961.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn,775084.0,775084.0,775084.0,0.0,775084.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn,15633.0,15633.0,15633.0,0.0,15633.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x64_ldg8_f2f_stages_32x1_tn,150435.0,150435.0,150435.0,0.0,150435.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn,209500.0,209500.0,209500.0,0.0,209500.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_tn,89185.0,89185.0,89185.0,0.0,89185.0,COMPUTATION,0
+"void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",12183.0,12183.0,12183.0,0.0,12183.0,COMPUTATION,0
+"void vllm::paged_attention_v1_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false>(unsigned short*, unsigned short const*, unsigned short const*, unsigned short const*, int, float, int const*, int const*, int, float const*, int, int, int, float const*, float const*, int, int, int, int, int)",125504.0,125504.0,125504.0,0.0,125504.0,COMPUTATION,0
+Memcpy DtoD (Device -> Device),1239.0,6.0,0.0,0.7714227051271527,1.77,MEMORY,0
+Memcpy DtoH (Device -> Pageable),19.0,1.0,0.0,0.5067117097095318,0.5135135135135135,MEMORY,0
+Memcpy HtoD (Pageable -> Device),52.0,3.0,-1.0,1.1008854576640386,1.368421052631579,MEMORY,0
+Memcpy HtoD (Pinned -> Device),162.0,9.0,-1.0,0.9330351714540411,0.26955074875207985,MEMORY,0
+Memset (Device),60.0,7.0,-1.0,0.6361086697686826,0.05357142857142857,MEMORY,0
+Memset (Unknown),13.0,2.0,0.0,0.4667516929344155,0.23214285714285715,MEMORY,0

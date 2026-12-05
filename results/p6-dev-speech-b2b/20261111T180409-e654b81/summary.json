@@ -1,0 +1,250 @@
+{
+  "run_id": "20261111T180409-e654b81",
+  "exp_id": "p6-dev-speech-b2b",
+  "n_requests_total": 60,
+  "n_records": 60,
+  "n_warmup_excluded": 20,
+  "n_measured": 40,
+  "n_ok": 40,
+  "success_rate": 1.0,
+  "window_s": 99.660154791,
+  "achieved_rps": 0.4013640163803185,
+  "output_tokens_per_s": 28.737663572830805,
+  "goodput_rps": 0.4013640163803185,
+  "latency": {
+    "ttft_s": {
+      "n": 40,
+      "mean": 0.43705325517499993,
+      "p50": 0.4291245,
+      "p90": 0.4969343708,
+      "p95": 0.5176501985499996,
+      "p99": 0.7234084724999998
+    },
+    "tpot_s": {
+      "n": 40,
+      "mean": 0.029043760131550682,
+      "p50": 0.029041180598223693,
+      "p90": 0.02907099643604651,
+      "p95": 0.02907645697916667,
+      "p99": 0.02908697131916667
+    },
+    "e2e_s": {
+      "n": 40,
+      "mean": 2.4872491010249997,
+      "p50": 2.6363460835,
+      "p90": 3.3195392836,
+      "p95": 3.4592336104499997,
+      "p99": 3.6828863615099996
+    },
+    "itl_s": {
+      "n": 2824,
+      "mean": 0.02903396858781873,
+      "p50": 0.029002375,
+      "p90": 0.030558967000000003,
+      "p95": 0.03101182325,
+      "p99": 0.03165087141
+    }
+  },
+  "output_len": {
+    "n": 40,
+    "mean": 71.6,
+    "p50": 76.0,
+    "p95": 105.1
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 40,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "speech",
+    "ttft_p95_max_s": 1.5,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.5176501985499996,
+    "tpot_p95_s": 0.02907645697916667,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "slo_relaxed": null,
+  "send_lag_ms": {
+    "n": 60,
+    "p50": 0.012646,
+    "p99": 0.08454999999999999,
+    "max": 0.0875,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "drift": {
+    "split": "by t_send over measured requests",
+    "first_half": {
+      "n": 20,
+      "ttft_p95_s": 0.6357546125000001,
+      "tpot_p95_s": 0.029074753338275194
+    },
+    "second_half": {
+      "n": 20,
+      "ttft_p95_s": 0.49691770420000003,
+      "tpot_p95_s": 0.029076535741666666
+    }
+  },
+  "speech": {
+    "stages_ms": {
+      "upload_ms": {
+        "n": 40,
+        "mean": 3.822853175,
+        "p50": 3.4996045000000002,
+        "p90": 5.5840791,
+        "p95": 7.5381202,
+        "p99": 7.72677751
+      },
+      "asr_gateway_ms": {
+        "n": 40,
+        "mean": 371.14107500000006,
+        "p50": 363.3035,
+        "p90": 430.7072,
+        "p95": 452.15829999999966,
+        "p99": 652.93306
+      },
+      "asr_queue_ms": {
+        "n": 40,
+        "mean": 0.08367499999999996,
+        "p50": 0.0475,
+        "p90": 0.1042,
+        "p95": 0.12254999999999996,
+        "p99": 0.7667899999999994
+      },
+      "asr_compute_ms": {
+        "n": 40,
+        "mean": 364.62799999999993,
+        "p50": 358.8855,
+        "p90": 425.252,
+        "p95": 446.43189999999964,
+        "p99": 616.5320099999999
+      },
+      "asr_encoder_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p90": null,
+        "p95": null,
+        "p99": null
+      },
+      "gateway_other_ms": {
+        "n": 40,
+        "mean": 3.2358447000000026,
+        "p50": 2.9874374999999986,
+        "p90": 4.0585667000000285,
+        "p95": 5.582849649999985,
+        "p99": 9.20253974999997
+      },
+      "llm_ttft_ms": {
+        "n": 40,
+        "mean": 62.676335474999995,
+        "p50": 62.8021045,
+        "p90": 63.1766837,
+        "p95": 63.22741185,
+        "p99": 63.95550174
+      },
+      "decode_ms": {
+        "n": 40,
+        "mean": 2050.1958458500003,
+        "p50": 2177.8353335,
+        "p90": 2936.4086419,
+        "p95": 3021.88164585,
+        "p99": 3077.5628045
+      },
+      "ttft_speech_ms": {
+        "n": 40,
+        "mean": 437.05325517500006,
+        "p50": 429.1245,
+        "p90": 496.9343708,
+        "p95": 517.6501985499997,
+        "p99": 723.4084724999999
+      }
+    },
+    "asr_batch_size_mean": 1.0,
+    "asr_share_of_ttft_p50": 0.8466156092229644,
+    "definitions": "from the client's clock plus the gateway's and ASR server's reports:     upload = t_send − t_upload_start; ASR as the gateway measured it (``t_asr_ms``) and the ASR server's queue,     compute and encoder parts; gateway_other = (first event − t_send) − t_asr_ms (multipart parsing, HTTP hops);     llm_ttft = t_first − first event (prompt → LLM first token, through the gateway); decode = t_last − t_first.     So TTFT_speech = gateway_other + asr_gateway + llm_ttft, exactly."
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "mac",
+    "n_samples": 1501,
+    "achieved_hz": 9.999331222529323,
+    "window_samples": 997,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": null,
+    "mem_util_mean_pct": null,
+    "mem_used_peak_mb": null,
+    "power_mean_w": null,
+    "sm_clock_mean_mhz": null,
+    "cpu_util_mean_pct": 10.160481444333,
+    "proc_rss_peak_mb": 26.078125,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": null,
+    "temp_peak_c": null,
+    "throttle_share": null
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "requests_cancelled": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "gpu_memory": null
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 1,
+      "batches_run": 4218,
+      "requests_done": 60,
+      "requests_cancelled": 0,
+      "tokens_generated": 4278,
+      "padding_tokens": 0,
+      "gpu_memory": null
+    },
+    "asr": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "batches_run": 60,
+      "requests_done": 60,
+      "max_queue": 1,
+      "batch_size_hist": {
+        "1": 60
+      },
+      "busy_s": 22.06,
+      "batching": {
+        "kind": "none"
+      },
+      "load": {
+        "load_s": 2.47,
+        "model": "openai/whisper-tiny",
+        "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+        "dtype": "torch.float32",
+        "attn_implementation": "sdpa",
+        "n_mels": 80,
+        "window_frames": 3000
+      }
+    },
+    "gateway": {
+      "requests": 60,
+      "errors": 0,
+      "in_flight": 0,
+      "max_in_flight": 1
+    }
+  },
+  "client": {
+    "mode": "back_to_back",
+    "note": "requests sent one after another; never a load test"
+  }
+}

@@ -1,0 +1,26 @@
+# P7-AC5 O4(d) split placement (batch p7c, T4 x2): ASR server on GPU 1, LLM on GPU 0, so the two never time-slice one GPU
+# (P6: an overlapped ASR call took 2.2x longer). Speech SLO, 60 s windows; speech traces come from the 265 test utterances, so
+# the largest valid probe is ~3.96 req/s (an open bracket there needs a CR). start_rps from the prediction (note section 4).
+exp_id: p7c-speech-split-sweep
+phase: 7
+series: p7c-speech-split
+description: Speech capacity, ASR (batch 1) on GPU 1 and the best LLM-S (gmu 0.70) on GPU 0, split placement (P7-AC5 O4d).
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc_gpu0.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r1-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 1
+  window_s: 60
+  seed: 1
+speech:
+  asr: configs/backends/asr_whisper_t4_gpu1.yaml
+  gateway_port: 8150

@@ -1,0 +1,54 @@
+profiling: window 30.0 s + 3.0 s after the first token -> /kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces
+serving hf_sequential on http://127.0.0.1:8110
+INFO:     Started server process [1118]
+INFO:     Waiting for application startup.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.94s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.14s/it]
+hf_sequential: loaded meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 on cuda (3213 M params, 5.98 GiB, torch.float16) in 8.1 s, warm-up 0.9 s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8110 (Press CTRL+C to quit)
+req done: wait 0.013 s, n_in 226, n_new 58, gen 2.420 s, finish stop
+req done: wait 2.124 s, n_in 233, n_new 50, gen 2.065 s, finish stop
+req done: wait 0.000 s, n_in 229, n_new 55, gen 2.232 s, finish stop
+req done: wait 1.866 s, n_in 227, n_new 46, gen 1.873 s, finish stop
+req done: wait 3.623 s, n_in 238, n_new 95, gen 3.813 s, finish stop
+req done: wait 5.637 s, n_in 271, n_new 170, gen 6.944 s, finish stop
+req done: wait 12.082 s, n_in 218, n_new 35, gen 1.435 s, finish stop
+req done: wait 12.966 s, n_in 237, n_new 76, gen 3.095 s, finish stop
+req done: wait 16.032 s, n_in 236, n_new 76, gen 3.099 s, finish stop
+profiler: window opened at t=30.039 s after the first token
+profiler: window closed at t=33.059 s, 40 tokens inside, saved serving.pt.trace.json.gz
+req done: wait 18.367 s, n_in 259, n_new 146, gen 18.621 s, finish stop
+req done: wait 35.946 s, n_in 223, n_new 41, gen 2.133 s, finish stop
+req done: wait 37.847 s, n_in 233, n_new 59, gen 3.018 s, finish stop
+req done: wait 39.190 s, n_in 238, n_new 61, gen 3.146 s, finish stop
+req done: wait 42.126 s, n_in 222, n_new 36, gen 1.885 s, finish stop
+req done: wait 43.226 s, n_in 233, n_new 64, gen 3.275 s, finish stop
+req done: wait 46.369 s, n_in 241, n_new 75, gen 3.846 s, finish stop
+req done: wait 49.295 s, n_in 219, n_new 29, gen 1.463 s, finish stop
+req done: wait 50.295 s, n_in 245, n_new 106, gen 5.338 s, finish stop
+req done: wait 54.945 s, n_in 234, n_new 64, gen 3.320 s, finish stop
+req done: wait 55.618 s, n_in 239, n_new 72, gen 3.688 s, finish stop
+req done: wait 58.190 s, n_in 232, n_new 58, gen 2.903 s, finish stop
+req done: wait 60.194 s, n_in 233, n_new 54, gen 2.737 s, finish stop
+req done: wait 60.090 s, n_in 230, n_new 43, gen 2.238 s, finish stop
+req done: wait 60.298 s, n_in 239, n_new 69, gen 3.613 s, finish stop
+req done: wait 62.744 s, n_in 240, n_new 71, gen 3.647 s, finish stop
+req done: wait 66.063 s, n_in 237, n_new 50, gen 2.549 s, finish stop
+req done: wait 67.178 s, n_in 237, n_new 78, gen 3.947 s, finish stop
+req done: wait 70.967 s, n_in 236, n_new 61, gen 3.171 s, finish stop
+req done: wait 61.028 s, n_in 234, n_new 91, gen 4.666 s, finish stop
+req done: wait 65.693 s, n_in 231, n_new 43, gen 2.210 s, finish stop
+req done: wait 67.902 s, n_in 244, n_new 89, gen 4.609 s, finish stop
+req done: wait 72.512 s, n_in 239, n_new 95, gen 4.844 s, finish stop
+req done: wait 77.109 s, n_in 224, n_new 38, gen 1.917 s, finish stop
+req done: wait 77.225 s, n_in 234, n_new 86, gen 4.363 s, finish stop
+req done: wait 81.540 s, n_in 235, n_new 82, gen 4.175 s, finish stop
+req done: wait 84.360 s, n_in 249, n_new 96, gen 4.889 s, finish stop
+req done: wait 88.052 s, n_in 221, n_new 37, gen 1.902 s, finish stop
+req done: wait 89.894 s, n_in 245, n_new 81, gen 4.140 s, finish stop
+req done: wait 92.931 s, n_in 227, n_new 46, gen 2.360 s, finish stop
+req done: wait 91.534 s, n_in 239, n_new 104, gen 5.297 s, finish stop
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1118]

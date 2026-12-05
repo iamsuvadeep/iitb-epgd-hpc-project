@@ -1,0 +1,21 @@
+# P7-AC2 O4(a): LLM-L FP16 tensor-parallel over both T4s, service-time runs (back to back, SPEC 7.5 step 1 mode): batch-1
+# TPOT, quality (chrF++ of LLM-L FP16, the reference for LLM-L INT4) and output length. Batch p7b (T4 x2).
+exp_id: p7b-l-fp16tp2-svc
+phase: 7
+description: LLM-L Llama-3.1-8B FP16, vLLM TP=2 over 2x T4, service-time runs (P7-AC2 O4a).
+backend: configs/backends/vllm_t4_l_fp16_tp2.yaml
+model: configs/models/llm_l.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n265-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10

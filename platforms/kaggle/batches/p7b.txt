@@ -1,0 +1,31 @@
+# needs-vllm
+# P7 session B (Kaggle, GPU T4 x2, ONE session): P7-AC1..AC4, LLM-L (Llama-3.1-8B-Instruct) on 2 GPUs. Sustained card test
+# (SPEC 8.4) on both GPUs at the start and the end; topology + NCCL all-reduce bench (AC1); O4(a) FP16 tensor-parallel=2,
+# O4(b) INT4-AWQ one replica on GPU 0 and O4(c) INT4 two replicas behind our balancer (AC2, the H6 and scaling pairs in one
+# session); profiles of (a) at two loads (AC3, NCCL share); optional: best LLM-S 1 vs 2 replicas (AC4). Ordered by
+# importance (the sweeps first). Predicted ~5-6.5 GPU-h (docs/notes/P7-multigpu.md section 3, committed before the run).
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+!python platforms/kaggle/fetch_weights.py configs/models/llm_l.yaml configs/models/llm_l_int4.yaml
+!df -h / /tmp 2>/dev/null; free -g
+roofs --exp-id p7b-roofs --phase 7 --sustained
+allreduce --exp-id p7b-allreduce --phase 7
+sweep --config configs/experiments/p7/p7b-l-fp16tp2-sweep.yaml
+sweep --config configs/experiments/p7/p7b-l-int4-1rep-sweep.yaml
+sweep --config configs/experiments/p7/p7b-l-int4-2rep-sweep.yaml
+run --config configs/experiments/p7/p7b-l-fp16tp2-svc.yaml
+run --config configs/experiments/p7/p7b-l-int4-1rep-svc.yaml
+run --config configs/experiments/p7/p7b-l-fp16tp2-profile-r1.yaml
+run --config configs/experiments/p7/p7b-l-fp16tp2-profile-r4.yaml
+# optional (guide's suggestion): the cleanest scaling-efficiency number, a model that fits one card easily
+sweep --config configs/experiments/p7/p7b-s-best-1rep-sweep.yaml
+sweep --config configs/experiments/p7/p7b-s-best-2rep-sweep.yaml
+roofs --exp-id p7b-roofs --phase 7 --sustained
+analyze p7b-l-fp16tp2-sweep
+analyze p7b-l-int4-1rep-sweep
+analyze p7b-l-int4-2rep-sweep
+analyze p7b-l-fp16tp2-svc
+analyze p7b-l-int4-1rep-svc
+analyze p7b-l-fp16tp2-profile-r1
+analyze p7b-l-fp16tp2-profile-r4
+analyze p7b-s-best-1rep-sweep
+analyze p7b-s-best-2rep-sweep

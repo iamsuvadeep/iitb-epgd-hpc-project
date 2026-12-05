@@ -1,0 +1,31 @@
+{
+  "mode": "speech",
+  "n_scored": 265,
+  "n_load_only": 0,
+  "n_ok": 94,
+  "convention": "all = every request, failures scored as empty output; ok_only = successful requests only",
+  "all": {
+    "chrf_pp": 16.888348920312517,
+    "bleu": 2.4312978944700134
+  },
+  "ok_only": {
+    "chrf_pp": 41.89799357161861,
+    "bleu": 15.384617761247172
+  },
+  "measured": {
+    "n": 238,
+    "chrf_pp": 13.574489119804669,
+    "bleu": 1.1993601571908217
+  },
+  "wer": 0.6446682875998611,
+  "signatures": {
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_pp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  "versions": {
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0"
+  },
+  "wer_measured": 0.7137323261669571,
+  "wer_normalizer": "openai/whisper-large-v3-turbo@41f01f3fe87f28c78e2fbf8b568835947dd65ed9/normalizer.json"
+}

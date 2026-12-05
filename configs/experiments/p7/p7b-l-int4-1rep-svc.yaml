@@ -1,0 +1,26 @@
+# P7-AC2 O4(b): LLM-L INT4-AWQ on GPU 0 behind our load balancer with ONE replica (so O4b and O4c differ only in the replica
+# count; the balancer hop costs ~nothing: p7-lb-direct vs p7-lb-1rep), service-time runs: batch-1 TPOT, quality vs LLM-L FP16.
+exp_id: p7b-l-int4-1rep-svc
+phase: 7
+description: LLM-L Llama-3.1-8B INT4-AWQ, 1 replica on GPU 0 behind the balancer, service-time runs (P7-AC2 O4b).
+backend: configs/backends/vllm_t4_l_int4.yaml
+model: configs/models/llm_l_int4.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n265-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10
+replicas:
+  gpus: [[0]]
+  ports: [8173]
+  balancer_port: 8179
+  policy: least_outstanding

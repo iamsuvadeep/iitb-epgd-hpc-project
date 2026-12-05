@@ -1,0 +1,21 @@
+# P6-AC0(b) (spec v1.6, ADR-013; closes P5 verifier note 2): client A/B on the M1, fake backend, no GPU. Same trace, same server,
+# 3 runs per client, alternated with the other client's runs (docs/analysis/p6_client_ab.py). aiohttp client, 2 process(es).
+# Trace: 2 req/s, n = 223 (200 measured + 23 warm-up, test manifest): the low-concurrency point (~9 streams) that tests the per-chunk explanation of the 8 req/s TTFT gap (docs/notes/P6-speech.md section 2).
+exp_id: p6-ab2-aiohttp
+phase: 6
+series: p6-client-ab2
+description: Client A/B (aiohttp, 2 worker(s)) against the stepped fake server at 2 req/s (P6-AC0b, M1, harness check).
+backend: configs/backends/fake_stepped_ab.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r2-n223-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 120
+  client: aiohttp
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10

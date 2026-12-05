@@ -1,0 +1,241 @@
+{
+  "run_id": "20261112T214942-8b850d0",
+  "exp_id": "p7a-o1-dyn16-recheck",
+  "n_requests_total": 223,
+  "n_records": 223,
+  "n_warmup_excluded": 23,
+  "n_measured": 200,
+  "n_ok": 200,
+  "success_rate": 1.0,
+  "window_s": 293.595838517,
+  "achieved_rps": 0.681208565524063,
+  "output_tokens_per_s": 47.6505391584082,
+  "goodput_rps": 0.10899337048385008,
+  "latency": {
+    "ttft_s": {
+      "n": 200,
+      "mean": 2.4642203515100003,
+      "p50": 2.3180573605,
+      "p90": 4.1157081298,
+      "p95": 4.831492977649999,
+      "p99": 6.028752869089996
+    },
+    "tpot_s": {
+      "n": 200,
+      "mean": 0.043392392428917105,
+      "p50": 0.04211972450217054,
+      "p90": 0.04712302111255761,
+      "p95": 0.04835062734821429,
+      "p99": 0.04893518824354344
+    },
+    "e2e_s": {
+      "n": 200,
+      "mean": 5.460809884795,
+      "p50": 5.2813200435,
+      "p90": 7.8779760118999995,
+      "p95": 8.611161373599996,
+      "p99": 9.83986617461999
+    },
+    "itl_s": {
+      "n": 13782,
+      "mean": 0.04285592150399051,
+      "p50": 0.0425010715,
+      "p90": 0.0470775181,
+      "p95": 0.0481537315,
+      "p99": 0.052122374170000006
+    }
+  },
+  "output_len": {
+    "n": 200,
+    "mean": 69.95,
+    "p50": 67.0,
+    "p95": 115.04999999999998
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 200,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 4.831492977649999,
+    "tpot_p95_s": 0.04835062734821429,
+    "success_rate": 1.0,
+    "meets": false
+  },
+  "slo_relaxed": {
+    "name": "text_relaxed",
+    "ttft_p95_max_s": 5.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 4.831492977649999,
+    "tpot_p95_s": 0.04835062734821429,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "send_lag_ms": {
+    "n": 223,
+    "p50": 0.731986,
+    "p99": 1.2662937,
+    "max": 1.652562,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "drift": {
+    "split": "by t_send over measured requests",
+    "first_half": {
+      "n": 100,
+      "ttft_p95_s": 4.8742135411000005,
+      "tpot_p95_s": 0.04876688917197101
+    },
+    "second_half": {
+      "n": 100,
+      "ttft_p95_s": 4.348135114449999,
+      "tpot_p95_s": 0.04681267157751427
+    }
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 3322,
+    "achieved_hz": 9.997696305228546,
+    "window_samples": 2936,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 90.54598092643052,
+    "mem_util_mean_pct": 82.53269754768392,
+    "mem_used_peak_mb": 7885.1875,
+    "power_mean_w": 64.82342438692123,
+    "sm_clock_mean_mhz": 1022.2888283378746,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 77.07935967302453,
+    "temp_peak_c": 81.0,
+    "throttle_share": {
+      "sw_power_cap": 0.9690054495912807
+    }
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "idle_slot_tokens": 0,
+      "computed_prefill_tokens": 0,
+      "computed_decode_tokens": 0,
+      "useful_decode_tokens": 0,
+      "prompt_tokens": 0,
+      "batch_errors": 0,
+      "requests_cancelled": 0,
+      "waste_frac": null,
+      "batch_size_hist": {},
+      "policy": {
+        "kind": "dynamic",
+        "max_batch": 16,
+        "max_wait_ms": 0.0
+      },
+      "policy_desc": "dynamic(max_batch=16, max_wait=0 ms)",
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 7034.947265625,
+        "reserved_mb": 7280.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 8.098809160999735,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 5.6772012149995135,
+        "policy": {
+          "kind": "dynamic",
+          "max_batch": 16,
+          "max_wait_ms": 0.0
+        }
+      }
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 14,
+      "batches_run": 79,
+      "requests_done": 223,
+      "tokens_generated": 15766,
+      "padding_tokens": 2015,
+      "idle_slot_tokens": 5696,
+      "computed_prefill_tokens": 54461,
+      "computed_decode_tokens": 21239,
+      "useful_decode_tokens": 15543,
+      "prompt_tokens": 52446,
+      "batch_errors": 0,
+      "requests_cancelled": 0,
+      "waste_frac": 0.10186261558784676,
+      "batch_size_hist": {
+        "1": 20,
+        "2": 16,
+        "3": 20,
+        "4": 11,
+        "5": 8,
+        "6": 3,
+        "9": 1
+      },
+      "policy": {
+        "kind": "dynamic",
+        "max_batch": 16,
+        "max_wait_ms": 0.0
+      },
+      "policy_desc": "dynamic(max_batch=16, max_wait=0 ms)",
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 7034.947265625,
+        "reserved_mb": 7304.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 8.098809160999735,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 5.6772012149995135,
+        "policy": {
+          "kind": "dynamic",
+          "max_batch": 16,
+          "max_wait_ms": 0.0
+        }
+      }
+    }
+  },
+  "client": {
+    "loop_stalls_over_5ms": 0,
+    "max_stall_ms": 0.0,
+    "worst_stalls": [],
+    "note": "stall = event-loop oversleep > 5 ms; low cpu_ms => process not scheduled by the OS"
+  }
+}

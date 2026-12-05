@@ -1,0 +1,17 @@
+# P7 O4(b)/(c) (SPEC 6.2): LLM-L INT4-AWQ on ONE T4 (a replica). Same settings as O4(a) except the weights and
+# tensor_parallel_size 1: prefix caching ON, chunked prefill ON (512), max_model_len 2048, max_num_seqs 256,
+# gpu_memory_utilization 0.90, CUDA graphs on, pure greedy. The experiment's `replicas:` block pins each replica to
+# its GPU and puts our load balancer in front (1 replica = O4b, 2 = O4c).
+name: vllm
+host: 127.0.0.1
+port: 8173
+model: configs/models/llm_l_int4.yaml
+device: cuda
+python: .venv-vllm/bin/python
+quantization: awq
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.90
+enable_prefix_caching: true
+enable_chunked_prefill: true
+max_num_batched_tokens: 512

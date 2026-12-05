@@ -1,0 +1,24 @@
+# P5 session 2: SPEC 7.3 capacity sweep, RELAXED tier, vLLM FP16, prefix caching OFF. n = 225 per probe, 2 client workers; start_rps 4 from the session-1
+# results (docs/analysis/P5-engine-quant-evidence.txt: FP16 prefix off passed at 3.5 and failed at 4 req/s, prefix on passed at 8 and failed at 16).
+exp_id: p5b-fp16-sweep-relaxed
+phase: 5
+series: p5b-vllm-fp16
+description: vLLM FP16, prefix caching OFF, relaxed-tier capacity sweep (P5).
+backend: configs/backends/vllm_t4_fp16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r4-n225-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 4
+  n_requests: 225
+  seed: 1
+  tier: relaxed

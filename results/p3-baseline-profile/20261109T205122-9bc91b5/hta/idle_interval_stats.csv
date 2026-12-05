@@ -1,0 +1,4 @@
+idle_category,rank,stream,count,mean,std,min,25%,50%,75%,max
+host_wait,0,7,45310.0,37.01,32.73,7.0,22.0,27.0,40.0,826.0
+kernel_wait,0,7,18182.0,1.8,1.17,1.0,1.0,2.0,2.0,28.0
+other,0,7,0.0,,,,,,,

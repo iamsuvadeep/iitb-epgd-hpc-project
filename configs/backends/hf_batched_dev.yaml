@@ -1,0 +1,12 @@
+# O1 batcher (P4) with the dev model on the M1 GPU (MPS). Dev-only: smoke tests and harness checks, never a result.
+# eager attention: on macOS 13.2 the MPS SDPA path crashes inside MPSGraph (docs/notes/P2-baseline-harness.md).
+name: hf_batched
+host: 127.0.0.1
+port: 8103
+model: configs/models/dev.yaml
+device: mps
+attn_implementation: eager
+policy:
+  kind: dynamic
+  max_batch: 4
+  max_wait_ms: 50

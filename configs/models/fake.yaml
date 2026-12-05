@@ -1,0 +1,7 @@
+# Model config for fake-backend runs (harness checks only, never a model result). The fake backend emits " ok"
+# chunks, so output tokens are counted by whitespace splitting and no tokenizer download is needed.
+id: fake
+revision: null
+role: fake
+dtype: auto
+tokenizer: "builtin:whitespace"

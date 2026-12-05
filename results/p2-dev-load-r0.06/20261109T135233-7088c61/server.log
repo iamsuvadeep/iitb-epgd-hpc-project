@@ -1,0 +1,28 @@
+serving hf_sequential on http://127.0.0.1:8102
+INFO:     Started server process [73357]
+INFO:     Waiting for application startup.
+hf_sequential: macOS < 14: exact int64 isin/cumsum replacements active on MPS
+/Users/suvadeepghosh/Documents/iitb/hpc/hpc-study-materials/capstone-llm-serving/.venv/lib/python3.11/site-packages/transformers/generation/utils.py:2845: UserWarning: MPS: no support for int64 for min_max, downcasting to a smaller data type (int32/float32). Native support for int64 has been added in macOS 13.3. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/mps/operations/ReduceOps.mm:601.)
+  this_peer_finished = unfinished_sequences.max() == 0
+hf_sequential: loaded Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775 on mps (494 M params, 0.92 GiB, torch.float16) in 4.9 s, warm-up 2.1 s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+req done: wait 0.043 s, n_in 278, n_new 256, gen 46.082 s, finish length
+req done: wait 41.047 s, n_in 285, n_new 105, gen 14.908 s, finish stop
+req done: wait 0.002 s, n_in 281, n_new 127, gen 21.234 s, finish stop
+req done: wait 15.138 s, n_in 279, n_new 256, gen 35.941 s, finish length
+req done: wait 49.165 s, n_in 290, n_new 159, gen 22.571 s, finish stop
+req done: wait 41.735 s, n_in 323, n_new 68, gen 9.757 s, finish stop
+req done: wait 43.186 s, n_in 270, n_new 65, gen 9.856 s, finish stop
+req done: wait 43.851 s, n_in 289, n_new 69, gen 10.078 s, finish stop
+req done: wait 53.437 s, n_in 288, n_new 126, gen 17.905 s, finish stop
+req done: wait 58.607 s, n_in 313, n_new 256, gen 43.730 s, finish length
+req done: wait 84.979 s, n_in 277, n_new 256, gen 37.539 s, finish length
+req done: wait 118.677 s, n_in 285, n_new 256, gen 36.385 s, finish length
+req done: wait 127.107 s, n_in 290, n_new 256, gen 36.557 s, finish length
+req done: wait 160.190 s, n_in 274, n_new 51, gen 7.884 s, finish stop
+req done: wait 154.968 s, n_in 285, n_new 83, gen 11.840 s, finish abort
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [73357]

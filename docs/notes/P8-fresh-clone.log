@@ -1,0 +1,55 @@
+# P8-AC1 fresh-clone log, 2026-11-15 (UTC times).
+# <tmp> = a scratch directory outside the repo. Script: docs/notes/P8-fresh-clone.sh <repo> <tmp>. `make setup` took seconds
+# because uv reused this machine's package cache (same pinned versions). The clone was at the commit shown; HEAD later only added this log,
+# the regenerated P4 evidence file and PROGRESS.
+[09:45:57Z] fresh-clone reproduction check (P8-AC1); host: Darwin arm64, macOS 13.2
+[09:45:59Z] cloned into <tmp>/clone at 120a90e (P8: README reproduction guide; open deviations across phases (AC5); failed p7b a)
+[09:45:59Z] tracked files: 4921; report/figures before: 35 PNGs (committed)
+[09:46:00Z] deleted the committed figures, figure index and built report from the clone, so everything below is regenerated
+[09:46:00Z] $ make setup > ../setup.out 2>&1; tail -1 ../setup.out
+ + llmserve==0.1.0 (from file://<tmp>/clone)
+[09:46:02Z] exit 0
+[09:46:02Z] $ .venv/bin/python --version; .venv/bin/python -c 'import torch, matplotlib, markdown; print("torch", torch.__version__, "matplotlib", matplotlib.__version__, "markdown", markdown.__version__)'
+Python 3.11.1
+torch 2.5.1 matplotlib 3.11.2 markdown 3.7
+[09:46:12Z] exit 0
+[09:46:12Z] $ make check 2>&1 | grep -E 'passed|failed|error|All checks|INTEGRITY' | tail -4
+All checks passed!
+615 passed, 10 deselected, 41 warnings in 352.07s (0:05:52)
+INTEGRITY: OK (13 protected files match the lock)
+[09:52:06Z] exit 0
+[09:52:06Z] $ make figures > ../figures.out 2>&1; echo "$(wc -l < ../figures.out | tr -d ' ') figures written"; grep -E '^report/figures/(F[1-8]|Fq)' ../figures.out | sed -E 's#report/figures/##' | cut -d_ -f1 | sort -u | tr '\n' ' '; echo
+36 figures written
+F1 F2 F3 F4 F5 F6 F7 F8 Fq 
+[09:52:15Z] exit 0
+[09:52:15Z] compare regenerated figures with the committed ones (byte for byte):
+[09:52:15Z]   36 of 36 files identical
+[09:52:15Z]   regenerated but not committed: none
+[09:52:15Z] $ make report 2>&1 | tail -3
+main text: 3284 words; PDF report/report.pdf: 12 pages, main text 8 pages (SPEC 9.4 limit: 10)
+.venv/bin/llmserve check-citations report/report.md
+report/report.md: 9 run IDs, 63 experiment IDs cited; all resolve
+[09:52:18Z] exit 0
+[09:52:18Z] $ ls -la report/report.html report/report.pdf | awk '{print $5, $9}'
+2245767 report/report.html
+1889907 report/report.pdf
+[09:52:18Z] exit 0
+[09:52:20Z] evidence: docs/analysis/p5_evidence.py exit 0; 0 lines differ from the committed P5-engine-quant-evidence.txt
+[09:52:21Z] evidence: docs/analysis/p6_speech.py exit 0; 21 lines differ from the committed P6-speech-evidence.txt
+      195:    traces not present locally (gitignored; from the student's p6b-traces.zip)
+      197:    traces not present locally (gitignored; from the student's p6b-traces.zip)
+[09:52:21Z] evidence: docs/analysis/p6_recheck.py exit 0; 0 lines differ from the committed P6-recheck-evidence.txt
+[09:52:22Z] evidence: docs/analysis/p7_multigpu.py exit 0; 19 lines differ from the committed P7-multigpu-evidence.txt
+      205:traces not unpacked (gitignored): unzip p7e-traces.zip at the repo root to reproduce this section
+[09:52:22Z] evidence: docs/analysis/p7_lb_hop.py exit 0; 0 lines differ from the committed P7-lb-hop-evidence.txt
+[09:52:25Z] evidence: docs/analysis/p3_evidence.py exit 1 without data/manifests (FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/... needs `make workload` (README step 3)
+[09:52:25Z] evidence: docs/analysis/p4_evidence.py exit 1 without data/manifests (FileNotFoundError: [Errno 2] No such file or directory: 'data/manifests/fleurs_en_hi_test.jsonl'); needs `make workload` (README step 3)
+# P3/P4 evidence after `make workload` in the same clone:
+[09:52:36Z] $ make workload  (FLEURS TSVs + tokenizers; Hugging Face login of this machine)
+[09:52:48Z] exit 0
+  results/workload/fleurs_en_hi_test.stats.json: identical to the committed file
+[09:52:52Z] evidence: docs/analysis/p3_evidence.py exit 0; 0 lines differ from the committed P3-baseline-evidence.txt
+[09:52:56Z] evidence: docs/analysis/p4_evidence.py exit 0; 4 lines differ from the committed P4-batching-evidence.txt
+# The 4 differing P4 lines: the committed P4-batching-evidence.txt predated P5's (iv) variant in
+# p4-baseline-replay/replay.json (range 1.1 % -> 8.3 %, replay git babe8fe -> 7b980eb). It was regenerated in P8; the
+# local repo gives the same 4-line difference against the old file, so it was stale, not a fresh-clone effect.

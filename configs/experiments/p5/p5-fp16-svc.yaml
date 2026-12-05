@@ -1,0 +1,22 @@
+# P5-AC1/AC3: service-time (batch-1) runs of vLLM FP16, prefix caching OFF: back to back, 20 dev warm-up then all 265 test samples (SPEC 7.5
+# step 1 mode). Gives batch-1 TPOT/TTFT (nothing else in the server: B = 1), the full-manifest chrF++ and output-length
+# comparison against the P3 reference (SPEC 5.4) and the prefix-cache hit rate with no concurrency. Never a load test.
+exp_id: p5-fp16-svc
+phase: 5
+description: vLLM FP16, prefix caching OFF, Llama-3.2-3B on 1x T4, service-time runs, full test manifest (P5-AC1/AC2/AC3).
+backend: configs/backends/vllm_t4_fp16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n265-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10

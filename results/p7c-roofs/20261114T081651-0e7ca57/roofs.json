@@ -1,0 +1,225 @@
+{
+  "run_id": "20261114T081651-0e7ca57",
+  "exp_id": "p7c-roofs",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "dtype": "float16",
+  "repeats": 3,
+  "warmup_iters": 5,
+  "memory": {
+    "copy": {
+      "bytes_per_iter": 2147483648,
+      "size_bytes": 1073741824,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.008937425800002074,
+          0.009219475950004608,
+          0.009226646799999117
+        ],
+        "median": 0.009219475950004608,
+        "min": 0.008937425800002074,
+        "max": 0.009226646799999117
+      },
+      "gbps": {
+        "repeats": [
+          240.27988551239235,
+          232.92903627553002,
+          232.74800635049837
+        ],
+        "median": 232.92903627553002,
+        "min": 232.74800635049837,
+        "max": 240.27988551239235
+      },
+      "rule": "bytes moved = 2 x size (each byte read once and written once)"
+    },
+    "read": {
+      "bytes_per_iter": 1073741824,
+      "size_bytes": 1073741824,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.003982956449999619,
+          0.003984949800002369,
+          0.003980580099999997
+        ],
+        "median": 0.003982956449999619,
+        "min": 0.003980580099999997,
+        "max": 0.003984949800002369
+      },
+      "gbps": {
+        "repeats": [
+          269.5841236225675,
+          269.44927235955686,
+          269.7450615301023
+        ],
+        "median": 269.5841236225675,
+        "min": 269.44927235955686,
+        "max": 269.7450615301023
+      },
+      "rule": "bytes moved = size (src.sum(): one streaming read)"
+    }
+  },
+  "matmul": {
+    "2048": {
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "flops_per_iter": 17179869184,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.00040473750000273866,
+          0.0004097613499993713,
+          0.0004108416000008219
+        ],
+        "median": 0.0004097613499993713,
+        "min": 0.00040473750000273866,
+        "max": 0.0004108416000008219
+      },
+      "tflops": {
+        "repeats": [
+          42.44694199050929,
+          41.92652426595715,
+          41.81628438786537
+        ],
+        "median": 41.92652426595715,
+        "min": 41.81628438786537,
+        "max": 42.44694199050929
+      }
+    },
+    "4096": {
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "flops_per_iter": 137438953472,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.006511542300000883,
+          0.005940171650001958,
+          0.005963736500001459
+        ],
+        "median": 0.005963736500001459,
+        "min": 0.005940171650001958,
+        "max": 0.006511542300000883
+      },
+      "tflops": {
+        "repeats": [
+          21.10697391491742,
+          23.137202352048984,
+          23.045779013201937
+        ],
+        "median": 23.045779013201937,
+        "min": 21.10697391491742,
+        "max": 23.137202352048984
+      }
+    },
+    "8192": {
+      "m": 8192,
+      "n": 8192,
+      "k": 8192,
+      "flops_per_iter": 1099511627776,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.04733620620000352,
+          0.04731483275000414,
+          0.04727630305000048
+        ],
+        "median": 0.04731483275000414,
+        "min": 0.04727630305000048,
+        "max": 0.04733620620000352
+      },
+      "tflops": {
+        "repeats": [
+          23.227709105591952,
+          23.23820171964792,
+          23.257140614678175
+        ],
+        "median": 23.23820171964792,
+        "min": 23.227709105591952,
+        "max": 23.257140614678175
+      }
+    }
+  },
+  "roofs": {
+    "bandwidth_gbps": 232.92903627553002,
+    "bandwidth_rule": "median over repeats of the large-copy bandwidth (primary roof)",
+    "read_bandwidth_gbps": 269.5841236225675,
+    "fp16_tflops": 41.92652426595715,
+    "fp16_tflops_size": 2048,
+    "fp16_rule": "best matrix size, median over repeats",
+    "ridge_flop_per_byte": 179.99698507472712
+  },
+  "nominal": {
+    "bandwidth_gbps": 320.0,
+    "fp16_tflops": 65.0
+  },
+  "torch_cuda_peak_allocated_mb": 2048.0166015625,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 1273,
+    "achieved_hz": 9.993475845794206,
+    "window_samples": 53,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 77.22641509433963,
+    "mem_util_mean_pct": 40.20754716981132,
+    "mem_used_peak_mb": 2631.1875,
+    "power_mean_w": 61.35430188679246,
+    "sm_clock_mean_mhz": 805.7547169811321,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 66.52830188679245,
+    "temp_peak_c": 69.0,
+    "throttle_share": {
+      "sw_power_cap": 0.8113207547169812
+    }
+  },
+  "sustained": [
+    {
+      "device": "cuda:0",
+      "uuid": "GPU-d0d66ad8-5e7b-d799-1f79-d78fa86f565f",
+      "duration_s": 60.375981775,
+      "tflops": 31.17736310719416,
+      "n": 8192,
+      "dtype": "float16",
+      "iters": 1712,
+      "n_samples": 603,
+      "sm_clock_mhz_p50": 600.0,
+      "power_w_p50": 66.884,
+      "temp_c_p50": 79.0,
+      "throttle_reasons": [
+        "sw_power_cap"
+      ],
+      "throttle_share": {
+        "sw_power_cap": 1.0
+      },
+      "rule": "medians over the telemetry samples of this GPU inside the synchronised matmul window; reasons active in > 50 % of samples"
+    },
+    {
+      "device": "cuda:1",
+      "uuid": "GPU-bb372a80-915e-696c-b3ea-59b5444f2720",
+      "duration_s": 60.28027765,
+      "tflops": 31.080942005752423,
+      "n": 8192,
+      "dtype": "float16",
+      "iters": 1704,
+      "n_samples": 603,
+      "sm_clock_mhz_p50": 600.0,
+      "power_w_p50": 67.162,
+      "temp_c_p50": 67.0,
+      "throttle_reasons": [
+        "sw_power_cap"
+      ],
+      "throttle_share": {
+        "sw_power_cap": 0.9983416252072969
+      },
+      "rule": "medians over the telemetry samples of this GPU inside the synchronised matmul window; reasons active in > 50 % of samples"
+    }
+  ]
+}

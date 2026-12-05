@@ -1,0 +1,270 @@
+{
+  "split": "test",
+  "manifest_path": "data/manifests/fleurs_en_hi_test.jsonl",
+  "manifest_sha256": "ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64",
+  "source": {
+    "repo": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "loading_method": "raw TSV files data/<lang>/<split>.tsv from the Hugging Face dataset repo google/fleurs at pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd, fetched with huggingface_hub.hf_hub_download; the `datasets` loading script is not used (ARCH §8). audio_seconds = num_samples / 16000 from the TSV.",
+    "files": {
+      "en_us": {
+        "path": "data/en_us/test.tsv",
+        "sha256": "74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca"
+      },
+      "hi_in": {
+        "path": "data/hi_in/test.tsv",
+        "sha256": "889e82e2875490f9533ff59ab67326fcfa01cf828fc4412758aaaa1f442a729f"
+      }
+    },
+    "join_rule": "inner join on FLEURS id; first en_us row per id by row order; reference = hi_in raw_transcription of the first hi_in row per id"
+  },
+  "counts": {
+    "en_rows": 647,
+    "en_unique_ids": 350,
+    "hi_rows": 418,
+    "hi_unique_ids": 265,
+    "joined": 265,
+    "dropped": {
+      "en_extra_recordings": 297,
+      "en_ids_without_hi": 85,
+      "hi_ids_without_en": 0,
+      "hi_extra_recordings": 153
+    },
+    "hi_ids_with_differing_transcriptions": 0
+  },
+  "lengths": {
+    "en_words": {
+      "n": 265,
+      "min": 7.0,
+      "p50": 21.0,
+      "p90": 31.0,
+      "p95": 34.8,
+      "p99": 50.08,
+      "max": 52.0,
+      "mean": 21.7623
+    },
+    "en_chars": {
+      "n": 265,
+      "min": 43.0,
+      "p50": 120.0,
+      "p90": 187.0,
+      "p95": 208.8,
+      "p99": 301.4,
+      "max": 368.0,
+      "mean": 130.4075
+    },
+    "hi_ref_chars": {
+      "n": 265,
+      "min": 43.0,
+      "p50": 119.0,
+      "p90": 192.6,
+      "p95": 210.6,
+      "p99": 287.24,
+      "max": 381.0,
+      "mean": 128.5736
+    },
+    "audio_seconds": {
+      "n": 265,
+      "min": 3.96,
+      "p50": 9.48,
+      "p90": 14.256,
+      "p95": 16.488,
+      "p99": 21.1056,
+      "max": 29.3,
+      "mean": 9.7312
+    }
+  },
+  "prompt": {
+    "config": "configs/prompt.yaml",
+    "config_sha256": "b2f16d41dce0fe37f95c8e9a0551fbeaafeac540475b4935712ba044af7adc64",
+    "few_shot_fleurs_ids": [
+      1511,
+      1531
+    ],
+    "few_shot_checks": [
+      "fleurs_id 1511 not in test split (no leakage)",
+      "fleurs_id 1531 not in test split (no leakage)"
+    ]
+  },
+  "tokens": {
+    "llm_s": {
+      "model_config": "configs/models/llm_s.yaml",
+      "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "tokenizer": {
+        "repo": "meta-llama/Llama-3.2-3B-Instruct",
+        "commit": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+        "is_mirror": false,
+        "tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+        "chat_template_kwargs": {
+          "date_string": "26 Jul 2024"
+        },
+        "attempts_failed": []
+      },
+      "shared_prefix_tokens": 203,
+      "shared_prefix_text_tokens": 203,
+      "shared_prefix_chars": 846,
+      "shared_prefix_sha256": "b4064bdc8a586e1d46bddbaa7ce5cc9f00f76d4b2ef8615867a6ee4a2f8b458c",
+      "suffix_tokens": 5,
+      "prompt_tokens": {
+        "n": 265,
+        "min": 217.0,
+        "p50": 233.0,
+        "p90": 246.0,
+        "p95": 252.0,
+        "p99": 266.52,
+        "max": 280.0,
+        "mean": 234.8566
+      },
+      "shared_prefix_fraction_of_prompt": {
+        "n": 265,
+        "min": 0.725,
+        "p50": 0.8712,
+        "p90": 0.9062,
+        "p95": 0.9144,
+        "p99": 0.9269,
+        "max": 0.9354838709677419,
+        "mean": 0.8658
+      },
+      "source_tokens": {
+        "n": 265,
+        "min": 9.0,
+        "p50": 25.0,
+        "p90": 38.0,
+        "p95": 44.0,
+        "p99": 58.52,
+        "max": 72.0,
+        "mean": 26.8566
+      },
+      "hi_ref_tokens": {
+        "n": 265,
+        "min": 24.0,
+        "p50": 63.0,
+        "p90": 98.6,
+        "p95": 109.4,
+        "p99": 150.52,
+        "max": 193.0,
+        "mean": 67.0113
+      },
+      "hi_ref_tokens_note": "reference Hindi length under this tokenizer: a proxy for natural output length",
+      "hi_ref_over_max_new_tokens": 0
+    },
+    "llm_s_fallback": {
+      "model_config": "configs/models/llm_s_fallback.yaml",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "tokenizer": {
+        "repo": "Qwen/Qwen2.5-3B-Instruct",
+        "commit": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "is_mirror": false,
+        "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "chat_template_kwargs": {},
+        "attempts_failed": []
+      },
+      "shared_prefix_tokens": 255,
+      "shared_prefix_text_tokens": 255,
+      "shared_prefix_chars": 621,
+      "shared_prefix_sha256": "15086cffa9760040ad4b70754799b33f7cdf93eb7d123b8b5f98e7f5e5bb7417",
+      "suffix_tokens": 5,
+      "prompt_tokens": {
+        "n": 265,
+        "min": 269.0,
+        "p50": 286.0,
+        "p90": 299.0,
+        "p95": 306.8,
+        "p99": 318.52,
+        "max": 336.0,
+        "mean": 287.2226
+      },
+      "shared_prefix_fraction_of_prompt": {
+        "n": 265,
+        "min": 0.7589285714285714,
+        "p50": 0.8916,
+        "p90": 0.9239,
+        "p95": 0.9307,
+        "p99": 0.941,
+        "max": 0.9479553903345725,
+        "mean": 0.8888
+      },
+      "source_tokens": {
+        "n": 265,
+        "min": 9.0,
+        "p50": 26.0,
+        "p90": 39.0,
+        "p95": 46.8,
+        "p99": 58.52,
+        "max": 76.0,
+        "mean": 27.2226
+      },
+      "hi_ref_tokens": {
+        "n": 265,
+        "min": 40.0,
+        "p50": 112.0,
+        "p90": 182.0,
+        "p95": 195.8,
+        "p99": 274.16,
+        "max": 359.0,
+        "mean": 120.0566
+      },
+      "hi_ref_tokens_note": "reference Hindi length under this tokenizer: a proxy for natural output length",
+      "hi_ref_over_max_new_tokens": 6
+    },
+    "dev": {
+      "model_config": "configs/models/dev.yaml",
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "tokenizer": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "commit": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "is_mirror": false,
+        "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "chat_template_kwargs": {},
+        "attempts_failed": []
+      },
+      "shared_prefix_tokens": 255,
+      "shared_prefix_text_tokens": 255,
+      "shared_prefix_chars": 621,
+      "shared_prefix_sha256": "15086cffa9760040ad4b70754799b33f7cdf93eb7d123b8b5f98e7f5e5bb7417",
+      "suffix_tokens": 5,
+      "prompt_tokens": {
+        "n": 265,
+        "min": 269.0,
+        "p50": 286.0,
+        "p90": 299.0,
+        "p95": 306.8,
+        "p99": 318.52,
+        "max": 336.0,
+        "mean": 287.2226
+      },
+      "shared_prefix_fraction_of_prompt": {
+        "n": 265,
+        "min": 0.7589285714285714,
+        "p50": 0.8916,
+        "p90": 0.9239,
+        "p95": 0.9307,
+        "p99": 0.941,
+        "max": 0.9479553903345725,
+        "mean": 0.8888
+      },
+      "source_tokens": {
+        "n": 265,
+        "min": 9.0,
+        "p50": 26.0,
+        "p90": 39.0,
+        "p95": 46.8,
+        "p99": 58.52,
+        "max": 76.0,
+        "mean": 27.2226
+      },
+      "hi_ref_tokens": {
+        "n": 265,
+        "min": 40.0,
+        "p50": 112.0,
+        "p90": 182.0,
+        "p95": 195.8,
+        "p99": 274.16,
+        "max": 359.0,
+        "mean": 120.0566
+      },
+      "hi_ref_tokens_note": "reference Hindi length under this tokenizer: a proxy for natural output length",
+      "hi_ref_over_max_new_tokens": 6
+    }
+  }
+}

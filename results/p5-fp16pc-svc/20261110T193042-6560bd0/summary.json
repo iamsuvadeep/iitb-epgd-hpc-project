@@ -1,0 +1,226 @@
+{
+  "run_id": "20261110T193042-6560bd0",
+  "exp_id": "p5-fp16pc-svc",
+  "n_requests_total": 285,
+  "n_records": 285,
+  "n_warmup_excluded": 20,
+  "n_measured": 265,
+  "n_ok": 265,
+  "success_rate": 1.0,
+  "window_s": 778.300837739,
+  "achieved_rps": 0.3404853074163935,
+  "output_tokens_per_s": 23.448516454147853,
+  "goodput_rps": 0.3404853074163935,
+  "latency": {
+    "ttft_s": {
+      "n": 265,
+      "mean": 0.09190889662641512,
+      "p50": 0.090515714,
+      "p90": 0.095518615,
+      "p95": 0.0997143984,
+      "p99": 0.11314985372000001
+    },
+    "tpot_s": {
+      "n": 265,
+      "mean": 0.042079472427584676,
+      "p50": 0.04139787796226415,
+      "p90": 0.0425749878295031,
+      "p95": 0.04340785781568627,
+      "p99": 0.06032804104424257
+    },
+    "e2e_s": {
+      "n": 265,
+      "mean": 2.936211966803774,
+      "p50": 2.718905845,
+      "p90": 4.2116777974,
+      "p95": 4.7993150789999985,
+      "p99": 6.160591002440005
+    },
+    "itl_s": {
+      "n": 17972,
+      "mean": 0.041323139764856506,
+      "p50": 0.040987935,
+      "p90": 0.042988454100000004,
+      "p95": 0.04414816245,
+      "p99": 0.046593369050000014
+    }
+  },
+  "output_len": {
+    "n": 265,
+    "mean": 68.86792452830188,
+    "p50": 64.0,
+    "p95": 115.79999999999998
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 265,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.0997143984,
+    "tpot_p95_s": 0.04340785781568627,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "slo_relaxed": {
+    "name": "text_relaxed",
+    "ttft_p95_max_s": 5.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 0.0997143984,
+    "tpot_p95_s": 0.04340785781568627,
+    "success_rate": 1.0,
+    "meets": true
+  },
+  "send_lag_ms": {
+    "n": 285,
+    "p50": 0.00444,
+    "p99": 0.017570720000000112,
+    "max": 0.039626,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 8643,
+    "achieved_hz": 9.998980053646239,
+    "window_samples": 7783,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 97.70101503276372,
+    "mem_util_mean_pct": 97.42991134523963,
+    "mem_used_peak_mb": 13111.1875,
+    "power_mean_w": 66.53501888731863,
+    "sm_clock_mean_mhz": 401.449955030194,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 76.98753693948349,
+    "temp_peak_c": 77.0,
+    "throttle_share": {
+      "sw_power_cap": 1.0
+    }
+  },
+  "backend": {
+    "before": {
+      "source": "vllm /metrics",
+      "gauges": {},
+      "cache_config": {
+        "block_size": "16",
+        "cache_dtype": "auto",
+        "calculate_kv_scales": "False",
+        "cpu_offload_gb": "0",
+        "enable_prefix_caching": "True",
+        "gpu_memory_utilization": "0.9",
+        "is_attention_free": "False",
+        "num_cpu_blocks": "2340",
+        "num_gpu_blocks": "3428",
+        "num_gpu_blocks_override": "None",
+        "sliding_window": "None",
+        "swap_space_bytes": "4294967296"
+      },
+      "request_success": null
+    },
+    "after": {
+      "source": "vllm /metrics",
+      "gauges": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 66939.0,
+        "generation_tokens_total": 19986.0,
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "gpu_cache_usage_perc": 0.0,
+        "gpu_prefix_cache_hit_rate": 0.8410661401776901
+      },
+      "cache_config": {
+        "block_size": "16",
+        "cache_dtype": "auto",
+        "calculate_kv_scales": "False",
+        "cpu_offload_gb": "0",
+        "enable_prefix_caching": "True",
+        "gpu_memory_utilization": "0.9",
+        "is_attention_free": "False",
+        "num_cpu_blocks": "2340",
+        "num_gpu_blocks": "3428",
+        "num_gpu_blocks_override": "None",
+        "sliding_window": "None",
+        "swap_space_bytes": "4294967296"
+      },
+      "request_success": {
+        "stop": 285.0
+      }
+    },
+    "server_facts": {
+      "engine": "vllm V0 (VLLM_USE_V1=0)",
+      "gpu_blocks": 3428,
+      "block_size": 16,
+      "kv_capacity_tokens": 54848,
+      "gpu_memory_utilization": 0.9,
+      "max_num_seqs": 256,
+      "max_model_len": 2048,
+      "chunked_prefill": false,
+      "chunked_prefill_source": "vLLM default (V0, max_model_len <= 32k: off unless the server logged it)",
+      "enable_prefix_caching": true,
+      "quantization": null,
+      "cuda_graphs": true,
+      "enforce_eager": false,
+      "eager_ablation": null,
+      "served_decoding": {
+        "repetition_penalty": 1.0,
+        "temperature": 0.0,
+        "top_k": -1,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "weights_gb": 6.016,
+      "prefix_cache_hit_rate": 0.8410661401776901
+    },
+    "server_log": {
+      "sampling_defaults": {
+        "repetition_penalty": 1.0,
+        "temperature": 0.0,
+        "top_k": -1,
+        "top_p": 1.0,
+        "min_p": 0.0
+      },
+      "gpu_blocks": 3428,
+      "cpu_blocks": 2340,
+      "max_concurrency": {
+        "tokens_per_request": 2048,
+        "x": 26.78
+      },
+      "weights_gb": 6.016,
+      "memory_gib": {
+        "total_gpu": 14.56,
+        "gpu_memory_utilization": 0.9,
+        "budget": 13.11,
+        "weights": 6.02,
+        "non_torch": 0.05,
+        "activation_peak": 1.18,
+        "kv_cache": 5.86
+      },
+      "kernel_lines": [
+        "INFO 11-10 19:31:05 cuda.py:226] Using XFormers backend."
+      ],
+      "cuda_graph": {
+        "seconds": 18,
+        "gib": 0.17
+      },
+      "init_engine_s": 23.97,
+      "chunked_prefill_line": null,
+      "eager_fallback_line": null
+    }
+  },
+  "client": {
+    "mode": "back_to_back",
+    "note": "requests sent one after another; never a load test"
+  }
+}

@@ -1,0 +1,15 @@
+# LLM-L INT4 (SPEC 4.4 "LLM-L ... + an INT4 (AWQ/GPTQ) checkpoint", P7 O4 b/c): a PREBUILT AWQ checkpoint of the same
+# model, not self-quantised. Source: hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4 (Hugging Face's quantisation
+# org, made with AutoAWQ), ungated. Its config.json at this revision: quant_method awq, bits 4, group_size 128,
+# version gemm, zero_point true (FP16 activations). 5.73 GB of safetensors. Calibration data and method details are
+# its author's (not in the repo: a threat to validity, as for LLM-S INT4). Revision = its last commit (2024-08-07).
+# Tokenizer and chat template: the OFFICIAL Llama-3.1-8B-Instruct ones at the same revision as llm_l.yaml (the AWQ
+# repo's template is byte-identical, checked 2026-11-13), so prompt, date pin and n_out counting match LLM-L FP16.
+id: hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4
+revision: db1f81ad4b8c7e39777509fac66c652eb0a52f91
+role: llm_l_int4
+dtype: float16
+tokenizer: meta-llama/Llama-3.1-8B-Instruct
+tokenizer_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+chat_template_kwargs:
+  date_string: "26 Jul 2024"

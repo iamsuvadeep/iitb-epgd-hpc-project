@@ -1,0 +1,7 @@
+{
+  "trace_files": [
+    "serving.pt.trace.json.gz"
+  ],
+  "hta": "ok",
+  "hta_version": "0.5.0"
+}

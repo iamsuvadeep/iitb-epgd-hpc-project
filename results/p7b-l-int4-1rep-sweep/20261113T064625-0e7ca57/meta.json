@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "run_id": "20261113T064625-0e7ca57",
+  "exp_id": "p7b-l-int4-1rep-sweep",
+  "repeat": 0,
+  "git_commit": "0e7ca57",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "configs/experiments/p7/p7b-l-int4-1rep-sweep.yaml",
+  "config": {
+    "exp_id": "p7b-l-int4-1rep-sweep",
+    "phase": 7,
+    "description": "LLM-L INT4-AWQ, 1 replica on GPU 0 behind the balancer, capacity at both tiers (P7-AC2 O4b).",
+    "series": "p7b-l-int4-1rep",
+    "backend": {
+      "host": "127.0.0.1",
+      "port": 8173,
+      "gpus": null,
+      "name": "vllm",
+      "model": "configs/models/llm_l_int4.yaml",
+      "device": "cuda",
+      "python": ".venv-vllm/bin/python",
+      "quantization": "awq",
+      "max_model_len": 2048,
+      "max_num_seqs": 256,
+      "gpu_memory_utilization": 0.9,
+      "enable_prefix_caching": true,
+      "enable_chunked_prefill": true,
+      "max_num_batched_tokens": 512,
+      "enforce_eager": false,
+      "eager_ablation": null,
+      "seed": 0,
+      "tensor_parallel_size": 1
+    },
+    "model": {
+      "id": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+      "revision": "db1f81ad4b8c7e39777509fac66c652eb0a52f91",
+      "role": "llm_l_int4",
+      "dtype": "float16",
+      "tokenizer": "meta-llama/Llama-3.1-8B-Instruct",
+      "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "tokenizer_mirror": null,
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      },
+      "notes": ""
+    },
+    "prompt": {
+      "system_prompt": "You are a professional English→Hindi translator. Output only the Hindi translation.",
+      "few_shot_split": "dev",
+      "few_shot": [
+        {
+          "fleurs_id": 1511,
+          "sample_id": "dev-000001",
+          "en": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+          "hi": "जल्द ही, दंगा संबंधी उपकरणों से लैस अधिकारियों ने अहाते में प्रवेश किया और कैदियों को आंसू गैस की मदद से काबू में कर लिया।"
+        },
+        {
+          "fleurs_id": 1531,
+          "sample_id": "dev-000020",
+          "en": "The East African Islands are in the Indian Ocean off the eastern coast of Africa.",
+          "hi": "पूर्वी अफ्रीकी द्वीप, अफ्रीका के पूर्वी तट के परे हिंद महासागर में हैं।"
+        }
+      ],
+      "max_new_tokens": 256,
+      "temperature": 0.0
+    },
+    "workload": {
+      "mode": "text",
+      "split": "test",
+      "trace": "results/traces/text-r0.8-n223-s1-ec374b59.jsonl"
+    },
+    "slo": "text",
+    "repeats": 3,
+    "replay_validation": false,
+    "loadgen": {
+      "mode": "open_loop",
+      "warmup_split": null,
+      "warmup_n": null,
+      "warmup_seed": null,
+      "request_timeout_s": 900.0,
+      "workers": 2,
+      "client": "aiohttp",
+      "early_stop_ttft_s": 5.0
+    },
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "profile": null,
+    "sweep": {
+      "start_rps": 0.8,
+      "n_requests": null,
+      "window_s": 60.0,
+      "min_measured": 200,
+      "seed": 1,
+      "max_bisect_steps": 3,
+      "rel_tol": 0.1,
+      "early_stop_ttft_factor": 5.0,
+      "tier": "strict",
+      "bracket_rps": null,
+      "also_relaxed": true,
+      "max_rps": null
+    },
+    "censored_strict": false,
+    "speech": null,
+    "replicas": {
+      "gpus": [
+        [
+          0
+        ]
+      ],
+      "ports": [
+        8173
+      ],
+      "policy": "least_outstanding",
+      "balancer_host": "127.0.0.1",
+      "balancer_port": 8179
+    },
+    "mps": false,
+    "config_path": "configs/experiments/p7/p7b-l-int4-1rep-sweep.yaml",
+    "backend_path": "configs/backends/vllm_t4_l_int4.yaml",
+    "model_path": "configs/models/llm_l_int4.yaml",
+    "prompt_path": "configs/prompt.yaml",
+    "port": 8173
+  },
+  "platform": "kaggle",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "memory_gb": 31.35,
+    "gpu_uuids": [
+      "GPU-9ece4097-d108-94a2-973c-4746f79d94a7",
+      "GPU-f00129c2-5e57-af10-fd4e-197af74b32b9"
+    ],
+    "backend_gpu": {
+      "index": 0,
+      "uuid": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7"
+    },
+    "backend_gpus": [
+      {
+        "index": 0,
+        "uuid": "GPU-9ece4097-d108-94a2-973c-4746f79d94a7"
+      }
+    ],
+    "torch_cuda": "12.1"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "aiohttp": "3.14.5",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "server_versions": {
+    "python": "3.11.18",
+    "vllm": "0.7.3",
+    "torch": "2.5.1",
+    "transformers": "4.49.0",
+    "tokenizers": "0.21.4",
+    "xformers": "0.0.28.post3",
+    "triton": "3.1.0",
+    "fastapi": "0.162.5",
+    "uvicorn": "0.54.0",
+    "numpy": "1.26.4"
+  },
+  "models": [
+    {
+      "id": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+      "revision": "db1f81ad4b8c7e39777509fac66c652eb0a52f91",
+      "role": "llm_l_int4"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "role": "tokenizer"
+    }
+  ],
+  "trace_id": "text-r0.8-n223-s1-ec374b59",
+  "seed": 1,
+  "start_utc": "2026-11-13T06:46:25Z",
+  "end_utc": "2026-11-13T06:52:51Z",
+  "backend_state": {
+    "method": "restart",
+    "server_pid": 4139,
+    "detail": "new `llmserve serve` process for this run (no cache carried over); server healthy 92.4 s after start"
+  },
+  "offered_rps": 0.8,
+  "tokenizer": {
+    "repo": "meta-llama/Llama-3.1-8B-Instruct",
+    "commit": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "is_mirror": false,
+    "tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "chat_template_kwargs": {
+      "date_string": "26 Jul 2024"
+    },
+    "attempts_failed": []
+  },
+  "notes": "sweep (strict) rate 0.8 req/s repeat 1, n 223 (window 60 s)"
+}

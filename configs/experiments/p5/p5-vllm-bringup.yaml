@@ -1,0 +1,18 @@
+# P5-AC1 bring-up (diagnostic, never a capacity point): vLLM FP16, prefix caching off, 120 requests at 1 req/s, 3 runs. Checks the
+# whole path on the T4 before the long runs: server start, served decoding parameters in the log, KV blocks in /metrics,
+# CUDA graphs captured, both stacks in meta.json.
+exp_id: p5-vllm-bringup
+phase: 5
+description: vLLM FP16 bring-up on 1x T4 (diagnostic).
+backend: configs/backends/vllm_t4_fp16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n120-s2-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10

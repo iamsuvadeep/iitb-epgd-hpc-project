@@ -1,0 +1,450 @@
+== date
+2026-11-11T12:26:51Z
+== git
+3ccaac255dee1ced1622305283faa63b2864fdb0
+?? results/kaggle-logs/p5c-20261111T122651.log
+?? results/kaggle-logs/p5c-env.txt
+== nvidia-smi
+Wed Nov 11 12:26:52 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   42C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   43C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-00e9fc92-376e-645e-72ef-d8c6e3ada77f)
+GPU 1: Tesla T4 (UUID: GPU-727ba119-61ed-af90-6e41-53d535835dd8)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== vLLM venv (uv): requirements/vllm.txt
+== vLLM venv freeze (full)
+Using Python 3.11.18 environment at: .venv-vllm
+agent-detector==2.0.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+airportsdata==20260905
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+astor==0.8.1
+attrs==26.1.0
+blake3==1.0.11
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+cloudpickle==3.1.2
+compressed-tensors==0.9.1
+cupy-cuda12x==13.6.0
+depyf==0.18.0
+detect-installer==0.2.1
+dill==0.4.1
+diskcache==5.6.3
+dnspython==2.9.2
+einops==0.8.2
+email-validator==2.3.0
+fastapi==0.162.4
+fastapi-cli==0.0.33
+fastapi-cloud-cli==0.27.1
+fastar==0.12.0
+fastrlock==0.8.4
+filelock==4.2.10
+frozenlist==1.8.0
+fsspec==2026.9.0
+gguf==0.10.0
+googleapis-common-protos==1.76.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.16.0
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.16.0
+huggingface-hub==0.36.2
+idna==3.20
+importlib-metadata==10.2.0
+iniconfig==2.3.1
+interegular==0.3.3
+jinja2==3.1.6
+jiter==0.19.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.2.2
+lazy-importer==0.1.0
+llvmlite==0.43.0
+lm-format-enforcer==0.10.12
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mistral-common==1.13.1
+mpmath==1.3.0
+msgpack==1.2.4
+msgspec==0.22.0
+multidict==7.2.1
+nest-asyncio==1.6.0
+networkx==3.6.1
+numba==0.60.0
+numpy==1.26.4
+nvidia-cublas-cu12==12.4.5.8
+nvidia-cuda-cupti-cu12==12.4.127
+nvidia-cuda-nvrtc-cu12==12.4.127
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.2.1.3
+nvidia-curand-cu12==10.3.5.147
+nvidia-cusolver-cu12==11.6.1.9
+nvidia-cusparse-cu12==12.3.1.170
+nvidia-nccl-cu12==2.21.5
+nvidia-nvjitlink-cu12==12.4.127
+nvidia-nvtx-cu12==12.4.127
+openai==3.49.0
+opencv-python-headless==4.11.0.86
+opentelemetry-api==1.45.2
+opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+outlines==0.1.11
+outlines-core==0.1.26
+packaging==26.3
+partial-json-parser==0.2.1.1.post7
+pillow==13.0.0
+pluggy==1.7.0
+prometheus-client==0.26.0
+prometheus-fastapi-instrumentator==8.1.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+py-cpuinfo==9.0.0
+pybind11==3.1.0
+pycountry==26.2.16
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-extra-types==2.11.1
+pydantic-settings==2.16.2
+pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pyyaml==6.0.3
+pyzmq==27.3.0
+ray==2.40.0
+referencing==0.37.0
+regex==2026.11.9
+requests==2.34.2
+rich==15.0.0
+rich-toolkit==0.20.6
+rignore==0.8.1
+rpds-py==2026.9.1
+safetensors==0.8.0
+sentencepiece==0.2.3
+sentry-sdk==2.74.0
+setuptools==84.2.1
+shellingham==1.5.4
+sniffio==1.3.1
+starlette==1.10.0
+sympy==1.13.1
+tiktoken==0.14.0
+tokenizers==0.21.4
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+tqdm==4.70.1
+transformers==4.49.0
+triton==3.1.0
+truststore==0.10.5
+typer==0.29.1
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+uvicorn==0.54.0
+uvloop==0.23.0
+vllm==0.7.3
+watchfiles==1.3.0
+websockets==17.4
+xformers==0.0.28.post3
+xgrammar==0.1.11
+yarl==1.25.1
+zipp==4.1.2
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 13.02it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.02s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.02s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 30 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 12:31:39 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+412 passed, 6 skipped, 7 deselected, 41 warnings in 234.63s (0:03:54)
+==== 12:35:38 roofs --exp-id p5c-roofs --phase 5
+roofs on Tesla T4: copy 239.2 GB/s, read 269.4 GB/s, FP16 matmul 42.09 TFLOP/s (n=2048) -> results/p5c-roofs/20261111T123539-3ccaac2
+==== 12:35:50 run --config configs/experiments/p5/p5c-fp16pc-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1970.08it/s]
+[p5c-fp16pc-profile rep 0] 20261111T123554-3ccaac2: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 972 healthy after 74.8 s
+  vLLM profiler window: {'started': 16.297752425, 'stopped': 18.308887435999964}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123554-3ccaac2/traces/f41013c7aafd_989.1794400655120112980.pt.trace.json.gz time = 5.99 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123554-3ccaac2/traces/f41013c7aafd_989.1794400655120112980.pt.trace.json.gz backend=ParserBackend.JSON in 19.36 seconds; current PID:957
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123554-3ccaac2/traces/f41013c7aafd_989.1794400655120112980.pt.trace.json.gz in 21.00 seconds; current PID:957
+leaving parse_multiple_ranks duration=21.59 seconds
+leaving parse_traces duration=21.59 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_989.1794400655120112980.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 26.3621400908, P95 TPOT 0.6173931423207009, send-lag P99 3.00 ms, SLO FAIL, relaxed FAIL
+[p5c-fp16pc-profile rep 1] 20261111T123843-3ccaac2: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 1114 healthy after 61.8 s
+  vLLM profiler window: {'started': 16.15288689299996, 'stopped': 18.17120434200001}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123843-3ccaac2/traces/f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz time = 5.32 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123843-3ccaac2/traces/f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz backend=ParserBackend.JSON in 17.12 seconds; current PID:957
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123843-3ccaac2/traces/f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz in 18.58 seconds; current PID:957
+leaving parse_multiple_ranks duration=19.10 seconds
+leaving parse_traces duration=19.10 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 23.03401585925, P95 TPOT 0.5345509900232143, send-lag P99 1.24 ms, SLO FAIL, relaxed FAIL
+[p5c-fp16pc-profile rep 2] 20261111T124110-3ccaac2: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 1235 healthy after 59.4 s
+  vLLM profiler window: {'started': 16.149836782999955, 'stopped': 18.16519829799995}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T124110-3ccaac2/traces/f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz time = 4.71 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T124110-3ccaac2/traces/f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz backend=ParserBackend.JSON in 16.84 seconds; current PID:957
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T124110-3ccaac2/traces/f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz in 18.30 seconds; current PID:957
+leaving parse_multiple_ranks duration=18.79 seconds
+leaving parse_traces duration=18.79 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 22.569494088, P95 TPOT 0.5276976795133929, send-lag P99 1.72 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5c-fp16pc-profile/20261111T123554-3ccaac2
+  results/p5c-fp16pc-profile/20261111T123843-3ccaac2
+  results/p5c-fp16pc-profile/20261111T124110-3ccaac2
+==== 12:43:35 run --config configs/experiments/p5/p5c-fp16pc-chk-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1976.89it/s]
+[p5c-fp16pc-chk-profile rep 0] 20261111T124339-3ccaac2: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 1369 healthy after 59.1 s
+  vLLM profiler window: {'started': 17.673429107000175, 'stopped': 19.68567757300002}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2/traces/f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz time = 4.79 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2/traces/f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz backend=ParserBackend.JSON in 15.34 seconds; current PID:1354
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2/traces/f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz in 16.64 seconds; current PID:1354
+leaving parse_multiple_ranks duration=17.14 seconds
+leaving parse_traces duration=17.14 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 20.214598013550003, P95 TPOT 0.4147771233728609, send-lag P99 2.62 ms, SLO FAIL, relaxed FAIL
+[p5c-fp16pc-chk-profile rep 1] 20261111T124600-3ccaac2: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 1492 healthy after 58.1 s
+  vLLM profiler window: {'started': 17.543593485999963, 'stopped': 19.562077890999944}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2/traces/f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz time = 4.20 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2/traces/f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz backend=ParserBackend.JSON in 14.42 seconds; current PID:1354
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2/traces/f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz in 15.70 seconds; current PID:1354
+leaving parse_multiple_ranks duration=16.18 seconds
+leaving parse_traces duration=16.18 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 19.898125123799996, P95 TPOT 0.4100613626734336, send-lag P99 1.33 ms, SLO FAIL, relaxed FAIL
+[p5c-fp16pc-chk-profile rep 2] 20261111T124818-3ccaac2: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 1613 healthy after 58.0 s
+  vLLM profiler window: {'started': 17.742383531000087, 'stopped': 19.761861558999954}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2/traces/f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz time = 4.87 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2/traces/f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz backend=ParserBackend.JSON in 15.61 seconds; current PID:1354
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2/traces/f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz in 16.95 seconds; current PID:1354
+leaving parse_multiple_ranks duration=17.45 seconds
+leaving parse_traces duration=17.45 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 20.836376583, P95 TPOT 0.4381916296746235, send-lag P99 1.82 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2
+  results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2
+  results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2
+==== 12:50:40 run --config configs/experiments/p5/p5c-fp16pc-chk-profile-r16.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2058.05it/s]
+[p5c-fp16pc-chk-profile-r16 rep 0] 20261111T125044-3ccaac2: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 1747 healthy after 58.1 s
+  vLLM profiler window: {'started': 10.520721053999978, 'stopped': 12.550451805999955}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2/traces/f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz time = 7.75 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2/traces/f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz backend=ParserBackend.JSON in 25.47 seconds; current PID:1732
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2/traces/f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz in 27.38 seconds; current PID:1732
+leaving parse_multiple_ranks duration=28.19 seconds
+leaving parse_traces duration=28.19 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 36.2793108805, P95 TPOT 0.9105421255266184, send-lag P99 1.35 ms, SLO FAIL, relaxed FAIL
+[p5c-fp16pc-chk-profile-r16 rep 1] 20261111T125327-3ccaac2: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 1870 healthy after 58.0 s
+  vLLM profiler window: {'started': 10.661428121000199, 'stopped': 12.678216035000105}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2/traces/f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz time = 7.84 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2/traces/f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz backend=ParserBackend.JSON in 25.92 seconds; current PID:1732
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2/traces/f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz in 27.84 seconds; current PID:1732
+leaving parse_multiple_ranks duration=28.67 seconds
+leaving parse_traces duration=28.67 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 36.619679269849996, P95 TPOT 0.9068749488427148, send-lag P99 1.25 ms, SLO FAIL, relaxed FAIL
+[p5c-fp16pc-chk-profile-r16 rep 2] 20261111T125610-3ccaac2: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 1991 healthy after 58.3 s
+  vLLM profiler window: {'started': 10.676018863999616, 'stopped': 12.691949291999663}
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2/traces/f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz time = 7.20 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2/traces/f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz backend=ParserBackend.JSON in 25.77 seconds; current PID:1732
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2/traces/f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz in 27.75 seconds; current PID:1732
+leaving parse_multiple_ranks duration=28.60 seconds
+leaving parse_traces duration=28.60 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 37.983451414849995, P95 TPOT 0.9399839959565459, send-lag P99 1.44 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2
+  results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2
+  results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2
+==== 12:58:56 roofs --exp-id p5c-roofs --phase 5
+roofs on Tesla T4: copy 234.0 GB/s, read 269.2 GB/s, FP16 matmul 43.05 TFLOP/s (n=2048) -> results/p5c-roofs/20261111T125856-3ccaac2
+==== 12:59:08 analyze p5c-fp16pc-profile
+20261111T123554-3ccaac2: consistent; P95 TTFT 26.3621400908, P95 TPOT 0.6173931423207009, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123554-3ccaac2/traces/f41013c7aafd_989.1794400655120112980.pt.trace.json.gz time = 5.79 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123554-3ccaac2/traces/f41013c7aafd_989.1794400655120112980.pt.trace.json.gz backend=ParserBackend.JSON in 19.11 seconds; current PID:2138
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123554-3ccaac2/traces/f41013c7aafd_989.1794400655120112980.pt.trace.json.gz in 20.66 seconds; current PID:2138
+leaving parse_multiple_ranks duration=21.28 seconds
+leaving parse_traces duration=21.28 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_989.1794400655120112980.pt.trace.json.gz']: GPU busy 0.7171250288876944, HTA ok
+20261111T123843-3ccaac2: consistent; P95 TTFT 23.03401585925, P95 TPOT 0.5345509900232143, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123843-3ccaac2/traces/f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz time = 5.27 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123843-3ccaac2/traces/f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz backend=ParserBackend.JSON in 17.10 seconds; current PID:2138
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T123843-3ccaac2/traces/f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz in 18.53 seconds; current PID:2138
+leaving parse_multiple_ranks duration=19.08 seconds
+leaving parse_traces duration=19.08 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1131.1794400809961092659.pt.trace.json.gz']: GPU busy 0.7394517876853874, HTA ok
+20261111T124110-3ccaac2: consistent; P95 TTFT 22.569494088, P95 TPOT 0.5276976795133929, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T124110-3ccaac2/traces/f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz time = 4.53 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T124110-3ccaac2/traces/f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz backend=ParserBackend.JSON in 16.30 seconds; current PID:2138
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-profile/20261111T124110-3ccaac2/traces/f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz in 17.74 seconds; current PID:2138
+leaving parse_multiple_ranks duration=18.27 seconds
+leaving parse_traces duration=18.27 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz']: GPU busy 0.7273355367198604, HTA ok
+aggregate -> results/p5c-fp16pc-profile/aggregate.json
+==== 13:00:28 analyze p5c-fp16pc-chk-profile
+20261111T124339-3ccaac2: consistent; P95 TTFT 20.214598013550003, P95 TPOT 0.4147771233728609, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2/traces/f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz time = 4.64 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2/traces/f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz backend=ParserBackend.JSON in 15.27 seconds; current PID:2148
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124339-3ccaac2/traces/f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz in 16.59 seconds; current PID:2148
+leaving parse_multiple_ranks duration=17.08 seconds
+leaving parse_traces duration=17.08 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1386.1794401103982432200.pt.trace.json.gz']: GPU busy 0.8020468746303487, HTA ok
+20261111T124600-3ccaac2: consistent; P95 TTFT 19.898125123799996, P95 TPOT 0.4100613626734336, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2/traces/f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz time = 4.60 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2/traces/f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz backend=ParserBackend.JSON in 15.10 seconds; current PID:2148
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124600-3ccaac2/traces/f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz in 16.38 seconds; current PID:2148
+leaving parse_multiple_ranks duration=16.86 seconds
+leaving parse_traces duration=16.86 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1509.1794401244137163627.pt.trace.json.gz']: GPU busy 0.7896792388606679, HTA ok
+20261111T124818-3ccaac2: consistent; P95 TTFT 20.836376583, P95 TPOT 0.4381916296746235, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2/traces/f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz time = 4.74 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2/traces/f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz backend=ParserBackend.JSON in 15.65 seconds; current PID:2148
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile/20261111T124818-3ccaac2/traces/f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz in 16.99 seconds; current PID:2148
+leaving parse_multiple_ranks duration=17.49 seconds
+leaving parse_traces duration=17.49 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1630.1794401382680090639.pt.trace.json.gz']: GPU busy 0.7908707121822488, HTA ok
+aggregate -> results/p5c-fp16pc-chk-profile/aggregate.json
+==== 13:01:37 analyze p5c-fp16pc-chk-profile-r16
+20261111T125044-3ccaac2: consistent; P95 TTFT 36.2793108805, P95 TPOT 0.9105421255266184, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2/traces/f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz time = 7.41 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2/traces/f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz backend=ParserBackend.JSON in 25.10 seconds; current PID:2158
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125044-3ccaac2/traces/f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz in 26.97 seconds; current PID:2158
+leaving parse_multiple_ranks duration=27.80 seconds
+leaving parse_traces duration=27.80 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1764.1794401525231878524.pt.trace.json.gz']: GPU busy 0.6908636373369889, HTA ok
+20261111T125327-3ccaac2: consistent; P95 TTFT 36.619679269849996, P95 TPOT 0.9068749488427148, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2/traces/f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz time = 7.46 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2/traces/f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz backend=ParserBackend.JSON in 25.62 seconds; current PID:2158
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125327-3ccaac2/traces/f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz in 27.54 seconds; current PID:2158
+leaving parse_multiple_ranks duration=28.39 seconds
+leaving parse_traces duration=28.39 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_1887.1794401688505044366.pt.trace.json.gz']: GPU busy 0.6585105499439086, HTA ok
+20261111T125610-3ccaac2: consistent; P95 TTFT 37.983451414849995, P95 TPOT 0.9399839959565459, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2/traces/f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz time = 7.90 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2/traces/f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz backend=ParserBackend.JSON in 26.25 seconds; current PID:2158
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5c-fp16pc-chk-profile-r16/20261111T125610-3ccaac2/traces/f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz in 28.24 seconds; current PID:2158
+leaving parse_multiple_ranks duration=29.08 seconds
+leaving parse_traces duration=29.09 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['f41013c7aafd_2008.1794401852031632556.pt.trace.json.gz']: GPU busy 0.7296491058681629, HTA ok
+aggregate -> results/p5c-fp16pc-chk-profile-r16/aggregate.json
+==== batch p5c summary
+rc=0 239s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 12s  roofs --exp-id p5c-roofs --phase 5
+rc=0 465s  run --config configs/experiments/p5/p5c-fp16pc-profile.yaml
+rc=0 425s  run --config configs/experiments/p5/p5c-fp16pc-chk-profile.yaml
+rc=0 496s  run --config configs/experiments/p5/p5c-fp16pc-chk-profile-r16.yaml
+rc=0 12s  roofs --exp-id p5c-roofs --phase 5
+rc=0 80s  analyze p5c-fp16pc-profile
+rc=0 69s  analyze p5c-fp16pc-chk-profile
+rc=0 115s  analyze p5c-fp16pc-chk-profile-r16
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

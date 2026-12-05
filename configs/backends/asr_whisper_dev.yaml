@@ -1,0 +1,10 @@
+# M1 smoke checks only (P6): the ASR server with Whisper tiny on the CPU (fp32), batch 1. Same code path as asr_whisper_t4.yaml.
+name: whisper
+host: 127.0.0.1
+port: 8140
+model: configs/models/asr_whisper_tiny_dev.yaml
+device: cpu
+attn_implementation: sdpa
+batching:
+  kind: none
+max_new_tokens: 128

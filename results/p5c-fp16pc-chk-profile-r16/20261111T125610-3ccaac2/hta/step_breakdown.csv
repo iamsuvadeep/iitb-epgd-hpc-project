@@ -1,0 +1,1 @@
+step,kind,batch,tokens_per_row,gpu_span_us,busy_us,idle_us,n_kernels,gemm_us,attn_us,copy_us,cat_us,other_us

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "run_id": "20261109T141913-7088c61",
+  "exp_id": "p2-dev-load-r0.12",
+  "repeat": 1,
+  "git_commit": "7088c61",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "configs/experiments/p2/p2-dev-load-r0.12.yaml",
+  "config": {
+    "exp_id": "p2-dev-load-r0.12",
+    "phase": 2,
+    "description": "Baseline hf_sequential, dev model on MPS, higher load point for F2 (stops early if saturated); lambda = 0.12 req/s, 70 requests (20 warm-up + 50 measured).",
+    "series": "p2-dev-hf_sequential",
+    "backend": {
+      "host": "127.0.0.1",
+      "port": 8102,
+      "name": "hf_sequential",
+      "model": "configs/models/dev.yaml",
+      "device": "mps",
+      "attn_implementation": "eager"
+    },
+    "model": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "role": "dev",
+      "dtype": "float16",
+      "tokenizer": null,
+      "tokenizer_mirror": null,
+      "chat_template_kwargs": {},
+      "notes": ""
+    },
+    "prompt": {
+      "system_prompt": "You are a professional English→Hindi translator. Output only the Hindi translation.",
+      "few_shot_split": "dev",
+      "few_shot": [
+        {
+          "fleurs_id": 1511,
+          "sample_id": "dev-000001",
+          "en": "Soon, officers equipped with riot gear entered the yard and cornered the inmates with tear gas.",
+          "hi": "जल्द ही, दंगा संबंधी उपकरणों से लैस अधिकारियों ने अहाते में प्रवेश किया और कैदियों को आंसू गैस की मदद से काबू में कर लिया।"
+        },
+        {
+          "fleurs_id": 1531,
+          "sample_id": "dev-000020",
+          "en": "The East African Islands are in the Indian Ocean off the eastern coast of Africa.",
+          "hi": "पूर्वी अफ्रीकी द्वीप, अफ्रीका के पूर्वी तट के परे हिंद महासागर में हैं।"
+        }
+      ],
+      "max_new_tokens": 256,
+      "temperature": 0.0
+    },
+    "workload": {
+      "mode": "text",
+      "split": "test",
+      "trace": "results/traces/text-r0.12-n70-s1-ec374b59.jsonl"
+    },
+    "slo": "text",
+    "repeats": 3,
+    "loadgen": {
+      "request_timeout_s": 1800.0,
+      "early_stop_ttft_s": 5.0
+    },
+    "telemetry": {
+      "enabled": true,
+      "hz": 5.0
+    },
+    "profile": null,
+    "sweep": null,
+    "config_path": "configs/experiments/p2/p2-dev-load-r0.12.yaml",
+    "backend_path": "configs/backends/hf_sequential_dev.yaml",
+    "model_path": "configs/models/dev.yaml",
+    "prompt_path": "configs/prompt.yaml",
+    "port": 8102
+  },
+  "platform": "mac",
+  "hardware": {
+    "gpu_name": "Apple M1 GPU (MPS)",
+    "gpu_count": 1,
+    "driver": null,
+    "cuda": null,
+    "cpu": "Apple M1",
+    "memory_gb": 8.0
+  },
+  "versions": {
+    "python": "3.11.1",
+    "torch": "2.5.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "role": "dev"
+    }
+  ],
+  "trace_id": "text-r0.12-n70-s1-ec374b59",
+  "seed": 1,
+  "start_utc": "2026-11-09T14:19:13Z",
+  "end_utc": "2026-11-09T14:23:06Z",
+  "backend_state": {
+    "method": "restart",
+    "server_pid": 74128,
+    "detail": "new `llmserve serve` process for this run (no cache carried over); server healthy 10.0 s after start"
+  },
+  "offered_rps": 0.12,
+  "tokenizer": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "commit": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "is_mirror": false,
+    "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "chat_template_kwargs": {},
+    "attempts_failed": []
+  },
+  "notes": "repeat 2/3"
+}

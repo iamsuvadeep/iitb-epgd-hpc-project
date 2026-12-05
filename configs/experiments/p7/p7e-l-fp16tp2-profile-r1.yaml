@@ -1,0 +1,25 @@
+# P7-AC3, third attempt (batch p7e): LLM-L FP16 TP=2 profiled with the window BRACKETING the whole short load (opened before
+# the first request, closed after the last response), because in p7b vLLM 0.7.3 deadlocked when its profiler toggled while
+# both ranks were mid-step (p7b-l-fp16tp2-profile-r1/r4: no engine step after /start_profile, every request timed out).
+# Shorter trace (24 requests at 1 req/s) keeps each rank's trace bounded. All-reduce kernel time per decode forward from both ranks'
+# traces (hta/comm_share.json). Evidence only, never a latency point.
+# p7d (same window rule) wrote no trace: vLLM acknowledged /stop_profile before its workers exported, and the
+# runner stopped the server ~1 s later. The runner now waits for one settled trace file per TP rank (export).
+exp_id: p7e-l-fp16tp2-profile-r1
+phase: 7
+description: LLM-L FP16 TP=2, 24 requests at 1 req/s, profiler window bracketing the load on both ranks (P7-AC3). Not a latency point.
+backend: configs/backends/vllm_t4_l_fp16_tp2.yaml
+model: configs/models/llm_l.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n24-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  bracket_load: true

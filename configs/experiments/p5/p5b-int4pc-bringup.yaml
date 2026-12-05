@@ -1,0 +1,16 @@
+# P5 session 2 bring-up (diagnostic, never a capacity point): 120 requests at 1 req/s, 3 runs; checks the path before the long runs.
+exp_id: p5b-int4pc-bringup
+phase: 5
+description: vLLM INT4-AWQ, prefix cache ON bring-up on 1x T4 (diagnostic).
+backend: configs/backends/vllm_t4_int4_pc.yaml
+model: configs/models/llm_s_int4.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n120-s2-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10

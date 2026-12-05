@@ -1,0 +1,12 @@
+# P7-AC5 O4(d) co-located placement (re-measured in the p7c session): the P6 ASR server pinned to GPU 0, the LLM's GPU.
+# Only `gpus` differs from asr_whisper_t4.yaml (P6 ran it unpinned on cuda:0 of a T4 x1 session: the same placement).
+name: whisper
+host: 127.0.0.1
+port: 8140
+model: configs/models/asr_whisper_turbo.yaml
+device: cuda
+gpus: [0]
+attn_implementation: sdpa
+batching:
+  kind: none
+max_new_tokens: 128

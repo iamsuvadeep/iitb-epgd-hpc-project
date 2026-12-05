@@ -1,0 +1,28 @@
+# P7-AC5 COULD: the co-located placement under CUDA MPS (both processes' kernels may share GPU 0's SMs at once, instead of
+# time-slicing two contexts). Runs only while platforms/kaggle/mps.sh has a control daemon up (the runner refuses otherwise:
+# mps: true). Starts from the time-sliced bracket and searches upward if MPS raised the capacity.
+exp_id: p7c-speech-coloc-mps-recheck
+phase: 7
+series: p7c-speech-coloc-mps
+description: Speech capacity, ASR and best LLM-S co-located on GPU 0 under CUDA MPS (spatial sharing), from the co-located bracket (P7-AC5 COULD).
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc_gpu0.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r0.1875-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 0.1875
+  window_s: 60
+  seed: 1
+  bracket_rps: [0.1875, 0.2188]
+speech:
+  asr: configs/backends/asr_whisper_t4_gpu0.yaml
+  gateway_port: 8150
+mps: true

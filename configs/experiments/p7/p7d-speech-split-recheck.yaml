@@ -1,0 +1,29 @@
+# P7-AC5, optional refinement (batch p7d-plus): the p7c split sweep ended with a confirmed but wide bracket [1.0, 2.0] req/s.
+# 2.0 passed its probe (P95 TTFT_speech 1.493 s) and failed both confirmation runs (1.539, 1.575 s) after the three SPEC 7.3
+# bisection steps had gone to 2.98 / 2.49 / 2.245 req/s (results/p7c-speech-split-sweep/sweep.json). Re-check from that bracket
+# (3 runs at each end; 1.0 req/s is also the SPEC 7.2 anchor of the p7c session) and bisect inside it to +-10 %. Another card
+# than p7c's: the analysis quotes both cards' sustained clocks and the anchor's agreement.
+exp_id: p7d-speech-split-recheck
+phase: 7
+series: p7d-speech-split
+description: Speech capacity, split placement (ASR GPU 1, best LLM-S gmu 0.70 GPU 0), re-checked from p7c's bracket [1.0, 2.0] req/s (P7-AC5).
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc_gpu0.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r1-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 1
+  window_s: 60
+  seed: 1
+  bracket_rps: [1.0, 2.0]
+speech:
+  asr: configs/backends/asr_whisper_t4_gpu1.yaml
+  gateway_port: 8150

@@ -1,0 +1,30 @@
+# P7-AC0(c) (spec v1.7, ADR-014): one-card waterfall. vLLM INT4-AWQ, prefix cache ON, gpu_memory_utilization 0.90, re-checked from
+# its p6a bracket [3.5, 3.938] req/s (results/p6a-int4pc-recheck/sweep.json, card GPU-f7cdccaf, the slowest card so far) under the 60 s
+# steady-state window (SPEC 7.1 v1.6): 3 runs at each point; if the capacity moved (another card, another clock: SPEC 7.2
+# v1.7) the SPEC 7.3 search continues up or down until it is bracketed again. One set of runs judged at both tiers
+# (sweep.json strict, sweep-relaxed.json relaxed). Device 0 of a T4 x2 session (batch p7a), same backend config and
+# client (aiohttp, 2 workers) as P5/p6a. The start trace below is p6a's; every probe makes its own trace (load pool, n > 265).
+exp_id: p7a-int4pc-recheck
+phase: 7
+series: p7a-vllm-int4pc
+description: vLLM INT4-AWQ, prefix cache ON; P7-AC0(c) one-card re-check from the p6a bracket [3.5, 3.938] req/s.
+backend: configs/backends/vllm_t4_int4_pc.yaml
+model: configs/models/llm_s_int4.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r7-n467-s1-b3b96422.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 3.5
+  window_s: 60
+  seed: 1
+  tier: strict
+  bracket_rps: [3.5, 3.938]
+  also_relaxed: true

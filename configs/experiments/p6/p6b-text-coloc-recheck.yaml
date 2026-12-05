@@ -1,0 +1,29 @@
+# P6-AC4 anchor (batch p6b): the best LLM-S configuration (SPEC 6.2 v1.6) at gpu_memory_utilization 0.70, the setting used when it shares
+# the T4 with Whisper, in TEXT mode with no ASR server. It separates the cost of the smaller KV cache (gmu 0.90 -> 0.70) from the cost of
+# co-location: speech capacity vs this text capacity on the same card. Same 60 s window rule, client and seed as p6a. Starts from
+# p6a's re-checked bracket [9.0, 10.12] req/s (p6a-fp16pc-chk-recheck, gmu 0.90, card GPU-f7cdccaf at ~535 MHz busy). p6b gets another
+# card, so the search may move either way (docs/analysis/P6-recheck-evidence.txt). Strict and relaxed from one set of runs.
+exp_id: p6b-text-coloc-recheck
+phase: 6
+series: p6b-vllm-fp16pc-chk-coloc
+description: "Best LLM-S configuration at gpu_memory_utilization 0.70 (the co-location setting), text mode, no ASR: capacity re-check (P6-AC4 anchor)."
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r9-n600-s1-b3b96422.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 9
+  window_s: 60
+  seed: 1
+  tier: strict
+  bracket_rps: [9.0, 10.12]
+  also_relaxed: true

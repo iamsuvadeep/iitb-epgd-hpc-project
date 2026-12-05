@@ -1,0 +1,10 @@
+# Fake backend for the P2-AC5 capacity-search check. Deterministic sequential server:
+# S = prefill_ms + (output_tokens - 1) * per_token_ms = 20 + 16 * 5 = 100 ms -> saturation 10 req/s.
+# Analytic SLO capacity (M/D/1, P95 TTFT = W + 20 ms <= 1 s): lambda* = 8.59 req/s = 85.9 users
+# (derivation: tests/test_capacity.py).
+name: fake
+host: 127.0.0.1
+port: 8101
+prefill_ms: 20
+per_token_ms: 5
+output_tokens: 17

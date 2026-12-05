@@ -1,0 +1,21 @@
+# P3-AC7c harness check (M1, fake backend): service-time runs (SPEC 7.5 step 1). 20 dev warm-up + all 265 test
+# samples, back to back. The trace only fixes the sample order (its rate is ignored in back_to_back mode).
+exp_id: p3-fake-svc
+phase: 3
+description: Fake backend (hash lengths), service-time runs for the replay harness check (AC7c).
+backend: configs/backends/fake_replay.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n265-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 60
+telemetry:
+  enabled: true
+  hz: 10

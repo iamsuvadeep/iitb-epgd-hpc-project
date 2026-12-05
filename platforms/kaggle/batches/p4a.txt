@@ -1,0 +1,18 @@
+# P4 batch A (Kaggle, GPU T4 x1): bring-up + batch-size lever + baseline relaxed validation. Predicted ~1.3 GPU-h
+# (a prediction: setup ~0.15 h, probe ~0.15 h, smoke ~0.05 h, batchbench ~0.25 h, relaxed (b) ~0.25 h, bring-up
+# ~0.2 h, tests/roofs ~0.1 h). One command per line.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+# roofs of THIS card (SPEC 7.2/8.4): every comparison in this session uses them
+roofs --exp-id p4-roofs --phase 4
+# vLLM probe early (handover): dev model, then LLM-S; P5 depends on it
+!bash platforms/kaggle/vllm_probe.sh
+# our batched decode loop on LLM-S: B=1 equals generate, B=4 equals generate on the same padded batch
+!LLMSERVE_BATCHED_BACKEND=configs/backends/hf_batched_t4.yaml python -m pytest -q -s -p no:cacheprovider -m smoke tests/test_smoke_batched.py -k "not server" 2>&1 | tail -8
+# P4-AC2: batch-size lever, B = 1..64 (until OOM), 3 repeats
+batchbench --backend configs/backends/hf_batched_t4.yaml --exp-id p4-batchbench --phase 4
+# P4-AC3: the baseline's relaxed-tier validation run (b), at the relaxed replay capacity 0.136 req/s
+run --config configs/experiments/p4/p4-baseline-validation-relaxed.yaml
+# bring-up check of the O1 server under real load (diagnostic)
+run --config configs/experiments/p4/p4-o1-bringup.yaml
+analyze p4-baseline-validation-relaxed
+analyze p4-o1-bringup

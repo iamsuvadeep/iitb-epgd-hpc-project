@@ -1,0 +1,178 @@
+{
+  "run_id": "20261109T205122-9bc91b5",
+  "exp_id": "p3-baseline-profile",
+  "n_requests_total": 40,
+  "n_records": 40,
+  "n_warmup_excluded": 20,
+  "n_measured": 20,
+  "n_ok": 20,
+  "success_rate": 1.0,
+  "window_s": 128.37149325,
+  "achieved_rps": 0.1557978293595958,
+  "output_tokens_per_s": 10.531933264708675,
+  "goodput_rps": 0.0,
+  "latency": {
+    "ttft_s": {
+      "n": 20,
+      "mean": 73.44471026814999,
+      "p50": 70.6659727375,
+      "p90": 90.1710184392,
+      "p95": 91.7148913056,
+      "p99": 92.77416536112
+    },
+    "tpot_s": {
+      "n": 20,
+      "mean": 0.05111607938214942,
+      "p50": 0.050991343984619575,
+      "p90": 0.05194801820214965,
+      "p95": 0.0519936085511831,
+      "p99": 0.05226309328038588
+    },
+    "e2e_s": {
+      "n": 20,
+      "mean": 76.8479760327,
+      "p50": 74.3168621085,
+      "p90": 94.1642429218,
+      "p95": 95.37255865774999,
+      "p99": 96.54297461395
+    },
+    "itl_s": {
+      "n": 1331,
+      "mean": 0.05035831379489099,
+      "p50": 0.05015579,
+      "p90": 0.051820031,
+      "p95": 0.052470908999999996,
+      "p99": 0.06012426680000006
+    }
+  },
+  "output_len": {
+    "n": 20,
+    "mean": 67.6,
+    "p50": 69.0,
+    "p95": 95.4
+  },
+  "cap_hit": {
+    "rate": 0.0,
+    "n": 20,
+    "rule": "finish_reason",
+    "max_new_tokens": 256
+  },
+  "slo": {
+    "name": "text",
+    "ttft_p95_max_s": 1.0,
+    "tpot_p95_max_s": 0.1,
+    "min_success_rate": 0.99,
+    "ttft_p95_s": 91.7148913056,
+    "tpot_p95_s": 0.0519936085511831,
+    "success_rate": 1.0,
+    "meets": false
+  },
+  "send_lag_ms": {
+    "n": 40,
+    "p50": 0.7870205,
+    "p99": 1.18864696,
+    "max": 1.202077,
+    "threshold_p99": 10.0,
+    "valid": true
+  },
+  "early_stopped": false,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 1499,
+    "achieved_hz": 9.999993820564567,
+    "window_samples": 1284,
+    "devices": [
+      "0",
+      "1"
+    ],
+    "gpu_util_mean_pct": 31.626168224299064,
+    "mem_util_mean_pct": 31.847741433021806,
+    "mem_used_peak_mb": 6887.1875,
+    "power_mean_w": 39.254335669781206,
+    "sm_clock_mean_mhz": 797.0268691588785,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null
+  },
+  "backend": {
+    "before": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 0,
+      "batches_run": 0,
+      "requests_done": 0,
+      "requests_cancelled": 0,
+      "tokens_generated": 0,
+      "padding_tokens": 0,
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 6196.4228515625,
+        "reserved_mb": 6252.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 8.11541075400055,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 0.9431158280003729,
+        "profile": {
+          "dir": "/kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces",
+          "start_s": 30.0,
+          "duration_s": 3.0
+        }
+      }
+    },
+    "after": {
+      "queue_len": 0,
+      "active_batch_size": 0,
+      "max_in_system": 29,
+      "batches_run": 40,
+      "requests_done": 40,
+      "requests_cancelled": 0,
+      "tokens_generated": 2786,
+      "padding_tokens": 0,
+      "gpu_memory": {
+        "device": "cuda",
+        "allocated_mb": 6136.45947265625,
+        "peak_allocated_mb": 6213.41015625,
+        "reserved_mb": 6294.0
+      },
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "load": {
+        "load_s": 8.11541075400055,
+        "n_params": 3212749824,
+        "weight_bytes": 6425499648,
+        "dtype": "torch.float16",
+        "device": "cuda",
+        "attn_implementation": "sdpa",
+        "eos_token_id": [
+          128001,
+          128008,
+          128009
+        ],
+        "warm_s": 0.9431158280003729,
+        "profile": {
+          "dir": "/kaggle/working/capstone-llm-serving/results/p3-baseline-profile/20261109T205122-9bc91b5/traces",
+          "start_s": 30.0,
+          "duration_s": 3.0
+        }
+      }
+    }
+  },
+  "client": {
+    "loop_stalls_over_5ms": 0,
+    "max_stall_ms": 0.0,
+    "worst_stalls": [],
+    "note": "stall = event-loop oversleep > 5 ms; low cpu_ms => process not scheduled by the OS"
+  }
+}

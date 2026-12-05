@@ -1,0 +1,127 @@
+{
+  "split": "load",
+  "manifest_path": "data/manifests/fleurs_en_load.jsonl",
+  "manifest_sha256": "b3b96422db6ed14dae785c45f40a5f842f6682fc6232fa79ddfa5869476e8a7d",
+  "test_manifest_sha256": "ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64",
+  "source": {
+    "repo": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "loading_method": "raw TSV files data/<lang>/<split>.tsv from the Hugging Face dataset repo google/fleurs at pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd, fetched with huggingface_hub.hf_hub_download; the `datasets` loading script is not used (ARCH §8). audio_seconds = num_samples / 16000 from the TSV.",
+    "files": {
+      "test": {
+        "path": "data/en_us/test.tsv",
+        "sha256": "74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca"
+      },
+      "dev": {
+        "path": "data/en_us/dev.tsv",
+        "sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec"
+      },
+      "train": {
+        "path": "data/en_us/train.tsv",
+        "sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852"
+      }
+    },
+    "rule": "SPEC 4.1 v1.6 text load pool: every unique en_us sentence (first row per FLEURS id) of test, dev, train (that precedence for ids in several splits), few-shot ids excluded, rows whose English text repeats an earlier row dropped; joined test samples copied from the test manifest (hi_ref kept), all other rows load-only (hi_ref null, no audio)"
+  },
+  "counts": {
+    "per_split": {
+      "test": {
+        "tsv_rows": 647,
+        "unique_ids": 350,
+        "kept": 350,
+        "with_hi_ref": 265
+      },
+      "dev": {
+        "tsv_rows": 394,
+        "unique_ids": 150,
+        "kept": 148,
+        "with_hi_ref": 0
+      },
+      "train": {
+        "tsv_rows": 2602,
+        "unique_ids": 1476,
+        "kept": 1476,
+        "with_hi_ref": 0
+      }
+    },
+    "few_shot_excluded": [
+      1511,
+      1531
+    ],
+    "ids_in_earlier_split": 0,
+    "duplicate_text_dropped": 0,
+    "total": 1974,
+    "with_hi_ref": 265,
+    "load_only": 1709
+  },
+  "lengths": {
+    "en_words": {
+      "n": 1974,
+      "min": 6.0,
+      "p50": 21.0,
+      "p90": 31.0,
+      "p95": 34.0,
+      "p99": 42.0,
+      "max": 60.0,
+      "mean": 21.3126
+    },
+    "en_chars": {
+      "n": 1974,
+      "min": 28.0,
+      "p50": 123.0,
+      "p90": 184.0,
+      "p95": 203.0,
+      "p99": 255.27,
+      "max": 368.0,
+      "mean": 127.9422
+    }
+  },
+  "prompt_tokens": {
+    "tokenizer": {
+      "repo": "meta-llama/Llama-3.2-3B-Instruct",
+      "commit": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "is_mirror": false,
+      "tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      },
+      "attempts_failed": []
+    },
+    "pool": {
+      "n": 1974,
+      "min": 215.0,
+      "p50": 233.0,
+      "p90": 246.0,
+      "p95": 250.0,
+      "p99": 260.27,
+      "max": 281.0,
+      "mean": 234.3237
+    },
+    "test": {
+      "n": 265,
+      "min": 217.0,
+      "p50": 233.0,
+      "p90": 246.0,
+      "p95": 252.0,
+      "p99": 266.52,
+      "max": 280.0,
+      "mean": 234.8566
+    }
+  },
+  "representativeness": {
+    "metric": "mean prompt tokens (rendered chat prompt, LLM-S tokenizer)",
+    "tolerance_rel": 0.1,
+    "pool": {
+      "mean": 234.3237,
+      "p50": 233.0,
+      "p95": 250.0
+    },
+    "test": {
+      "mean": 234.8566,
+      "p50": 233.0,
+      "p95": 252.0
+    },
+    "mean_rel_diff": -0.002269044174189605,
+    "pass": true
+  }
+}

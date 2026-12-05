@@ -1,0 +1,27 @@
+# P7-AC5 O4(d) co-located placement, RE-MEASURED in the same session as the split (PHASES P7-AC5 v1.7: P6's card had no
+# sustained test): both processes on GPU 0, exactly P6's configuration, re-checked from P6's bracket [0.1875, 0.2188] req/s
+# (results/p6b-speech-sweep-none/sweep.json); the SPEC 7.3 search continues if it moved.
+exp_id: p7c-speech-coloc-recheck
+phase: 7
+series: p7c-speech-coloc
+description: Speech capacity, ASR (batch 1) and the best LLM-S (gmu 0.70) co-located on GPU 0, re-checked from P6's bracket (P7-AC5 O4d).
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc_gpu0.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r0.1875-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 0.1875
+  window_s: 60
+  seed: 1
+  bracket_rps: [0.1875, 0.2188]
+speech:
+  asr: configs/backends/asr_whisper_t4_gpu0.yaml
+  gateway_port: 8150

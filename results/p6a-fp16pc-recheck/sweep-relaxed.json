@@ -1,0 +1,167 @@
+{
+  "exp_id": "p6a-fp16pc-recheck",
+  "config_path": "configs/experiments/p6/p6a-fp16pc-recheck.yaml",
+  "started_utc": "2026-11-11T19:29:54.280359+00:00",
+  "finished_utc": "2026-11-11T19:29:54.280798+00:00",
+  "sweep": {
+    "start_rps": 10.0,
+    "n_requests": null,
+    "window_s": 60.0,
+    "min_measured": 200,
+    "seed": 1,
+    "max_bisect_steps": 3,
+    "rel_tol": 0.1,
+    "early_stop_ttft_factor": 5.0,
+    "tier": "strict",
+    "bracket_rps": [
+      10.0,
+      12.0
+    ],
+    "also_relaxed": true,
+    "max_rps": null
+  },
+  "slo": "text_relaxed",
+  "tier": "relaxed",
+  "censored": null,
+  "capacity_rps": 5.625,
+  "capacity_users": 56.25,
+  "bracket_rps": [
+    5.625,
+    6.25
+  ],
+  "bracket_users": [
+    56.25,
+    62.5
+  ],
+  "points": [
+    {
+      "rate_rps": 5.625,
+      "users": 56.25,
+      "n_runs": 3,
+      "meets": true,
+      "success_rate": 1.0,
+      "ttft_p95_s": 0.14179288754999997,
+      "tpot_p95_s": 0.09337897852298699,
+      "run_ids": [
+        "20261111T191842-84aad9b",
+        "20261111T192057-84aad9b",
+        "20261111T192310-84aad9b"
+      ]
+    },
+    {
+      "rate_rps": 6.25,
+      "users": 62.5,
+      "n_runs": 3,
+      "meets": false,
+      "success_rate": 1.0,
+      "ttft_p95_s": 0.15161147450000004,
+      "tpot_p95_s": 0.10224445985514824,
+      "run_ids": [
+        "20261111T191626-84aad9b",
+        "20261111T192524-84aad9b",
+        "20261111T192741-84aad9b"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "rate_rps": 5.625,
+      "users": 56.25,
+      "phase": "recheck",
+      "repeat": 0,
+      "run_id": "20261111T191842-84aad9b",
+      "meets": true,
+      "meets_strict": true,
+      "meets_relaxed": true,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.13498843854999998,
+      "tpot_p95_s": 0.09083062344875,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 5.625,
+      "users": 56.25,
+      "phase": "recheck",
+      "repeat": 1,
+      "run_id": "20261111T192057-84aad9b",
+      "meets": true,
+      "meets_strict": true,
+      "meets_relaxed": true,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.14179288754999997,
+      "tpot_p95_s": 0.09408100767241864,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 5.625,
+      "users": 56.25,
+      "phase": "recheck",
+      "repeat": 2,
+      "run_id": "20261111T192310-84aad9b",
+      "meets": true,
+      "meets_strict": true,
+      "meets_relaxed": true,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.14698680855,
+      "tpot_p95_s": 0.09337897852298699,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 6.25,
+      "users": 62.5,
+      "phase": "recheck",
+      "repeat": 0,
+      "run_id": "20261111T191626-84aad9b",
+      "meets": false,
+      "meets_strict": false,
+      "meets_relaxed": false,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.15161147450000004,
+      "tpot_p95_s": 0.10081141227228195,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 6.25,
+      "users": 62.5,
+      "phase": "recheck",
+      "repeat": 1,
+      "run_id": "20261111T192524-84aad9b",
+      "meets": false,
+      "meets_strict": false,
+      "meets_relaxed": false,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.14852814820000002,
+      "tpot_p95_s": 0.10363734413085715,
+      "success_rate": 1.0
+    },
+    {
+      "rate_rps": 6.25,
+      "users": 62.5,
+      "phase": "recheck",
+      "repeat": 2,
+      "run_id": "20261111T192741-84aad9b",
+      "meets": false,
+      "meets_strict": false,
+      "meets_relaxed": false,
+      "send_lag_valid": true,
+      "early_stopped": false,
+      "ttft_p95_s": 0.15672461540000002,
+      "tpot_p95_s": 0.10224445985514824,
+      "success_rate": 1.0
+    }
+  ],
+  "note": null,
+  "recheck": {
+    "initial_bracket_rps": [
+      5.625,
+      6.25
+    ],
+    "outcome": "bracket held"
+  },
+  "shared_runs_with": "sweep.json"
+}

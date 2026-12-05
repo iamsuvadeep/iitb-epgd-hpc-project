@@ -1,0 +1,24 @@
+# P5-AC2: real SPEC 7.3 capacity sweep of vLLM FP16, prefix caching ON at the STRICT tier. n = 225 per probe (warm-up 23, 202 measured),
+# 1 run per probe and 3 at the two bracketing points. start_rps 2 from the pre-run prediction in
+# docs/notes/P5-engine-quant.md section 3 (a prediction); a start above the capacity is handled (the search halves).
+exp_id: p5-fp16pc-sweep-strict
+phase: 5
+series: p5-vllm-fp16pc
+description: vLLM FP16, prefix caching ON, Llama-3.2-3B FP16 on 1x T4, strict-tier capacity sweep (P5-AC2).
+backend: configs/backends/vllm_t4_fp16_pc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r2-n225-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 2
+  n_requests: 225
+  seed: 1
+  tier: strict

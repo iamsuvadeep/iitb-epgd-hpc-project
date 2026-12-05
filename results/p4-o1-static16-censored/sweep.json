@@ -1,0 +1,54 @@
+{
+  "exp_id": "p4-o1-static16-censored",
+  "config_path": "configs/experiments/p4/p4-o1-static16-censored.yaml",
+  "started_utc": "2026-11-10T13:05:32.652662+00:00",
+  "finished_utc": "2026-11-10T14:26:13.664810+00:00",
+  "trace_id": "text-r0.05-n70-s1-ec374b59",
+  "tier": "strict",
+  "slo": "text",
+  "method": "censored strict test (SPEC 7.3 v1.4)",
+  "rate_rps": 0.05,
+  "users": 0.5,
+  "runs": [
+    {
+      "run_id": "20261110T130535-afff406",
+      "ttft_p95_s": 2.2091834725,
+      "tpot_p95_s": 0.0416261273082794,
+      "success_rate": 1.0,
+      "n_measured": 50,
+      "early_stopped": false
+    },
+    {
+      "run_id": "20261110T133228-afff406",
+      "ttft_p95_s": 2.2196914977,
+      "tpot_p95_s": 0.041809354922141766,
+      "success_rate": 1.0,
+      "n_measured": 50,
+      "early_stopped": false
+    },
+    {
+      "run_id": "20261110T135921-afff406",
+      "ttft_p95_s": 2.22152011955,
+      "tpot_p95_s": 0.04244097313560393,
+      "success_rate": 1.0,
+      "n_measured": 50,
+      "early_stopped": false
+    }
+  ],
+  "run_ids": [
+    "20261110T130535-afff406",
+    "20261110T133228-afff406",
+    "20261110T135921-afff406"
+  ],
+  "median_ttft_p95_s": 2.2196914977,
+  "median_tpot_p95_s": 0.041809354922141766,
+  "median_success_rate": 1.0,
+  "meets": false,
+  "censored": true,
+  "capacity_rps": null,
+  "capacity_users": null,
+  "upper_bound_rps": 0.05,
+  "upper_bound_users": 0.5,
+  "label": "< 0.05 req/s (< 0.5 users), censored",
+  "reason": "median P95 TTFT exceeds the strict bound"
+}

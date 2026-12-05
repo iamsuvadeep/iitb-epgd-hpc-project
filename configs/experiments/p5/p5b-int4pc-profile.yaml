@@ -1,0 +1,20 @@
+# P5-AC4: profiler window (2 s, 15 s after the first request) of vLLM INT4-AWQ, prefix cache ON under 8 req/s offered load. Evidence only, never a latency point.
+exp_id: p5b-int4pc-profile
+phase: 5
+description: vLLM INT4-AWQ, prefix cache ON under load with a 2 s torch.profiler window (P5-AC4). Not a latency point.
+backend: configs/backends/vllm_t4_int4_pc.yaml
+model: configs/models/llm_s_int4.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r8-n225-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  workers: 2
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  start_s: 15
+  duration_s: 2

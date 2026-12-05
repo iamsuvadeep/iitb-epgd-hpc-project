@@ -1,0 +1,8 @@
+# ASR (SPEC 4.4): Whisper large-v3-turbo, FP16 on the T4 (no bf16 on sm75), language en, task transcribe, greedy. 809 M parameters
+# (32-layer encoder as large-v3, 4-layer decoder); 128 mel bins, fixed 30 s input window. Revision pinned (the same commit the WER
+# normaliser is read from, eval/quality.py).
+id: openai/whisper-large-v3-turbo
+revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+role: asr
+dtype: float16
+notes: P6 speech front-end

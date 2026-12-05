@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "run_id": "20261114T174226-697a6b7",
+  "exp_id": "p7d-allreduce",
+  "repeat": 0,
+  "git_commit": "697a6b7",
+  "git_dirty": false,
+  "git_dirty_paths": [],
+  "config_path": "llmserve allreduce (CLI arguments)",
+  "config": {
+    "exp_id": "p7d-allreduce",
+    "phase": 7,
+    "kind": "allreduce",
+    "backend": "nccl",
+    "world": 2,
+    "sizes": [
+      8192,
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288,
+      1048576,
+      2097152,
+      4194304,
+      8388608,
+      16777216,
+      33554432,
+      67108864
+    ],
+    "iters": 20,
+    "repeats": 3,
+    "telemetry": {
+      "enabled": true,
+      "hz": 10.0
+    },
+    "command": "llmserve allreduce"
+  },
+  "platform": "kaggle",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_count": 2,
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "memory_gb": 31.35,
+    "gpu_uuids": [
+      "GPU-2545544d-f84d-5fe2-c8fd-eb82843b2a20",
+      "GPU-0ed66512-9ef0-1807-feaa-b938f0e309d7"
+    ],
+    "backend_gpu": {
+      "index": 0,
+      "uuid": "GPU-2545544d-f84d-5fe2-c8fd-eb82843b2a20"
+    },
+    "backend_gpus": [
+      {
+        "index": 0,
+        "uuid": "GPU-2545544d-f84d-5fe2-c8fd-eb82843b2a20"
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-0ed66512-9ef0-1807-feaa-b938f0e309d7"
+      }
+    ],
+    "torch_cuda": "12.1"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.162.2",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "aiohttp": "3.14.5",
+    "numpy": "2.2.6",
+    "sacrebleu": "2.6.0",
+    "jiwer": "4.0.0",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.615.71",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "none",
+      "revision": null,
+      "role": "microbenchmark (no model)"
+    }
+  ],
+  "trace_id": "none (microbenchmark)",
+  "seed": 0,
+  "start_utc": "2026-11-14T17:42:26Z",
+  "end_utc": "2026-11-14T17:42:34Z",
+  "backend_state": {
+    "method": "restart",
+    "detail": "fresh `llmserve allreduce` processes; no serving backend"
+  },
+  "notes": "3 timed blocks of 20 all-reduces per size (SPEC 7.1)"
+}

@@ -1,0 +1,23 @@
+# P6-AC4 / H7 (batch p6b): profiler windows (2 s, 30 s after the first request) in BOTH GPU processes (vLLM via its profiler endpoints,
+# the ASR server in-process) under 3 req/s speech load: which process's kernels fill the T4's time. Evidence only, never a latency point.
+exp_id: p6b-speech-profile
+phase: 6
+description: Speech mode under 3 req/s with torch.profiler windows in vLLM and the ASR server (H7). Not a latency point.
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r3-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+profile:
+  start_s: 30
+  duration_s: 2
+speech:
+  asr: configs/backends/asr_whisper_t4.yaml
+  gateway_port: 8150

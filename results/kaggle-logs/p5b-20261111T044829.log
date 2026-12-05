@@ -1,0 +1,1111 @@
+== date
+2026-11-11T04:48:29Z
+== git
+ea2dccdff2987844ba79b30040188c3760160544
+?? results/kaggle-logs/p5b-20261111T044829.log
+?? results/kaggle-logs/p5b-env.txt
+== nvidia-smi
+Wed Nov 11 04:48:29 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   38C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   40C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-6326f303-8c99-1b21-82b0-522f09797a84)
+GPU 1: Tesla T4 (UUID: GPU-69c31dbf-4652-aa63-1798-8d177ee8bf36)
+== kaggle system python
+Python 3.13.16
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== vLLM venv (uv): requirements/vllm.txt
+== vLLM venv freeze (full)
+Using Python 3.11.18 environment at: .venv-vllm
+agent-detector==2.0.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+airportsdata==20260905
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+astor==0.8.1
+attrs==26.1.0
+blake3==1.0.11
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+cloudpickle==3.1.2
+compressed-tensors==0.9.1
+cupy-cuda12x==13.6.0
+depyf==0.18.0
+detect-installer==0.2.1
+dill==0.4.1
+diskcache==5.6.3
+dnspython==2.9.2
+einops==0.8.2
+email-validator==2.3.0
+fastapi==0.162.4
+fastapi-cli==0.0.32
+fastapi-cloud-cli==0.27.1
+fastar==0.12.0
+fastrlock==0.8.4
+filelock==4.2.10
+frozenlist==1.8.0
+fsspec==2026.9.0
+gguf==0.10.0
+googleapis-common-protos==1.76.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.16.0
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.16.0
+huggingface-hub==0.36.2
+idna==3.20
+importlib-metadata==10.2.0
+iniconfig==2.3.1
+interegular==0.3.3
+jinja2==3.1.6
+jiter==0.19.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.2.2
+lazy-importer==0.1.0
+llvmlite==0.43.0
+lm-format-enforcer==0.10.12
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mistral-common==1.13.1
+mpmath==1.3.0
+msgpack==1.2.4
+msgspec==0.22.0
+multidict==7.2.1
+nest-asyncio==1.6.0
+networkx==3.6.1
+numba==0.60.0
+numpy==1.26.4
+nvidia-cublas-cu12==12.4.5.8
+nvidia-cuda-cupti-cu12==12.4.127
+nvidia-cuda-nvrtc-cu12==12.4.127
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.2.1.3
+nvidia-curand-cu12==10.3.5.147
+nvidia-cusolver-cu12==11.6.1.9
+nvidia-cusparse-cu12==12.3.1.170
+nvidia-nccl-cu12==2.21.5
+nvidia-nvjitlink-cu12==12.4.127
+nvidia-nvtx-cu12==12.4.127
+openai==3.49.0
+opencv-python-headless==4.11.0.86
+opentelemetry-api==1.45.2
+opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+outlines==0.1.11
+outlines-core==0.1.26
+packaging==26.3
+partial-json-parser==0.2.1.1.post7
+pillow==13.0.0
+pluggy==1.7.0
+prometheus-client==0.26.0
+prometheus-fastapi-instrumentator==8.1.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+py-cpuinfo==9.0.0
+pybind11==3.1.0
+pycountry==26.2.16
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-extra-types==2.11.1
+pydantic-settings==2.16.2
+pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pyyaml==6.0.3
+pyzmq==27.3.0
+ray==2.40.0
+referencing==0.37.0
+regex==2026.11.9
+requests==2.34.2
+rich==15.0.0
+rich-toolkit==0.20.6
+rignore==0.8.1
+rpds-py==2026.9.1
+safetensors==0.8.0
+sentencepiece==0.2.3
+sentry-sdk==2.74.0
+setuptools==84.2.1
+shellingham==1.5.4
+sniffio==1.3.1
+starlette==1.10.0
+sympy==1.13.1
+tiktoken==0.14.0
+tokenizers==0.21.4
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+tqdm==4.70.1
+transformers==4.49.0
+triton==3.1.0
+truststore==0.10.5
+typer==0.29.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+uvicorn==0.54.0
+uvloop==0.23.0
+vllm==0.7.3
+watchfiles==1.3.0
+websockets==17.4
+xformers==0.0.28.post3
+xgrammar==0.1.11
+yarl==1.25.1
+zipp==4.1.2
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 24.14it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  2.62s/it]Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  2.62s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 26 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 05:00:13 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+390 passed, 6 skipped, 7 deselected, 41 warnings in 228.61s (0:03:48)
+==== 05:04:04 !python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  9.02it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00,  9.38it/s]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.02s/it]
+weights casperhansen/llama-3.2-3b-instruct-awq@272b3bde867b606760447deb9a4d2719fbdfd3ae in 6 s -> /root/.cache/huggingface/hub/models--casperhansen--llama-3.2-3b-instruct-awq/snapshots/272b3bde867b606760447deb9a4d2719fbdfd3ae
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2352.55it/s]
+tokenizer meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 05:04:10 roofs --exp-id p5b-roofs --phase 5
+roofs on Tesla T4: copy 234.1 GB/s, read 269.6 GB/s, FP16 matmul 41.33 TFLOP/s (n=2048) -> results/p5b-roofs/20261111T050411-ea2dccd
+==== 05:04:23 run --config configs/experiments/p5/p5b-int4pc-bringup.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1858.35it/s]
+[p5b-int4pc-bringup rep 0] 20261111T050427-ea2dccd: trace text-r1-n120-s2-ec374b59 (120 requests @ 1 req/s)
+  server pid 1038 healthy after 70.6 s
+  done: ok 100/100 measured, P95 TTFT 0.09005897944999999, P95 TPOT 0.021067884231428573, send-lag P99 1.22 ms, SLO PASS, relaxed PASS
+[p5b-int4pc-bringup rep 1] 20261111T050743-ea2dccd: trace text-r1-n120-s2-ec374b59 (120 requests @ 1 req/s)
+  server pid 1166 healthy after 58.3 s
+  done: ok 100/100 measured, P95 TTFT 0.0886210551, P95 TPOT 0.021751043161349206, send-lag P99 1.26 ms, SLO PASS, relaxed PASS
+[p5b-int4pc-bringup rep 2] 20261111T051046-ea2dccd: trace text-r1-n120-s2-ec374b59 (120 requests @ 1 req/s)
+  server pid 1274 healthy after 57.8 s
+  done: ok 100/100 measured, P95 TTFT 0.09064083094999999, P95 TPOT 0.021717742003015874, send-lag P99 1.20 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p5b-int4pc-bringup/20261111T050427-ea2dccd
+  results/p5b-int4pc-bringup/20261111T050743-ea2dccd
+  results/p5b-int4pc-bringup/20261111T051046-ea2dccd
+==== 05:13:50 run --config configs/experiments/p5/p5b-fp16pc-svc.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1777.25it/s]
+[p5b-fp16pc-svc rep 0] 20261111T051354-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1395 healthy after 74.7 s
+  done: ok 265/265 measured, P95 TTFT 0.072000542, P95 TPOT 0.029333444169696972, send-lag P99 0.02 ms, SLO PASS, relaxed PASS
+[p5b-fp16pc-svc rep 1] 20261111T052500-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1505 healthy after 62.2 s
+  done: ok 265/265 measured, P95 TTFT 0.0715299614, P95 TPOT 0.029352627375757574, send-lag P99 0.01 ms, SLO PASS, relaxed PASS
+[p5b-fp16pc-svc rep 2] 20261111T053553-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1614 healthy after 58.5 s
+  done: ok 265/265 measured, P95 TTFT 0.071091628, P95 TPOT 0.029310907725714288, send-lag P99 0.02 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p5b-fp16pc-svc/20261111T051354-ea2dccd
+  results/p5b-fp16pc-svc/20261111T052500-ea2dccd
+  results/p5b-fp16pc-svc/20261111T053553-ea2dccd
+==== 05:46:43 run --config configs/experiments/p5/p5b-int4pc-svc.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1867.73it/s]
+[p5b-int4pc-svc rep 0] 20261111T054647-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1736 healthy after 57.3 s
+  done: ok 265/265 measured, P95 TTFT 0.0763325946, P95 TPOT 0.017761074889542167, send-lag P99 0.02 ms, SLO PASS, relaxed PASS
+[p5b-int4pc-svc rep 1] 20261111T055340-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1845 healthy after 57.3 s
+  done: ok 265/265 measured, P95 TTFT 0.07631480819999999, P95 TPOT 0.01774063316991453, send-lag P99 0.01 ms, SLO PASS, relaxed PASS
+[p5b-int4pc-svc rep 2] 20261111T060033-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 1953 healthy after 57.5 s
+  done: ok 265/265 measured, P95 TTFT 0.07598085780000001, P95 TPOT 0.01778409232051613, send-lag P99 0.02 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p5b-int4pc-svc/20261111T054647-ea2dccd
+  results/p5b-int4pc-svc/20261111T055340-ea2dccd
+  results/p5b-int4pc-svc/20261111T060033-ea2dccd
+==== 06:07:27 run --config configs/experiments/p5/p5b-fp16-sat.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1920.47it/s]
+[p5b-fp16-sat rep 0] 20261111T060731-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2074 healthy after 57.9 s
+  done: ok 238/238 measured, P95 TTFT 10.4131058777, P95 TPOT 0.40080723002532165, send-lag P99 1.22 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16-sat rep 1] 20261111T060911-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2191 healthy after 57.7 s
+  done: ok 238/238 measured, P95 TTFT 11.045337307199999, P95 TPOT 0.41490788409890805, send-lag P99 1.20 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16-sat rep 2] 20261111T061053-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2306 healthy after 57.7 s
+  done: ok 238/238 measured, P95 TTFT 10.716092929, P95 TPOT 0.4070386442666969, send-lag P99 1.25 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5b-fp16-sat/20261111T060731-ea2dccd
+  results/p5b-fp16-sat/20261111T060911-ea2dccd
+  results/p5b-fp16-sat/20261111T061053-ea2dccd
+==== 06:12:34 run --config configs/experiments/p5/p5b-fp16pc-sat.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1888.19it/s]
+[p5b-fp16pc-sat rep 0] 20261111T061238-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2434 healthy after 57.9 s
+  done: ok 238/238 measured, P95 TTFT 0.18037402589999993, P95 TPOT 0.17331021977993466, send-lag P99 1.69 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16pc-sat rep 1] 20261111T061409-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2553 healthy after 57.7 s
+  done: ok 238/238 measured, P95 TTFT 0.1809649752, P95 TPOT 0.16933658733953616, send-lag P99 3.66 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16pc-sat rep 2] 20261111T061540-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2670 healthy after 57.6 s
+  done: ok 238/238 measured, P95 TTFT 0.19134485609999993, P95 TPOT 0.17190682066153845, send-lag P99 4.17 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5b-fp16pc-sat/20261111T061238-ea2dccd
+  results/p5b-fp16pc-sat/20261111T061409-ea2dccd
+  results/p5b-fp16pc-sat/20261111T061540-ea2dccd
+==== 06:17:11 run --config configs/experiments/p5/p5b-int4pc-sat.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1936.43it/s]
+[p5b-int4pc-sat rep 0] 20261111T061715-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2800 healthy after 57.3 s
+  done: ok 238/238 measured, P95 TTFT 0.44845072929999974, P95 TPOT 0.41328093548560607, send-lag P99 1.24 ms, SLO FAIL, relaxed FAIL
+[p5b-int4pc-sat rep 1] 20261111T061855-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 2918 healthy after 57.4 s
+  done: ok 238/238 measured, P95 TTFT 0.46341423954999983, P95 TPOT 0.4031837475335326, send-lag P99 1.41 ms, SLO FAIL, relaxed FAIL
+[p5b-int4pc-sat rep 2] 20261111T062035-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 3034 healthy after 57.6 s
+  done: ok 238/238 measured, P95 TTFT 0.4413761851499998, P95 TPOT 0.41241819847588385, send-lag P99 1.32 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5b-int4pc-sat/20261111T061715-ea2dccd
+  results/p5b-int4pc-sat/20261111T061855-ea2dccd
+  results/p5b-int4pc-sat/20261111T062035-ea2dccd
+==== 06:22:16 run --config configs/experiments/p5/p5b-fp16pc-chk-sat.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2123.34it/s]
+[p5b-fp16pc-chk-sat rep 0] 20261111T062220-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 3163 healthy after 58.0 s
+  done: ok 238/238 measured, P95 TTFT 0.22442961074999998, P95 TPOT 0.08432320319007937, send-lag P99 2.13 ms, SLO PASS, relaxed PASS
+[p5b-fp16pc-chk-sat rep 1] 20261111T062349-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 3282 healthy after 58.0 s
+  done: ok 238/238 measured, P95 TTFT 0.23368492189999998, P95 TPOT 0.08794221114027778, send-lag P99 2.28 ms, SLO PASS, relaxed PASS
+[p5b-fp16pc-chk-sat rep 2] 20261111T062518-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 3399 healthy after 58.0 s
+  done: ok 238/238 measured, P95 TTFT 0.2315836827999999, P95 TPOT 0.08584743699920636, send-lag P99 1.84 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p5b-fp16pc-chk-sat/20261111T062220-ea2dccd
+  results/p5b-fp16pc-chk-sat/20261111T062349-ea2dccd
+  results/p5b-fp16pc-chk-sat/20261111T062518-ea2dccd
+==== 06:26:48 sweep --config configs/experiments/p5/p5b-fp16-sweep-strict.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1986.88it/s]
+[p5b-fp16-sweep-strict rep 0] 20261111T062652-ea2dccd: trace text-r2-n225-s1-ec374b59 (225 requests @ 2 req/s)
+  server pid 3529 healthy after 58.3 s
+  done: ok 202/202 measured, P95 TTFT 0.19521851784999986, P95 TPOT 0.04543927772136752, send-lag P99 1.23 ms, SLO PASS, relaxed PASS
+  [start] rate 2 req/s (20 users): PASS
+[p5b-fp16-sweep-strict rep 0] 20261111T062955-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 3645 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.2662214254, P95 TPOT 0.07111782802122507, send-lag P99 1.43 ms, SLO PASS, relaxed PASS
+  [double] rate 4 req/s (40 users): PASS
+[p5b-fp16-sweep-strict rep 0] 20261111T063202-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 3760 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.3848263297999999, P95 TPOT 0.19992427911856728, send-lag P99 1.60 ms, SLO FAIL, relaxed FAIL
+  [double] rate 8 req/s (80 users): FAIL
+[p5b-fp16-sweep-strict rep 0] 20261111T063343-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 3875 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.3358842412, P95 TPOT 0.11716008952007574, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 6 req/s (60 users): FAIL
+[p5b-fp16-sweep-strict rep 0] 20261111T063532-ea2dccd: trace text-r5-n225-s1-ec374b59 (225 requests @ 5 req/s)
+  server pid 3990 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.29587168714999995, P95 TPOT 0.08749595539857576, send-lag P99 1.26 ms, SLO PASS, relaxed PASS
+  [bisect] rate 5 req/s (50 users): PASS
+[p5b-fp16-sweep-strict rep 1] 20261111T063727-ea2dccd: trace text-r5-n225-s1-ec374b59 (225 requests @ 5 req/s)
+  server pid 4105 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.30455005204999996, P95 TPOT 0.0876106411471515, send-lag P99 1.40 ms, SLO PASS, relaxed PASS
+  [confirm] rate 5 req/s (50 users): PASS
+[p5b-fp16-sweep-strict rep 2] 20261111T063923-ea2dccd: trace text-r5-n225-s1-ec374b59 (225 requests @ 5 req/s)
+  server pid 4220 healthy after 57.4 s
+  done: ok 202/202 measured, P95 TTFT 0.30374963309999997, P95 TPOT 0.08789384892960606, send-lag P99 1.36 ms, SLO PASS, relaxed PASS
+  [confirm] rate 5 req/s (50 users): PASS
+[p5b-fp16-sweep-strict rep 1] 20261111T064118-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 4335 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.3360696007999999, P95 TPOT 0.11089222191253968, send-lag P99 1.48 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 6 req/s (60 users): FAIL
+[p5b-fp16-sweep-strict rep 2] 20261111T064307-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 4450 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.34293609189999996, P95 TPOT 0.11599892768212365, send-lag P99 1.92 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 6 req/s (60 users): FAIL
+capacity (strict): 5.0 req/s = 50.0 users, bracket [5.0, 6.0] req/s
+sweep -> results/p5b-fp16-sweep-strict/sweep.json
+==== 06:44:56 sweep --config configs/experiments/p5/p5b-fp16pc-sweep-strict.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1860.83it/s]
+[p5b-fp16pc-sweep-strict rep 0] 20261111T064500-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 4578 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.0921839609, P95 TPOT 0.0499932682847619, send-lag P99 1.29 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-fp16pc-sweep-strict rep 0] 20261111T064706-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 4697 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.11178869844999999, P95 TPOT 0.07043583822224801, send-lag P99 1.22 ms, SLO PASS, relaxed PASS
+  [double] rate 8 req/s (80 users): PASS
+[p5b-fp16pc-sweep-strict rep 0] 20261111T064844-ea2dccd: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 4814 healthy after 58.2 s
+  done: ok 202/202 measured, P95 TTFT 0.2068191095, P95 TPOT 0.15703704257804876, send-lag P99 1.27 ms, SLO FAIL, relaxed FAIL
+  [double] rate 16 req/s (160 users): FAIL
+[p5b-fp16pc-sweep-strict rep 0] 20261111T065013-ea2dccd: trace text-r12-n225-s1-ec374b59 (225 requests @ 12 req/s)
+  server pid 4931 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.13420836869999997, P95 TPOT 0.1116512524135957, send-lag P99 2.41 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 12 req/s (120 users): FAIL
+[p5b-fp16pc-sweep-strict rep 0] 20261111T065143-ea2dccd: trace text-r10-n225-s1-ec374b59 (225 requests @ 10 req/s)
+  server pid 5048 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.1208142647, P95 TPOT 0.08831591111499999, send-lag P99 1.31 ms, SLO PASS, relaxed PASS
+  [bisect] rate 10 req/s (100 users): PASS
+[p5b-fp16pc-sweep-strict rep 1] 20261111T065317-ea2dccd: trace text-r10-n225-s1-ec374b59 (225 requests @ 10 req/s)
+  server pid 5165 healthy after 58.0 s
+  done: ok 202/202 measured, P95 TTFT 0.11622086729999999, P95 TPOT 0.08599090280622222, send-lag P99 1.65 ms, SLO PASS, relaxed PASS
+  [confirm] rate 10 req/s (100 users): PASS
+[p5b-fp16pc-sweep-strict rep 2] 20261111T065450-ea2dccd: trace text-r10-n225-s1-ec374b59 (225 requests @ 10 req/s)
+  server pid 5282 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.12101840539999997, P95 TPOT 0.0874092779384375, send-lag P99 1.32 ms, SLO PASS, relaxed PASS
+  [confirm] rate 10 req/s (100 users): PASS
+[p5b-fp16pc-sweep-strict rep 1] 20261111T065624-ea2dccd: trace text-r12-n225-s1-ec374b59 (225 requests @ 12 req/s)
+  server pid 5399 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.13443983214999997, P95 TPOT 0.1117115213244186, send-lag P99 1.79 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 12 req/s (120 users): FAIL
+[p5b-fp16pc-sweep-strict rep 2] 20261111T065755-ea2dccd: trace text-r12-n225-s1-ec374b59 (225 requests @ 12 req/s)
+  server pid 5516 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.13824028614999997, P95 TPOT 0.10894938391908678, send-lag P99 2.07 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 12 req/s (120 users): FAIL
+capacity (strict): 10.0 req/s = 100.0 users, bracket [10.0, 12.0] req/s
+sweep -> results/p5b-fp16pc-sweep-strict/sweep.json
+==== 06:59:26 sweep --config configs/experiments/p5/p5b-int4pc-sweep-strict.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1981.25it/s]
+[p5b-int4pc-sweep-strict rep 0] 20261111T065930-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 5646 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.13254803485, P95 TPOT 0.03361335780792683, send-lag P99 1.23 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-int4pc-sweep-strict rep 0] 20261111T070135-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 5764 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.21971735369999995, P95 TPOT 0.14180817610803165, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [double] rate 8 req/s (80 users): FAIL
+[p5b-int4pc-sweep-strict rep 0] 20261111T070316-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 5880 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.1742010107, P95 TPOT 0.06972094944821428, send-lag P99 1.17 ms, SLO PASS, relaxed PASS
+  [bisect] rate 6 req/s (60 users): PASS
+[p5b-int4pc-sweep-strict rep 0] 20261111T070503-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 5996 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.17353667194999997, P95 TPOT 0.08649082565383753, send-lag P99 1.31 ms, SLO PASS, relaxed PASS
+  [bisect] rate 7 req/s (70 users): PASS
+[p5b-int4pc-sweep-strict rep 1] 20261111T070646-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 6112 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.18882072139999997, P95 TPOT 0.09226642577592704, send-lag P99 2.00 ms, SLO PASS, relaxed PASS
+  [confirm] rate 7 req/s (70 users): PASS
+[p5b-int4pc-sweep-strict rep 2] 20261111T070830-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 6228 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.1837811314, P95 TPOT 0.08840485470242655, send-lag P99 1.20 ms, SLO PASS, relaxed PASS
+  [confirm] rate 7 req/s (70 users): PASS
+[p5b-int4pc-sweep-strict rep 1] 20261111T071013-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 6344 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.2149223061999999, P95 TPOT 0.15232652516347595, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 8 req/s (80 users): FAIL
+[p5b-int4pc-sweep-strict rep 2] 20261111T071154-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 6460 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.21513880924999992, P95 TPOT 0.14609412596860258, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 8 req/s (80 users): FAIL
+capacity (strict): 7.0 req/s = 70.0 users, bracket [7.0, 8.0] req/s
+sweep -> results/p5b-int4pc-sweep-strict/sweep.json
+==== 07:13:35 sweep --config configs/experiments/p5/p5b-fp16pc-chk-sweep-strict.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2085.34it/s]
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T071339-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 6589 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.10426410435, P95 TPOT 0.03876398485854679, send-lag P99 1.87 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T071545-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 6708 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.1347101387, P95 TPOT 0.049395228402424246, send-lag P99 1.92 ms, SLO PASS, relaxed PASS
+  [double] rate 8 req/s (80 users): PASS
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T071723-ea2dccd: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 6825 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.22434089849999997, P95 TPOT 0.08223479190349152, send-lag P99 2.03 ms, SLO PASS, relaxed PASS
+  [double] rate 16 req/s (160 users): PASS
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T071848-ea2dccd: trace text-r32-n225-s1-ec374b59 (225 requests @ 32 req/s)
+  server pid 6942 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.9826291941499999, P95 TPOT 0.1581457142928307, send-lag P99 1.46 ms, SLO FAIL, relaxed FAIL
+  [double] rate 32 req/s (320 users): FAIL
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T072011-ea2dccd: trace text-r24-n225-s1-ec374b59 (225 requests @ 24 req/s)
+  server pid 7059 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.55046099085, P95 TPOT 0.137303214984375, send-lag P99 1.32 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 24 req/s (240 users): FAIL
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T072134-ea2dccd: trace text-r20-n225-s1-ec374b59 (225 requests @ 20 req/s)
+  server pid 7176 healthy after 57.4 s
+  done: ok 202/202 measured, P95 TTFT 0.37443477385, P95 TPOT 0.116358994185884, send-lag P99 1.74 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 20 req/s (200 users): FAIL
+[p5b-fp16pc-chk-sweep-strict rep 0] 20261111T072259-ea2dccd: trace text-r18-n225-s1-ec374b59 (225 requests @ 18 req/s)
+  server pid 7293 healthy after 56.9 s
+  done: ok 202/202 measured, P95 TTFT 0.27459059119999996, P95 TPOT 0.09687433850413713, send-lag P99 1.39 ms, SLO PASS, relaxed PASS
+  [bisect] rate 18 req/s (180 users): PASS
+[p5b-fp16pc-chk-sweep-strict rep 1] 20261111T072423-ea2dccd: trace text-r18-n225-s1-ec374b59 (225 requests @ 18 req/s)
+  server pid 7410 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.26865533724999996, P95 TPOT 0.0981752394406535, send-lag P99 2.53 ms, SLO PASS, relaxed PASS
+  [confirm] rate 18 req/s (180 users): PASS
+[p5b-fp16pc-chk-sweep-strict rep 2] 20261111T072547-ea2dccd: trace text-r18-n225-s1-ec374b59 (225 requests @ 18 req/s)
+  server pid 7527 healthy after 57.4 s
+  done: ok 202/202 measured, P95 TTFT 0.2804993104, P95 TPOT 0.09927942973145897, send-lag P99 2.39 ms, SLO PASS, relaxed PASS
+  [confirm] rate 18 req/s (180 users): PASS
+[p5b-fp16pc-chk-sweep-strict rep 1] 20261111T072712-ea2dccd: trace text-r20-n225-s1-ec374b59 (225 requests @ 20 req/s)
+  server pid 7644 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.35840438264999996, P95 TPOT 0.11209836400008012, send-lag P99 2.56 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 20 req/s (200 users): FAIL
+[p5b-fp16pc-chk-sweep-strict rep 2] 20261111T072836-ea2dccd: trace text-r20-n225-s1-ec374b59 (225 requests @ 20 req/s)
+  server pid 7761 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.36177160329999974, P95 TPOT 0.11351314295671297, send-lag P99 2.01 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 20 req/s (200 users): FAIL
+capacity (strict): 18.0 req/s = 180.0 users, bracket [18.0, 20.0] req/s
+sweep -> results/p5b-fp16pc-chk-sweep-strict/sweep.json
+==== 07:30:01 sweep --config configs/experiments/p5/p5b-fp16-sweep-relaxed.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2050.00it/s]
+[p5b-fp16-sweep-relaxed rep 0] 20261111T073005-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 7890 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.2580608981, P95 TPOT 0.07181749418875, send-lag P99 2.44 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-fp16-sweep-relaxed rep 0] 20261111T073211-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 8007 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.38543728694999985, P95 TPOT 0.20042390092087392, send-lag P99 1.30 ms, SLO FAIL, relaxed FAIL
+  [double] rate 8 req/s (80 users): FAIL
+[p5b-fp16-sweep-relaxed rep 0] 20261111T073352-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 8122 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.33809551865, P95 TPOT 0.11793650146055107, send-lag P99 1.76 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 6 req/s (60 users): FAIL
+[p5b-fp16-sweep-relaxed rep 0] 20261111T073541-ea2dccd: trace text-r5-n225-s1-ec374b59 (225 requests @ 5 req/s)
+  server pid 8237 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.3112078393999999, P95 TPOT 0.08681609804992783, send-lag P99 1.45 ms, SLO PASS, relaxed PASS
+  [bisect] rate 5 req/s (50 users): PASS
+[p5b-fp16-sweep-relaxed rep 1] 20261111T073736-ea2dccd: trace text-r5-n225-s1-ec374b59 (225 requests @ 5 req/s)
+  server pid 8352 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.29792617869999993, P95 TPOT 0.08713713503369698, send-lag P99 1.22 ms, SLO PASS, relaxed PASS
+  [confirm] rate 5 req/s (50 users): PASS
+[p5b-fp16-sweep-relaxed rep 2] 20261111T073932-ea2dccd: trace text-r5-n225-s1-ec374b59 (225 requests @ 5 req/s)
+  server pid 8467 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.3094721528, P95 TPOT 0.08696895048532902, send-lag P99 1.47 ms, SLO PASS, relaxed PASS
+  [confirm] rate 5 req/s (50 users): PASS
+[p5b-fp16-sweep-relaxed rep 1] 20261111T074127-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 8582 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.32884830779999985, P95 TPOT 0.11151842391436506, send-lag P99 1.40 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 6 req/s (60 users): FAIL
+[p5b-fp16-sweep-relaxed rep 2] 20261111T074316-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 8697 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.33809142254999996, P95 TPOT 0.1151126857923387, send-lag P99 1.20 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 6 req/s (60 users): FAIL
+capacity (relaxed): 5.0 req/s = 50.0 users, bracket [5.0, 6.0] req/s
+sweep -> results/p5b-fp16-sweep-relaxed/sweep.json
+==== 07:45:05 sweep --config configs/experiments/p5/p5b-fp16pc-sweep-relaxed.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1970.39it/s]
+[p5b-fp16pc-sweep-relaxed rep 0] 20261111T074508-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 8825 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.09470744149999999, P95 TPOT 0.05002930368325864, send-lag P99 1.19 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-fp16pc-sweep-relaxed rep 0] 20261111T074714-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 8944 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.1085039148, P95 TPOT 0.07155180709607842, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [double] rate 8 req/s (80 users): PASS
+[p5b-fp16pc-sweep-relaxed rep 0] 20261111T074853-ea2dccd: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 9061 healthy after 57.1 s
+  done: ok 202/202 measured, P95 TTFT 0.17330228609999995, P95 TPOT 0.15445088962030115, send-lag P99 1.34 ms, SLO FAIL, relaxed FAIL
+  [double] rate 16 req/s (160 users): FAIL
+[p5b-fp16pc-sweep-relaxed rep 0] 20261111T075020-ea2dccd: trace text-r12-n225-s1-ec374b59 (225 requests @ 12 req/s)
+  server pid 9178 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.13577691674999998, P95 TPOT 0.11034676925238471, send-lag P99 1.20 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 12 req/s (120 users): FAIL
+[p5b-fp16pc-sweep-relaxed rep 0] 20261111T075151-ea2dccd: trace text-r10-n225-s1-ec374b59 (225 requests @ 10 req/s)
+  server pid 9295 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.1202410102, P95 TPOT 0.08462970104377827, send-lag P99 2.08 ms, SLO PASS, relaxed PASS
+  [bisect] rate 10 req/s (100 users): PASS
+[p5b-fp16pc-sweep-relaxed rep 1] 20261111T075324-ea2dccd: trace text-r10-n225-s1-ec374b59 (225 requests @ 10 req/s)
+  server pid 9412 healthy after 58.1 s
+  done: ok 202/202 measured, P95 TTFT 0.12124931214999998, P95 TPOT 0.08599127969288889, send-lag P99 1.50 ms, SLO PASS, relaxed PASS
+  [confirm] rate 10 req/s (100 users): PASS
+[p5b-fp16pc-sweep-relaxed rep 2] 20261111T075458-ea2dccd: trace text-r10-n225-s1-ec374b59 (225 requests @ 10 req/s)
+  server pid 9529 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.12020870319999999, P95 TPOT 0.086050608237, send-lag P99 1.83 ms, SLO PASS, relaxed PASS
+  [confirm] rate 10 req/s (100 users): PASS
+[p5b-fp16pc-sweep-relaxed rep 1] 20261111T075631-ea2dccd: trace text-r12-n225-s1-ec374b59 (225 requests @ 12 req/s)
+  server pid 9646 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.13704033774999996, P95 TPOT 0.11067604728251342, send-lag P99 1.59 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 12 req/s (120 users): FAIL
+[p5b-fp16pc-sweep-relaxed rep 2] 20261111T075802-ea2dccd: trace text-r12-n225-s1-ec374b59 (225 requests @ 12 req/s)
+  server pid 9763 healthy after 59.3 s
+  done: ok 202/202 measured, P95 TTFT 0.133398318, P95 TPOT 0.11211101889542467, send-lag P99 1.63 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 12 req/s (120 users): FAIL
+capacity (relaxed): 10.0 req/s = 100.0 users, bracket [10.0, 12.0] req/s
+sweep -> results/p5b-fp16pc-sweep-relaxed/sweep.json
+==== 07:59:35 sweep --config configs/experiments/p5/p5b-int4pc-sweep-relaxed.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2064.46it/s]
+[p5b-int4pc-sweep-relaxed rep 0] 20261111T075939-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 9893 healthy after 58.0 s
+  done: ok 202/202 measured, P95 TTFT 0.12526692765, P95 TPOT 0.033661095630528284, send-lag P99 1.41 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-int4pc-sweep-relaxed rep 0] 20261111T080144-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 10011 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.21195729219999998, P95 TPOT 0.13749349050951282, send-lag P99 1.24 ms, SLO FAIL, relaxed FAIL
+  [double] rate 8 req/s (80 users): FAIL
+[p5b-int4pc-sweep-relaxed rep 0] 20261111T080325-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 10127 healthy after 57.2 s
+  done: ok 202/202 measured, P95 TTFT 0.16994049314999998, P95 TPOT 0.07117967200967194, send-lag P99 1.19 ms, SLO PASS, relaxed PASS
+  [bisect] rate 6 req/s (60 users): PASS
+[p5b-int4pc-sweep-relaxed rep 0] 20261111T080512-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 10243 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.20505469589999992, P95 TPOT 0.08595940251922221, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [bisect] rate 7 req/s (70 users): PASS
+[p5b-int4pc-sweep-relaxed rep 1] 20261111T080655-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 10359 healthy after 58.0 s
+  done: ok 202/202 measured, P95 TTFT 0.20195960864999996, P95 TPOT 0.09320072254545453, send-lag P99 1.23 ms, SLO PASS, relaxed PASS
+  [confirm] rate 7 req/s (70 users): PASS
+[p5b-int4pc-sweep-relaxed rep 2] 20261111T080838-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 10475 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.18258869454999999, P95 TPOT 0.09306800324785715, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [confirm] rate 7 req/s (70 users): PASS
+[p5b-int4pc-sweep-relaxed rep 1] 20261111T081021-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 10591 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.21019628484999997, P95 TPOT 0.14961643093594665, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 8 req/s (80 users): FAIL
+[p5b-int4pc-sweep-relaxed rep 2] 20261111T081202-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 10707 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.2434876984999999, P95 TPOT 0.14808347950392095, send-lag P99 1.39 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 8 req/s (80 users): FAIL
+capacity (relaxed): 7.0 req/s = 70.0 users, bracket [7.0, 8.0] req/s
+sweep -> results/p5b-int4pc-sweep-relaxed/sweep.json
+==== 08:13:43 sweep --config configs/experiments/p5/p5b-fp16pc-chk-sweep-relaxed.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1874.13it/s]
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T081347-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 10836 healthy after 58.0 s
+  done: ok 202/202 measured, P95 TTFT 0.1061691796, P95 TPOT 0.038797114149431815, send-lag P99 1.17 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T081554-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 10955 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.13173371529999997, P95 TPOT 0.049596389483611114, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [double] rate 8 req/s (80 users): PASS
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T081732-ea2dccd: trace text-r16-n225-s1-ec374b59 (225 requests @ 16 req/s)
+  server pid 11072 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.22967062414999997, P95 TPOT 0.0813050922086259, send-lag P99 3.02 ms, SLO PASS, relaxed PASS
+  [double] rate 16 req/s (160 users): PASS
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T081858-ea2dccd: trace text-r32-n225-s1-ec374b59 (225 requests @ 32 req/s)
+  server pid 11189 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.9302836399499999, P95 TPOT 0.16065185238680707, send-lag P99 1.43 ms, SLO FAIL, relaxed FAIL
+  [double] rate 32 req/s (320 users): FAIL
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T082021-ea2dccd: trace text-r24-n225-s1-ec374b59 (225 requests @ 24 req/s)
+  server pid 11306 healthy after 58.2 s
+  done: ok 202/202 measured, P95 TTFT 0.40145209029999984, P95 TPOT 0.13106796552092262, send-lag P99 1.62 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 24 req/s (240 users): FAIL
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T082145-ea2dccd: trace text-r20-n225-s1-ec374b59 (225 requests @ 20 req/s)
+  server pid 11423 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.33817281039999997, P95 TPOT 0.11176850091479167, send-lag P99 1.65 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 20 req/s (200 users): FAIL
+[p5b-fp16pc-chk-sweep-relaxed rep 0] 20261111T082309-ea2dccd: trace text-r18-n225-s1-ec374b59 (225 requests @ 18 req/s)
+  server pid 11540 healthy after 57.4 s
+  done: ok 202/202 measured, P95 TTFT 0.27136485585, P95 TPOT 0.09610151741607142, send-lag P99 1.58 ms, SLO PASS, relaxed PASS
+  [bisect] rate 18 req/s (180 users): PASS
+[p5b-fp16pc-chk-sweep-relaxed rep 1] 20261111T082434-ea2dccd: trace text-r18-n225-s1-ec374b59 (225 requests @ 18 req/s)
+  server pid 11657 healthy after 57.1 s
+  done: ok 202/202 measured, P95 TTFT 0.25827528124999993, P95 TPOT 0.09580900196124618, send-lag P99 3.16 ms, SLO PASS, relaxed PASS
+  [confirm] rate 18 req/s (180 users): PASS
+[p5b-fp16pc-chk-sweep-relaxed rep 2] 20261111T082558-ea2dccd: trace text-r18-n225-s1-ec374b59 (225 requests @ 18 req/s)
+  server pid 11774 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.2790240042999999, P95 TPOT 0.09824464008446428, send-lag P99 2.01 ms, SLO PASS, relaxed PASS
+  [confirm] rate 18 req/s (180 users): PASS
+[p5b-fp16pc-chk-sweep-relaxed rep 1] 20261111T082723-ea2dccd: trace text-r20-n225-s1-ec374b59 (225 requests @ 20 req/s)
+  server pid 11891 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.32847583374999995, P95 TPOT 0.11378185451775134, send-lag P99 2.14 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 20 req/s (200 users): FAIL
+[p5b-fp16pc-chk-sweep-relaxed rep 2] 20261111T082847-ea2dccd: trace text-r20-n225-s1-ec374b59 (225 requests @ 20 req/s)
+  server pid 12008 healthy after 57.7 s
+  done: ok 202/202 measured, P95 TTFT 0.35876752380000004, P95 TPOT 0.11393768915830066, send-lag P99 1.37 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 20 req/s (200 users): FAIL
+capacity (relaxed): 18.0 req/s = 180.0 users, bracket [18.0, 20.0] req/s
+sweep -> results/p5b-fp16pc-chk-sweep-relaxed/sweep.json
+==== 08:30:12 run --config configs/experiments/p5/p5b-fp16pc-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2127.65it/s]
+[p5b-fp16pc-profile rep 0] 20261111T083016-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 12138 healthy after 57.9 s
+  vLLM profiler window: {'started': 16.25953963199936, 'stopped': 18.27691754299849}
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083016-ea2dccd/traces/68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz time = 4.84 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083016-ea2dccd/traces/68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz backend=ParserBackend.JSON in 16.58 seconds; current PID:12124
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083016-ea2dccd/traces/68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz in 18.07 seconds; current PID:12124
+leaving parse_multiple_ranks duration=18.61 seconds
+leaving parse_traces duration=18.61 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 22.75465584045, P95 TPOT 0.5195768125928572, send-lag P99 1.25 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16pc-profile rep 1] 20261111T083240-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 12259 healthy after 57.8 s
+  vLLM profiler window: {'started': 16.21645032000015, 'stopped': 18.227405657000418}
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083240-ea2dccd/traces/68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz time = 4.85 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083240-ea2dccd/traces/68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz backend=ParserBackend.JSON in 16.83 seconds; current PID:12124
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083240-ea2dccd/traces/68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz in 18.37 seconds; current PID:12124
+leaving parse_multiple_ranks duration=18.92 seconds
+leaving parse_traces duration=18.92 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 24.444744603900002, P95 TPOT 0.5486996824785714, send-lag P99 1.61 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16pc-profile rep 2] 20261111T083504-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 12379 healthy after 58.3 s
+  vLLM profiler window: {'started': 17.62969510899893, 'stopped': 19.646655918999386}
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083504-ea2dccd/traces/68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz time = 4.55 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083504-ea2dccd/traces/68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz backend=ParserBackend.JSON in 15.60 seconds; current PID:12124
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083504-ea2dccd/traces/68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz in 17.45 seconds; current PID:12124
+leaving parse_multiple_ranks duration=17.96 seconds
+leaving parse_traces duration=17.96 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 21.822694299, P95 TPOT 0.49471118342410686, send-lag P99 1.22 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5b-fp16pc-profile/20261111T083016-ea2dccd
+  results/p5b-fp16pc-profile/20261111T083240-ea2dccd
+  results/p5b-fp16pc-profile/20261111T083504-ea2dccd
+==== 08:37:26 run --config configs/experiments/p5/p5b-int4pc-profile.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1830.51it/s]
+[p5b-int4pc-profile rep 0] 20261111T083730-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 12512 healthy after 57.3 s
+  vLLM profiler window: {'started': 17.779977903001054, 'stopped': 19.791521336999722}
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083730-ea2dccd/traces/68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz time = 4.67 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083730-ea2dccd/traces/68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz backend=ParserBackend.JSON in 15.80 seconds; current PID:12498
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083730-ea2dccd/traces/68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz in 17.20 seconds; current PID:12498
+leaving parse_multiple_ranks duration=17.68 seconds
+leaving parse_traces duration=17.68 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 21.4372389973, P95 TPOT 0.6213938497692498, send-lag P99 1.17 ms, SLO FAIL, relaxed FAIL
+[p5b-int4pc-profile rep 1] 20261111T083955-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 12633 healthy after 57.4 s
+  vLLM profiler window: {'started': 16.358236227000816, 'stopped': 18.368661180000345}
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083955-ea2dccd/traces/68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz time = 4.56 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083955-ea2dccd/traces/68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz backend=ParserBackend.JSON in 15.61 seconds; current PID:12498
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083955-ea2dccd/traces/68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz in 16.96 seconds; current PID:12498
+leaving parse_multiple_ranks duration=17.44 seconds
+leaving parse_traces duration=17.44 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 21.89083379485, P95 TPOT 0.5779130700337336, send-lag P99 1.28 ms, SLO FAIL, relaxed FAIL
+[p5b-int4pc-profile rep 2] 20261111T084218-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 12752 healthy after 57.6 s
+  vLLM profiler window: {'started': 17.758060312000453, 'stopped': 19.77402629000062}
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T084218-ea2dccd/traces/68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz time = 4.69 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T084218-ea2dccd/traces/68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz backend=ParserBackend.JSON in 16.24 seconds; current PID:12498
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T084218-ea2dccd/traces/68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz in 17.67 seconds; current PID:12498
+leaving parse_multiple_ranks duration=18.18 seconds
+leaving parse_traces duration=18.18 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz']; HTA ok
+  done: ok 202/202 measured, P95 TTFT 22.666968588499998, P95 TPOT 0.6471192075942082, send-lag P99 2.17 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5b-int4pc-profile/20261111T083730-ea2dccd
+  results/p5b-int4pc-profile/20261111T083955-ea2dccd
+  results/p5b-int4pc-profile/20261111T084218-ea2dccd
+==== 08:44:45 run --config configs/experiments/p5/p5b-hf-svc.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1830.51it/s]
+[p5b-hf-svc rep 0] 20261111T084449-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 12882 healthy after 17.0 s
+  done: ok 265/265 measured, P95 TTFT 0.108303893, P95 TPOT 0.04168482478571429, send-lag P99 0.02 ms, SLO PASS, relaxed PASS
+[p5b-hf-svc rep 1] 20261111T085849-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 12906 healthy after 13.0 s
+  done: ok 265/265 measured, P95 TTFT 0.1085443342, P95 TPOT 0.04151210200444445, send-lag P99 0.01 ms, SLO PASS, relaxed PASS
+[p5b-hf-svc rep 2] 20261111T091236-ea2dccd: trace text-r1-n265-s1-ec374b59 (285 requests back to back, service-time mode)
+  server pid 12929 healthy after 13.0 s
+  done: ok 265/265 measured, P95 TTFT 0.10852838899999999, P95 TPOT 0.04138343787374254, send-lag P99 0.01 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p5b-hf-svc/20261111T084449-ea2dccd
+  results/p5b-hf-svc/20261111T085849-ea2dccd
+  results/p5b-hf-svc/20261111T091236-ea2dccd
+==== 09:26:23 run --config configs/experiments/p5/p5b-fp16-chk-sat.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1631.39it/s]
+[p5b-fp16-chk-sat rep 0] 20261111T092627-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 12967 healthy after 58.2 s
+  done: ok 238/238 measured, P95 TTFT 10.5274641275, P95 TPOT 0.1847903323852531, send-lag P99 1.52 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16-chk-sat rep 1] 20261111T092807-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 13086 healthy after 57.6 s
+  done: ok 238/238 measured, P95 TTFT 11.078717929549999, P95 TPOT 0.18957240689348065, send-lag P99 2.25 ms, SLO FAIL, relaxed FAIL
+[p5b-fp16-chk-sat rep 2] 20261111T092948-ea2dccd: trace text-r16-n265-s1-ec374b59 (265 requests @ 16 req/s)
+  server pid 13203 healthy after 58.5 s
+  done: ok 238/238 measured, P95 TTFT 10.677813742049997, P95 TPOT 0.1860595189780612, send-lag P99 1.22 ms, SLO FAIL, relaxed FAIL
+run directories:
+  results/p5b-fp16-chk-sat/20261111T092627-ea2dccd
+  results/p5b-fp16-chk-sat/20261111T092807-ea2dccd
+  results/p5b-fp16-chk-sat/20261111T092948-ea2dccd
+==== 09:31:29 sweep --config configs/experiments/p5/p5b-fp16-chk-sweep-strict.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2194.82it/s]
+[p5b-fp16-chk-sweep-strict rep 0] 20261111T093133-ea2dccd: trace text-r2-n225-s1-ec374b59 (225 requests @ 2 req/s)
+  server pid 13333 healthy after 58.2 s
+  done: ok 202/202 measured, P95 TTFT 0.1787339884, P95 TPOT 0.04116376423594164, send-lag P99 1.21 ms, SLO PASS, relaxed PASS
+  [start] rate 2 req/s (20 users): PASS
+[p5b-fp16-chk-sweep-strict rep 0] 20261111T093437-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 13452 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.2563948424, P95 TPOT 0.059412338590740736, send-lag P99 1.20 ms, SLO PASS, relaxed PASS
+  [double] rate 4 req/s (40 users): PASS
+[p5b-fp16-chk-sweep-strict rep 0] 20261111T093643-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 13569 healthy after 57.3 s
+  done: ok 202/202 measured, P95 TTFT 0.5200672835999999, P95 TPOT 0.12100937636497618, send-lag P99 2.04 ms, SLO FAIL, relaxed FAIL
+  [double] rate 8 req/s (80 users): FAIL
+[p5b-fp16-chk-sweep-strict rep 0] 20261111T093822-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 13686 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.40419457419999993, P95 TPOT 0.09121773849178241, send-lag P99 1.55 ms, SLO PASS, relaxed PASS
+  [bisect] rate 6 req/s (60 users): PASS
+[p5b-fp16-chk-sweep-strict rep 0] 20261111T094010-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 13803 healthy after 58.0 s
+  done: ok 202/202 measured, P95 TTFT 0.44284058144999994, P95 TPOT 0.10423233669332795, send-lag P99 1.44 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 7 req/s (70 users): FAIL
+[p5b-fp16-chk-sweep-strict rep 1] 20261111T094154-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 13920 healthy after 57.4 s
+  done: ok 202/202 measured, P95 TTFT 0.3817193097499999, P95 TPOT 0.09090093871416464, send-lag P99 1.30 ms, SLO PASS, relaxed PASS
+  [confirm] rate 6 req/s (60 users): PASS
+[p5b-fp16-chk-sweep-strict rep 2] 20261111T094342-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 14037 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.3764131252, P95 TPOT 0.08716073265446161, send-lag P99 1.24 ms, SLO PASS, relaxed PASS
+  [confirm] rate 6 req/s (60 users): PASS
+[p5b-fp16-chk-sweep-strict rep 1] 20261111T094530-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 14154 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.43951585939999993, P95 TPOT 0.10553230995495683, send-lag P99 1.78 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 7 req/s (70 users): FAIL
+[p5b-fp16-chk-sweep-strict rep 2] 20261111T094713-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 14271 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.44447923244999993, P95 TPOT 0.10899688823238095, send-lag P99 1.71 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 7 req/s (70 users): FAIL
+capacity (strict): 6.0 req/s = 60.0 users, bracket [6.0, 7.0] req/s
+sweep -> results/p5b-fp16-chk-sweep-strict/sweep.json
+==== 09:48:57 sweep --config configs/experiments/p5/p5b-fp16-chk-sweep-relaxed.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1931.97it/s]
+[p5b-fp16-chk-sweep-relaxed rep 0] 20261111T094901-ea2dccd: trace text-r4-n225-s1-ec374b59 (225 requests @ 4 req/s)
+  server pid 14401 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.26332813999999977, P95 TPOT 0.05957333843407406, send-lag P99 1.35 ms, SLO PASS, relaxed PASS
+  [start] rate 4 req/s (40 users): PASS
+[p5b-fp16-chk-sweep-relaxed rep 0] 20261111T095108-ea2dccd: trace text-r8-n225-s1-ec374b59 (225 requests @ 8 req/s)
+  server pid 14520 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.507456911, P95 TPOT 0.1232472783135577, send-lag P99 1.21 ms, SLO FAIL, relaxed FAIL
+  [double] rate 8 req/s (80 users): FAIL
+[p5b-fp16-chk-sweep-relaxed rep 0] 20261111T095248-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 14637 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.3912199295999999, P95 TPOT 0.09180930792928572, send-lag P99 1.27 ms, SLO PASS, relaxed PASS
+  [bisect] rate 6 req/s (60 users): PASS
+[p5b-fp16-chk-sweep-relaxed rep 0] 20261111T095436-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 14754 healthy after 57.6 s
+  done: ok 202/202 measured, P95 TTFT 0.4521665718999998, P95 TPOT 0.10275797370363984, send-lag P99 1.25 ms, SLO FAIL, relaxed FAIL
+  [bisect] rate 7 req/s (70 users): FAIL
+[p5b-fp16-chk-sweep-relaxed rep 1] 20261111T095619-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 14871 healthy after 57.5 s
+  done: ok 202/202 measured, P95 TTFT 0.4003221588499999, P95 TPOT 0.09172903769330358, send-lag P99 1.30 ms, SLO PASS, relaxed PASS
+  [confirm] rate 6 req/s (60 users): PASS
+[p5b-fp16-chk-sweep-relaxed rep 2] 20261111T095807-ea2dccd: trace text-r6-n225-s1-ec374b59 (225 requests @ 6 req/s)
+  server pid 14988 healthy after 57.8 s
+  done: ok 202/202 measured, P95 TTFT 0.37896007665, P95 TPOT 0.08767709536691176, send-lag P99 1.27 ms, SLO PASS, relaxed PASS
+  [confirm] rate 6 req/s (60 users): PASS
+[p5b-fp16-chk-sweep-relaxed rep 1] 20261111T095955-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 15105 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.41837358435, P95 TPOT 0.1039886187050207, send-lag P99 1.45 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 7 req/s (70 users): FAIL
+[p5b-fp16-chk-sweep-relaxed rep 2] 20261111T100138-ea2dccd: trace text-r7-n225-s1-ec374b59 (225 requests @ 7 req/s)
+  server pid 15221 healthy after 57.9 s
+  done: ok 202/202 measured, P95 TTFT 0.44514332094999987, P95 TPOT 0.10663553739547803, send-lag P99 1.23 ms, SLO FAIL, relaxed FAIL
+  [confirm] rate 7 req/s (70 users): FAIL
+capacity (relaxed): 6.0 req/s = 60.0 users, bracket [6.0, 7.0] req/s
+sweep -> results/p5b-fp16-chk-sweep-relaxed/sweep.json
+==== 10:03:22 roofs --exp-id p5b-roofs --phase 5
+roofs on Tesla T4: copy 235.2 GB/s, read 268.9 GB/s, FP16 matmul 42.13 TFLOP/s (n=2048) -> results/p5b-roofs/20261111T100322-ea2dccd
+==== 10:03:33 analyze p5b-int4pc-bringup
+20261111T050427-ea2dccd: consistent; P95 TTFT 0.09005897944999999, P95 TPOT 0.021067884231428573, SLO PASS
+20261111T050743-ea2dccd: consistent; P95 TTFT 0.0886210551, P95 TPOT 0.021751043161349206, SLO PASS
+20261111T051046-ea2dccd: consistent; P95 TTFT 0.09064083094999999, P95 TPOT 0.021717742003015874, SLO PASS
+aggregate -> results/p5b-int4pc-bringup/aggregate.json
+==== 10:03:33 analyze p5b-fp16pc-svc
+20261111T051354-ea2dccd: consistent; P95 TTFT 0.072000542, P95 TPOT 0.029333444169696972, SLO PASS
+20261111T052500-ea2dccd: consistent; P95 TTFT 0.0715299614, P95 TPOT 0.029352627375757574, SLO PASS
+20261111T053553-ea2dccd: consistent; P95 TTFT 0.071091628, P95 TPOT 0.029310907725714288, SLO PASS
+aggregate -> results/p5b-fp16pc-svc/aggregate.json
+==== 10:03:34 analyze p5b-int4pc-svc
+20261111T054647-ea2dccd: consistent; P95 TTFT 0.0763325946, P95 TPOT 0.017761074889542167, SLO PASS
+20261111T055340-ea2dccd: consistent; P95 TTFT 0.07631480819999999, P95 TPOT 0.01774063316991453, SLO PASS
+20261111T060033-ea2dccd: consistent; P95 TTFT 0.07598085780000001, P95 TPOT 0.01778409232051613, SLO PASS
+aggregate -> results/p5b-int4pc-svc/aggregate.json
+==== 10:03:34 analyze p5b-fp16-sat
+20261111T060731-ea2dccd: consistent; P95 TTFT 10.4131058777, P95 TPOT 0.40080723002532165, SLO FAIL
+20261111T060911-ea2dccd: consistent; P95 TTFT 11.045337307199999, P95 TPOT 0.41490788409890805, SLO FAIL
+20261111T061053-ea2dccd: consistent; P95 TTFT 10.716092929, P95 TPOT 0.4070386442666969, SLO FAIL
+aggregate -> results/p5b-fp16-sat/aggregate.json
+==== 10:03:35 analyze p5b-fp16pc-sat
+20261111T061238-ea2dccd: consistent; P95 TTFT 0.18037402589999993, P95 TPOT 0.17331021977993466, SLO FAIL
+20261111T061409-ea2dccd: consistent; P95 TTFT 0.1809649752, P95 TPOT 0.16933658733953616, SLO FAIL
+20261111T061540-ea2dccd: consistent; P95 TTFT 0.19134485609999993, P95 TPOT 0.17190682066153845, SLO FAIL
+aggregate -> results/p5b-fp16pc-sat/aggregate.json
+==== 10:03:35 analyze p5b-int4pc-sat
+20261111T061715-ea2dccd: consistent; P95 TTFT 0.44845072929999974, P95 TPOT 0.41328093548560607, SLO FAIL
+20261111T061855-ea2dccd: consistent; P95 TTFT 0.46341423954999983, P95 TPOT 0.4031837475335326, SLO FAIL
+20261111T062035-ea2dccd: consistent; P95 TTFT 0.4413761851499998, P95 TPOT 0.41241819847588385, SLO FAIL
+aggregate -> results/p5b-int4pc-sat/aggregate.json
+==== 10:03:36 analyze p5b-fp16pc-chk-sat
+20261111T062220-ea2dccd: consistent; P95 TTFT 0.22442961074999998, P95 TPOT 0.08432320319007937, SLO PASS
+20261111T062349-ea2dccd: consistent; P95 TTFT 0.23368492189999998, P95 TPOT 0.08794221114027778, SLO PASS
+20261111T062518-ea2dccd: consistent; P95 TTFT 0.2315836827999999, P95 TPOT 0.08584743699920636, SLO PASS
+aggregate -> results/p5b-fp16pc-chk-sat/aggregate.json
+==== 10:03:36 analyze p5b-fp16-sweep-strict
+20261111T062652-ea2dccd: consistent; P95 TTFT 0.19521851784999986, P95 TPOT 0.04543927772136752, SLO PASS
+20261111T062955-ea2dccd: consistent; P95 TTFT 0.2662214254, P95 TPOT 0.07111782802122507, SLO PASS
+20261111T063202-ea2dccd: consistent; P95 TTFT 0.3848263297999999, P95 TPOT 0.19992427911856728, SLO FAIL
+20261111T063343-ea2dccd: consistent; P95 TTFT 0.3358842412, P95 TPOT 0.11716008952007574, SLO FAIL
+20261111T063532-ea2dccd: consistent; P95 TTFT 0.29587168714999995, P95 TPOT 0.08749595539857576, SLO PASS
+20261111T063727-ea2dccd: consistent; P95 TTFT 0.30455005204999996, P95 TPOT 0.0876106411471515, SLO PASS
+20261111T063923-ea2dccd: consistent; P95 TTFT 0.30374963309999997, P95 TPOT 0.08789384892960606, SLO PASS
+20261111T064118-ea2dccd: consistent; P95 TTFT 0.3360696007999999, P95 TPOT 0.11089222191253968, SLO FAIL
+20261111T064307-ea2dccd: consistent; P95 TTFT 0.34293609189999996, P95 TPOT 0.11599892768212365, SLO FAIL
+aggregate -> results/p5b-fp16-sweep-strict/aggregate.json
+==== 10:03:36 analyze p5b-fp16pc-sweep-strict
+20261111T064500-ea2dccd: consistent; P95 TTFT 0.0921839609, P95 TPOT 0.0499932682847619, SLO PASS
+20261111T064706-ea2dccd: consistent; P95 TTFT 0.11178869844999999, P95 TPOT 0.07043583822224801, SLO PASS
+20261111T064844-ea2dccd: consistent; P95 TTFT 0.2068191095, P95 TPOT 0.15703704257804876, SLO FAIL
+20261111T065013-ea2dccd: consistent; P95 TTFT 0.13420836869999997, P95 TPOT 0.1116512524135957, SLO FAIL
+20261111T065143-ea2dccd: consistent; P95 TTFT 0.1208142647, P95 TPOT 0.08831591111499999, SLO PASS
+20261111T065317-ea2dccd: consistent; P95 TTFT 0.11622086729999999, P95 TPOT 0.08599090280622222, SLO PASS
+20261111T065450-ea2dccd: consistent; P95 TTFT 0.12101840539999997, P95 TPOT 0.0874092779384375, SLO PASS
+20261111T065624-ea2dccd: consistent; P95 TTFT 0.13443983214999997, P95 TPOT 0.1117115213244186, SLO FAIL
+20261111T065755-ea2dccd: consistent; P95 TTFT 0.13824028614999997, P95 TPOT 0.10894938391908678, SLO FAIL
+aggregate -> results/p5b-fp16pc-sweep-strict/aggregate.json
+==== 10:03:37 analyze p5b-int4pc-sweep-strict
+20261111T065930-ea2dccd: consistent; P95 TTFT 0.13254803485, P95 TPOT 0.03361335780792683, SLO PASS
+20261111T070135-ea2dccd: consistent; P95 TTFT 0.21971735369999995, P95 TPOT 0.14180817610803165, SLO FAIL
+20261111T070316-ea2dccd: consistent; P95 TTFT 0.1742010107, P95 TPOT 0.06972094944821428, SLO PASS
+20261111T070503-ea2dccd: consistent; P95 TTFT 0.17353667194999997, P95 TPOT 0.08649082565383753, SLO PASS
+20261111T070646-ea2dccd: consistent; P95 TTFT 0.18882072139999997, P95 TPOT 0.09226642577592704, SLO PASS
+20261111T070830-ea2dccd: consistent; P95 TTFT 0.1837811314, P95 TPOT 0.08840485470242655, SLO PASS
+20261111T071013-ea2dccd: consistent; P95 TTFT 0.2149223061999999, P95 TPOT 0.15232652516347595, SLO FAIL
+20261111T071154-ea2dccd: consistent; P95 TTFT 0.21513880924999992, P95 TPOT 0.14609412596860258, SLO FAIL
+aggregate -> results/p5b-int4pc-sweep-strict/aggregate.json
+==== 10:03:37 analyze p5b-fp16pc-chk-sweep-strict
+20261111T071339-ea2dccd: consistent; P95 TTFT 0.10426410435, P95 TPOT 0.03876398485854679, SLO PASS
+20261111T071545-ea2dccd: consistent; P95 TTFT 0.1347101387, P95 TPOT 0.049395228402424246, SLO PASS
+20261111T071723-ea2dccd: consistent; P95 TTFT 0.22434089849999997, P95 TPOT 0.08223479190349152, SLO PASS
+20261111T071848-ea2dccd: consistent; P95 TTFT 0.9826291941499999, P95 TPOT 0.1581457142928307, SLO FAIL
+20261111T072011-ea2dccd: consistent; P95 TTFT 0.55046099085, P95 TPOT 0.137303214984375, SLO FAIL
+20261111T072134-ea2dccd: consistent; P95 TTFT 0.37443477385, P95 TPOT 0.116358994185884, SLO FAIL
+20261111T072259-ea2dccd: consistent; P95 TTFT 0.27459059119999996, P95 TPOT 0.09687433850413713, SLO PASS
+20261111T072423-ea2dccd: consistent; P95 TTFT 0.26865533724999996, P95 TPOT 0.0981752394406535, SLO PASS
+20261111T072547-ea2dccd: consistent; P95 TTFT 0.2804993104, P95 TPOT 0.09927942973145897, SLO PASS
+20261111T072712-ea2dccd: consistent; P95 TTFT 0.35840438264999996, P95 TPOT 0.11209836400008012, SLO FAIL
+20261111T072836-ea2dccd: consistent; P95 TTFT 0.36177160329999974, P95 TPOT 0.11351314295671297, SLO FAIL
+aggregate -> results/p5b-fp16pc-chk-sweep-strict/aggregate.json
+==== 10:03:38 analyze p5b-fp16-sweep-relaxed
+20261111T073005-ea2dccd: consistent; P95 TTFT 0.2580608981, P95 TPOT 0.07181749418875, SLO PASS
+20261111T073211-ea2dccd: consistent; P95 TTFT 0.38543728694999985, P95 TPOT 0.20042390092087392, SLO FAIL
+20261111T073352-ea2dccd: consistent; P95 TTFT 0.33809551865, P95 TPOT 0.11793650146055107, SLO FAIL
+20261111T073541-ea2dccd: consistent; P95 TTFT 0.3112078393999999, P95 TPOT 0.08681609804992783, SLO PASS
+20261111T073736-ea2dccd: consistent; P95 TTFT 0.29792617869999993, P95 TPOT 0.08713713503369698, SLO PASS
+20261111T073932-ea2dccd: consistent; P95 TTFT 0.3094721528, P95 TPOT 0.08696895048532902, SLO PASS
+20261111T074127-ea2dccd: consistent; P95 TTFT 0.32884830779999985, P95 TPOT 0.11151842391436506, SLO FAIL
+20261111T074316-ea2dccd: consistent; P95 TTFT 0.33809142254999996, P95 TPOT 0.1151126857923387, SLO FAIL
+aggregate -> results/p5b-fp16-sweep-relaxed/aggregate.json
+==== 10:03:38 analyze p5b-fp16pc-sweep-relaxed
+20261111T074508-ea2dccd: consistent; P95 TTFT 0.09470744149999999, P95 TPOT 0.05002930368325864, SLO PASS
+20261111T074714-ea2dccd: consistent; P95 TTFT 0.1085039148, P95 TPOT 0.07155180709607842, SLO PASS
+20261111T074853-ea2dccd: consistent; P95 TTFT 0.17330228609999995, P95 TPOT 0.15445088962030115, SLO FAIL
+20261111T075020-ea2dccd: consistent; P95 TTFT 0.13577691674999998, P95 TPOT 0.11034676925238471, SLO FAIL
+20261111T075151-ea2dccd: consistent; P95 TTFT 0.1202410102, P95 TPOT 0.08462970104377827, SLO PASS
+20261111T075324-ea2dccd: consistent; P95 TTFT 0.12124931214999998, P95 TPOT 0.08599127969288889, SLO PASS
+20261111T075458-ea2dccd: consistent; P95 TTFT 0.12020870319999999, P95 TPOT 0.086050608237, SLO PASS
+20261111T075631-ea2dccd: consistent; P95 TTFT 0.13704033774999996, P95 TPOT 0.11067604728251342, SLO FAIL
+20261111T075802-ea2dccd: consistent; P95 TTFT 0.133398318, P95 TPOT 0.11211101889542467, SLO FAIL
+aggregate -> results/p5b-fp16pc-sweep-relaxed/aggregate.json
+==== 10:03:39 analyze p5b-int4pc-sweep-relaxed
+20261111T075939-ea2dccd: consistent; P95 TTFT 0.12526692765, P95 TPOT 0.033661095630528284, SLO PASS
+20261111T080144-ea2dccd: consistent; P95 TTFT 0.21195729219999998, P95 TPOT 0.13749349050951282, SLO FAIL
+20261111T080325-ea2dccd: consistent; P95 TTFT 0.16994049314999998, P95 TPOT 0.07117967200967194, SLO PASS
+20261111T080512-ea2dccd: consistent; P95 TTFT 0.20505469589999992, P95 TPOT 0.08595940251922221, SLO PASS
+20261111T080655-ea2dccd: consistent; P95 TTFT 0.20195960864999996, P95 TPOT 0.09320072254545453, SLO PASS
+20261111T080838-ea2dccd: consistent; P95 TTFT 0.18258869454999999, P95 TPOT 0.09306800324785715, SLO PASS
+20261111T081021-ea2dccd: consistent; P95 TTFT 0.21019628484999997, P95 TPOT 0.14961643093594665, SLO FAIL
+20261111T081202-ea2dccd: consistent; P95 TTFT 0.2434876984999999, P95 TPOT 0.14808347950392095, SLO FAIL
+aggregate -> results/p5b-int4pc-sweep-relaxed/aggregate.json
+==== 10:03:39 analyze p5b-fp16pc-chk-sweep-relaxed
+20261111T081347-ea2dccd: consistent; P95 TTFT 0.1061691796, P95 TPOT 0.038797114149431815, SLO PASS
+20261111T081554-ea2dccd: consistent; P95 TTFT 0.13173371529999997, P95 TPOT 0.049596389483611114, SLO PASS
+20261111T081732-ea2dccd: consistent; P95 TTFT 0.22967062414999997, P95 TPOT 0.0813050922086259, SLO PASS
+20261111T081858-ea2dccd: consistent; P95 TTFT 0.9302836399499999, P95 TPOT 0.16065185238680707, SLO FAIL
+20261111T082021-ea2dccd: consistent; P95 TTFT 0.40145209029999984, P95 TPOT 0.13106796552092262, SLO FAIL
+20261111T082145-ea2dccd: consistent; P95 TTFT 0.33817281039999997, P95 TPOT 0.11176850091479167, SLO FAIL
+20261111T082309-ea2dccd: consistent; P95 TTFT 0.27136485585, P95 TPOT 0.09610151741607142, SLO PASS
+20261111T082434-ea2dccd: consistent; P95 TTFT 0.25827528124999993, P95 TPOT 0.09580900196124618, SLO PASS
+20261111T082558-ea2dccd: consistent; P95 TTFT 0.2790240042999999, P95 TPOT 0.09824464008446428, SLO PASS
+20261111T082723-ea2dccd: consistent; P95 TTFT 0.32847583374999995, P95 TPOT 0.11378185451775134, SLO FAIL
+20261111T082847-ea2dccd: consistent; P95 TTFT 0.35876752380000004, P95 TPOT 0.11393768915830066, SLO FAIL
+aggregate -> results/p5b-fp16pc-chk-sweep-relaxed/aggregate.json
+==== 10:03:40 analyze p5b-fp16pc-profile
+20261111T083016-ea2dccd: consistent; P95 TTFT 22.75465584045, P95 TPOT 0.5195768125928572, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083016-ea2dccd/traces/68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz time = 4.73 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083016-ea2dccd/traces/68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz backend=ParserBackend.JSON in 16.40 seconds; current PID:15514
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083016-ea2dccd/traces/68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz in 17.80 seconds; current PID:15514
+leaving parse_multiple_ranks duration=18.34 seconds
+leaving parse_traces duration=18.34 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['68c93f8489b1_12155.1794385899248187994.pt.trace.json.gz']: GPU busy 0.7493681316308386, HTA ok
+20261111T083240-ea2dccd: consistent; P95 TTFT 24.444744603900002, P95 TPOT 0.5486996824785714, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083240-ea2dccd/traces/68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz time = 5.03 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083240-ea2dccd/traces/68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz backend=ParserBackend.JSON in 17.04 seconds; current PID:15514
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083240-ea2dccd/traces/68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz in 18.55 seconds; current PID:15514
+leaving parse_multiple_ranks duration=19.10 seconds
+leaving parse_traces duration=19.10 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['68c93f8489b1_12276.1794386042822405592.pt.trace.json.gz']: GPU busy 0.7566490927961911, HTA ok
+20261111T083504-ea2dccd: consistent; P95 TTFT 21.822694299, P95 TPOT 0.49471118342410686, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083504-ea2dccd/traces/68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz time = 4.73 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083504-ea2dccd/traces/68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz backend=ParserBackend.JSON in 15.94 seconds; current PID:15514
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-fp16pc-profile/20261111T083504-ea2dccd/traces/68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz in 17.32 seconds; current PID:15514
+leaving parse_multiple_ranks duration=17.84 seconds
+leaving parse_traces duration=17.84 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['68c93f8489b1_12396.1794386188587272924.pt.trace.json.gz']: GPU busy 0.7640392339107331, HTA ok
+aggregate -> results/p5b-fp16pc-profile/aggregate.json
+==== 10:04:55 analyze p5b-int4pc-profile
+20261111T083730-ea2dccd: consistent; P95 TTFT 21.4372389973, P95 TPOT 0.6213938497692498, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083730-ea2dccd/traces/68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz time = 4.83 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083730-ea2dccd/traces/68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz backend=ParserBackend.JSON in 15.90 seconds; current PID:15524
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083730-ea2dccd/traces/68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz in 17.27 seconds; current PID:15524
+leaving parse_multiple_ranks duration=17.78 seconds
+leaving parse_traces duration=17.78 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['68c93f8489b1_12529.1794386333974496696.pt.trace.json.gz']: GPU busy 0.7943865424258996, HTA ok
+20261111T083955-ea2dccd: consistent; P95 TTFT 21.89083379485, P95 TPOT 0.5779130700337336, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083955-ea2dccd/traces/68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz time = 5.10 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083955-ea2dccd/traces/68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz backend=ParserBackend.JSON in 16.12 seconds; current PID:15524
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T083955-ea2dccd/traces/68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz in 17.42 seconds; current PID:15524
+leaving parse_multiple_ranks duration=17.92 seconds
+leaving parse_traces duration=17.92 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['68c93f8489b1_12650.1794386477274632425.pt.trace.json.gz']: GPU busy 0.801367712794496, HTA ok
+20261111T084218-ea2dccd: consistent; P95 TTFT 22.666968588499998, P95 TPOT 0.6471192075942082, SLO FAIL
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T084218-ea2dccd/traces/68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz time = 5.08 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T084218-ea2dccd/traces/68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz backend=ParserBackend.JSON in 16.66 seconds; current PID:15524
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p5b-int4pc-profile/20261111T084218-ea2dccd/traces/68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz in 18.08 seconds; current PID:15524
+leaving parse_multiple_ranks duration=18.63 seconds
+leaving parse_traces duration=18.63 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['68c93f8489b1_12769.1794386622484428492.pt.trace.json.gz']: GPU busy 0.7854101788251788, HTA ok
+aggregate -> results/p5b-int4pc-profile/aggregate.json
+==== 10:06:09 analyze p5b-hf-svc
+20261111T084449-ea2dccd: consistent; P95 TTFT 0.108303893, P95 TPOT 0.04168482478571429, SLO PASS
+20261111T085849-ea2dccd: consistent; P95 TTFT 0.1085443342, P95 TPOT 0.04151210200444445, SLO PASS
+20261111T091236-ea2dccd: consistent; P95 TTFT 0.10852838899999999, P95 TPOT 0.04138343787374254, SLO PASS
+aggregate -> results/p5b-hf-svc/aggregate.json
+==== 10:06:10 analyze p5b-fp16-chk-sat
+20261111T092627-ea2dccd: consistent; P95 TTFT 10.5274641275, P95 TPOT 0.1847903323852531, SLO FAIL
+20261111T092807-ea2dccd: consistent; P95 TTFT 11.078717929549999, P95 TPOT 0.18957240689348065, SLO FAIL
+20261111T092948-ea2dccd: consistent; P95 TTFT 10.677813742049997, P95 TPOT 0.1860595189780612, SLO FAIL
+aggregate -> results/p5b-fp16-chk-sat/aggregate.json
+==== 10:06:10 analyze p5b-fp16-chk-sweep-strict
+20261111T093133-ea2dccd: consistent; P95 TTFT 0.1787339884, P95 TPOT 0.04116376423594164, SLO PASS
+20261111T093437-ea2dccd: consistent; P95 TTFT 0.2563948424, P95 TPOT 0.059412338590740736, SLO PASS
+20261111T093643-ea2dccd: consistent; P95 TTFT 0.5200672835999999, P95 TPOT 0.12100937636497618, SLO FAIL
+20261111T093822-ea2dccd: consistent; P95 TTFT 0.40419457419999993, P95 TPOT 0.09121773849178241, SLO PASS
+20261111T094010-ea2dccd: consistent; P95 TTFT 0.44284058144999994, P95 TPOT 0.10423233669332795, SLO FAIL
+20261111T094154-ea2dccd: consistent; P95 TTFT 0.3817193097499999, P95 TPOT 0.09090093871416464, SLO PASS
+20261111T094342-ea2dccd: consistent; P95 TTFT 0.3764131252, P95 TPOT 0.08716073265446161, SLO PASS
+20261111T094530-ea2dccd: consistent; P95 TTFT 0.43951585939999993, P95 TPOT 0.10553230995495683, SLO FAIL
+20261111T094713-ea2dccd: consistent; P95 TTFT 0.44447923244999993, P95 TPOT 0.10899688823238095, SLO FAIL
+aggregate -> results/p5b-fp16-chk-sweep-strict/aggregate.json
+==== 10:06:11 analyze p5b-fp16-chk-sweep-relaxed
+20261111T094901-ea2dccd: consistent; P95 TTFT 0.26332813999999977, P95 TPOT 0.05957333843407406, SLO PASS
+20261111T095108-ea2dccd: consistent; P95 TTFT 0.507456911, P95 TPOT 0.1232472783135577, SLO FAIL
+20261111T095248-ea2dccd: consistent; P95 TTFT 0.3912199295999999, P95 TPOT 0.09180930792928572, SLO PASS
+20261111T095436-ea2dccd: consistent; P95 TTFT 0.4521665718999998, P95 TPOT 0.10275797370363984, SLO FAIL
+20261111T095619-ea2dccd: consistent; P95 TTFT 0.4003221588499999, P95 TPOT 0.09172903769330358, SLO PASS
+20261111T095807-ea2dccd: consistent; P95 TTFT 0.37896007665, P95 TPOT 0.08767709536691176, SLO PASS
+20261111T095955-ea2dccd: consistent; P95 TTFT 0.41837358435, P95 TPOT 0.1039886187050207, SLO FAIL
+20261111T100138-ea2dccd: consistent; P95 TTFT 0.44514332094999987, P95 TPOT 0.10663553739547803, SLO FAIL
+aggregate -> results/p5b-fp16-chk-sweep-relaxed/aggregate.json
+==== batch p5b summary
+rc=0 231s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 6s  !python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+rc=0 13s  roofs --exp-id p5b-roofs --phase 5
+rc=0 567s  run --config configs/experiments/p5/p5b-int4pc-bringup.yaml
+rc=0 1973s  run --config configs/experiments/p5/p5b-fp16pc-svc.yaml
+rc=0 1244s  run --config configs/experiments/p5/p5b-int4pc-svc.yaml
+rc=0 307s  run --config configs/experiments/p5/p5b-fp16-sat.yaml
+rc=0 277s  run --config configs/experiments/p5/p5b-fp16pc-sat.yaml
+rc=0 305s  run --config configs/experiments/p5/p5b-int4pc-sat.yaml
+rc=0 272s  run --config configs/experiments/p5/p5b-fp16pc-chk-sat.yaml
+rc=0 1088s  sweep --config configs/experiments/p5/p5b-fp16-sweep-strict.yaml
+rc=0 870s  sweep --config configs/experiments/p5/p5b-fp16pc-sweep-strict.yaml
+rc=0 849s  sweep --config configs/experiments/p5/p5b-int4pc-sweep-strict.yaml
+rc=0 986s  sweep --config configs/experiments/p5/p5b-fp16pc-chk-sweep-strict.yaml
+rc=0 904s  sweep --config configs/experiments/p5/p5b-fp16-sweep-relaxed.yaml
+rc=0 870s  sweep --config configs/experiments/p5/p5b-fp16pc-sweep-relaxed.yaml
+rc=0 848s  sweep --config configs/experiments/p5/p5b-int4pc-sweep-relaxed.yaml
+rc=0 989s  sweep --config configs/experiments/p5/p5b-fp16pc-chk-sweep-relaxed.yaml
+rc=0 434s  run --config configs/experiments/p5/p5b-fp16pc-profile.yaml
+rc=0 439s  run --config configs/experiments/p5/p5b-int4pc-profile.yaml
+rc=0 2498s  run --config configs/experiments/p5/p5b-hf-svc.yaml
+rc=0 306s  run --config configs/experiments/p5/p5b-fp16-chk-sat.yaml
+rc=0 1048s  sweep --config configs/experiments/p5/p5b-fp16-chk-sweep-strict.yaml
+rc=0 865s  sweep --config configs/experiments/p5/p5b-fp16-chk-sweep-relaxed.yaml
+rc=0 11s  roofs --exp-id p5b-roofs --phase 5
+rc=0 0s  analyze p5b-int4pc-bringup
+rc=0 1s  analyze p5b-fp16pc-svc
+rc=0 0s  analyze p5b-int4pc-svc
+rc=0 1s  analyze p5b-fp16-sat
+rc=0 0s  analyze p5b-fp16pc-sat
+rc=0 1s  analyze p5b-int4pc-sat
+rc=0 0s  analyze p5b-fp16pc-chk-sat
+rc=0 0s  analyze p5b-fp16-sweep-strict
+rc=0 1s  analyze p5b-fp16pc-sweep-strict
+rc=0 0s  analyze p5b-int4pc-sweep-strict
+rc=0 1s  analyze p5b-fp16pc-chk-sweep-strict
+rc=0 0s  analyze p5b-fp16-sweep-relaxed
+rc=0 1s  analyze p5b-fp16pc-sweep-relaxed
+rc=0 0s  analyze p5b-int4pc-sweep-relaxed
+rc=0 1s  analyze p5b-fp16pc-chk-sweep-relaxed
+rc=0 75s  analyze p5b-fp16pc-profile
+rc=0 74s  analyze p5b-int4pc-profile
+rc=0 1s  analyze p5b-hf-svc
+rc=0 0s  analyze p5b-fp16-chk-sat
+rc=0 1s  analyze p5b-fp16-chk-sweep-strict
+rc=0 0s  analyze p5b-fp16-chk-sweep-relaxed
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

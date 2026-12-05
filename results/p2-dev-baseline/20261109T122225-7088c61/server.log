@@ -1,0 +1,83 @@
+serving hf_sequential on http://127.0.0.1:8102
+INFO:     Started server process [71772]
+INFO:     Waiting for application startup.
+hf_sequential: macOS < 14: exact int64 isin/cumsum replacements active on MPS
+/Users/suvadeepghosh/Documents/iitb/hpc/hpc-study-materials/capstone-llm-serving/.venv/lib/python3.11/site-packages/transformers/generation/utils.py:2845: UserWarning: MPS: no support for int64 for min_max, downcasting to a smaller data type (int32/float32). Native support for int64 has been added in macOS 13.3. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/mps/operations/ReduceOps.mm:601.)
+  this_peer_finished = unfinished_sequences.max() == 0
+hf_sequential: loaded Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775 on mps (494 M params, 0.92 GiB, torch.float16) in 4.9 s, warm-up 2.0 s
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+req done: wait 0.073 s, n_in 278, n_new 256, gen 48.767 s, finish length
+req done: wait 38.571 s, n_in 285, n_new 105, gen 18.266 s, finish stop
+req done: wait 0.001 s, n_in 281, n_new 127, gen 20.967 s, finish stop
+req done: wait 8.761 s, n_in 279, n_new 256, gen 42.949 s, finish length
+req done: wait 47.869 s, n_in 290, n_new 159, gen 23.499 s, finish stop
+req done: wait 11.359 s, n_in 323, n_new 68, gen 10.723 s, finish stop
+req done: wait 5.477 s, n_in 270, n_new 65, gen 9.944 s, finish stop
+req done: wait 0.001 s, n_in 289, n_new 69, gen 10.023 s, finish stop
+req done: wait 9.049 s, n_in 288, n_new 126, gen 17.669 s, finish stop
+req done: wait 1.249 s, n_in 313, n_new 256, gen 40.044 s, finish length
+req done: wait 6.576 s, n_in 277, n_new 256, gen 36.829 s, finish length
+req done: wait 35.714 s, n_in 285, n_new 256, gen 35.467 s, finish length
+req done: wait 15.267 s, n_in 290, n_new 256, gen 35.815 s, finish length
+req done: wait 44.128 s, n_in 274, n_new 51, gen 7.594 s, finish stop
+req done: wait 25.529 s, n_in 285, n_new 256, gen 36.210 s, finish length
+req done: wait 57.442 s, n_in 293, n_new 171, gen 24.593 s, finish stop
+req done: wait 51.274 s, n_in 271, n_new 256, gen 41.585 s, finish length
+req done: wait 77.450 s, n_in 297, n_new 256, gen 42.190 s, finish length
+req done: wait 96.683 s, n_in 286, n_new 118, gen 17.649 s, finish stop
+req done: wait 26.013 s, n_in 293, n_new 256, gen 38.328 s, finish length
+req done: wait 27.207 s, n_in 285, n_new 256, gen 39.875 s, finish length
+req done: wait 37.124 s, n_in 285, n_new 101, gen 15.391 s, finish stop
+req done: wait 0.001 s, n_in 282, n_new 164, gen 26.647 s, finish stop
+req done: wait 0.001 s, n_in 293, n_new 117, gen 20.113 s, finish stop
+req done: wait 0.001 s, n_in 292, n_new 256, gen 42.378 s, finish length
+req done: wait 31.434 s, n_in 289, n_new 68, gen 10.619 s, finish stop
+req done: wait 0.001 s, n_in 289, n_new 123, gen 18.109 s, finish stop
+req done: wait 12.852 s, n_in 288, n_new 127, gen 17.569 s, finish stop
+req done: wait 0.001 s, n_in 286, n_new 256, gen 36.380 s, finish length
+req done: wait 28.524 s, n_in 283, n_new 256, gen 40.187 s, finish length
+req done: wait 0.001 s, n_in 296, n_new 256, gen 37.504 s, finish length
+req done: wait 0.001 s, n_in 291, n_new 142, gen 21.480 s, finish stop
+req done: wait 10.828 s, n_in 276, n_new 58, gen 8.862 s, finish stop
+req done: wait 0.001 s, n_in 286, n_new 112, gen 16.833 s, finish stop
+req done: wait 15.248 s, n_in 289, n_new 256, gen 36.099 s, finish length
+req done: wait 6.158 s, n_in 302, n_new 232, gen 37.303 s, finish stop
+req done: wait 3.552 s, n_in 273, n_new 56, gen 10.423 s, finish stop
+req done: wait 12.025 s, n_in 299, n_new 256, gen 40.085 s, finish length
+req done: wait 15.307 s, n_in 279, n_new 256, gen 41.312 s, finish length
+req done: wait 0.001 s, n_in 291, n_new 179, gen 25.643 s, finish stop
+req done: wait 0.000 s, n_in 274, n_new 58, gen 8.381 s, finish stop
+req done: wait 0.000 s, n_in 286, n_new 155, gen 24.155 s, finish stop
+req done: wait 3.938 s, n_in 293, n_new 195, gen 32.448 s, finish stop
+req done: wait 0.000 s, n_in 278, n_new 76, gen 12.364 s, finish stop
+req done: wait 0.001 s, n_in 274, n_new 256, gen 39.920 s, finish length
+req done: wait 30.982 s, n_in 290, n_new 177, gen 28.157 s, finish stop
+req done: wait 24.912 s, n_in 289, n_new 184, gen 31.128 s, finish stop
+req done: wait 7.952 s, n_in 281, n_new 256, gen 41.271 s, finish length
+req done: wait 22.231 s, n_in 285, n_new 256, gen 41.579 s, finish length
+req done: wait 0.001 s, n_in 272, n_new 107, gen 19.395 s, finish stop
+req done: wait 14.445 s, n_in 288, n_new 109, gen 17.543 s, finish stop
+req done: wait 20.495 s, n_in 279, n_new 256, gen 40.755 s, finish length
+req done: wait 57.089 s, n_in 288, n_new 97, gen 15.453 s, finish stop
+req done: wait 71.661 s, n_in 280, n_new 256, gen 44.961 s, finish length
+req done: wait 96.039 s, n_in 292, n_new 91, gen 16.520 s, finish stop
+req done: wait 83.451 s, n_in 306, n_new 162, gen 24.895 s, finish stop
+req done: wait 38.391 s, n_in 285, n_new 70, gen 10.638 s, finish stop
+req done: wait 25.596 s, n_in 294, n_new 83, gen 14.229 s, finish stop
+req done: wait 32.618 s, n_in 302, n_new 159, gen 24.410 s, finish stop
+req done: wait 56.813 s, n_in 283, n_new 137, gen 22.067 s, finish stop
+req done: wait 69.927 s, n_in 294, n_new 256, gen 40.839 s, finish length
+req done: wait 93.443 s, n_in 283, n_new 121, gen 19.675 s, finish stop
+req done: wait 71.652 s, n_in 296, n_new 256, gen 45.268 s, finish length
+req done: wait 107.697 s, n_in 302, n_new 128, gen 23.755 s, finish stop
+req done: wait 104.974 s, n_in 287, n_new 84, gen 19.410 s, finish stop
+req done: wait 113.806 s, n_in 289, n_new 207, gen 39.990 s, finish stop
+req done: wait 68.881 s, n_in 285, n_new 256, gen 47.661 s, finish length
+req done: wait 0.001 s, n_in 311, n_new 256, gen 50.298 s, finish length
+req done: wait 44.584 s, n_in 269, n_new 43, gen 9.756 s, finish stop
+req done: wait 29.205 s, n_in 276, n_new 84, gen 16.387 s, finish stop
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [71772]

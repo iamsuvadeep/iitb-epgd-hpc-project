@@ -1,0 +1,19 @@
+# P3-AC7c harness check (M1, fake backend): `llmserve replay` -> results/p3-fake-replay/replay.json.
+exp_id: p3-fake-replay
+phase: 3
+description: Trace-replay capacity of the fake sequential backend (harness check of SPEC 7.5, not a model result).
+service_time_exp: p3-fake-svc
+slo: text
+search:
+  n_requests: 265
+  seed: 1
+  start_rps: 0.5
+  rel_tol: 0.02
+spread:
+  n_seeds: 20
+  first_seed: 1
+validation:
+  a_exp: p3-fake-replay-a
+  b_exp: p3-fake-replay-b
+  b_n_requests: 120
+  b_seed: 1

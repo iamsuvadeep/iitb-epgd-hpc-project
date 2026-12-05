@@ -1,0 +1,438 @@
+== date
+2026-11-14T19:47:21Z
+== git
+8e7d14dc6b70813a45b0f83e7d58171dd9929a24
+?? results/kaggle-logs/p7e-20261114T194721.log
+?? results/kaggle-logs/p7e-env.txt
+== nvidia-smi
+Sat Nov 14 19:47:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   57C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== nvidia-smi -L
+GPU 0: Tesla T4 (UUID: GPU-3f4f1871-01fe-53ca-d788-2f1c38d92ea8)
+GPU 1: Tesla T4 (UUID: GPU-9e3f7810-5d60-4ada-e43d-cff771aa3c00)
+== kaggle system python
+Python 3.13.16
+== kaggle account (KAGGLE_ACCOUNT, set by the student in the cell; ADR-014)
+not recorded
+== disk (df -h)
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         8.0T  7.1T  967G  89% /
+/dev/loop2       20G  675M   19G   4% /kaggle/working
+overlay         8.0T  7.1T  967G  89% /
+shm              14G     0   14G   0% /dev/shm
+== host memory
+               total        used        free      shared  buff/cache   available
+Mem:              31           1          24           0           5          29
+Swap:              0           0           0
+== HF cache
+/root/.cache/huggingface
+HF_TOKEN: present (from Kaggle Secrets)
+== Python 3.11 venv (uv) + pinned requirements
+== vLLM venv (uv): requirements/vllm.txt
+== vLLM venv freeze (full)
+Using Python 3.11.18 environment at: .venv-vllm
+agent-detector==2.0.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+airportsdata==20260905
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+astor==0.8.1
+attrs==26.1.0
+blake3==1.0.11
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+cloudpickle==3.1.2
+compressed-tensors==0.9.1
+cupy-cuda12x==13.6.0
+depyf==0.18.0
+detect-installer==0.2.1
+dill==0.4.1
+diskcache==5.6.3
+dnspython==2.9.2
+einops==0.8.2
+email-validator==2.3.0
+fastapi==0.163.0
+fastapi-cli==0.0.34
+fastapi-cloud-cli==0.28.0
+fastar==0.12.0
+fastrlock==0.8.4
+filelock==4.2.10
+frozenlist==1.8.0
+fsspec==2026.9.0
+gguf==0.10.0
+googleapis-common-protos==1.76.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.16.0
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.16.0
+huggingface-hub==0.36.2
+idna==3.20
+importlib-metadata==10.2.0
+iniconfig==2.3.1
+interegular==0.3.3
+jinja2==3.1.6
+jiter==0.19.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.2.2
+lazy-importer==0.1.0
+llvmlite==0.43.0
+lm-format-enforcer==0.10.12
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mistral-common==1.13.1
+mpmath==1.3.0
+msgpack==1.2.4
+msgspec==0.22.0
+multidict==7.2.1
+nest-asyncio==1.6.0
+networkx==3.6.1
+numba==0.60.0
+numpy==1.26.4
+nvidia-cublas-cu12==12.4.5.8
+nvidia-cuda-cupti-cu12==12.4.127
+nvidia-cuda-nvrtc-cu12==12.4.127
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.2.1.3
+nvidia-curand-cu12==10.3.5.147
+nvidia-cusolver-cu12==11.6.1.9
+nvidia-cusparse-cu12==12.3.1.170
+nvidia-nccl-cu12==2.21.5
+nvidia-nvjitlink-cu12==12.4.127
+nvidia-nvtx-cu12==12.4.127
+openai==3.51.0
+opencv-python-headless==4.11.0.86
+opentelemetry-api==1.45.2
+opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+outlines==0.1.11
+outlines-core==0.1.26
+packaging==26.3
+partial-json-parser==0.2.1.1.post7
+pillow==13.0.0
+pluggy==1.7.0
+prometheus-client==0.26.0
+prometheus-fastapi-instrumentator==8.1.0
+propcache==0.5.4
+protobuf==7.36.2
+psutil==7.2.2
+py-cpuinfo==9.0.0
+pybind11==3.1.0
+pycountry==26.2.16
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-extra-types==2.11.1
+pydantic-settings==2.16.3
+pygments==2.21.0
+pytest==9.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pyyaml==6.0.3
+pyzmq==27.3.0
+ray==2.40.0
+referencing==0.37.0
+regex==2026.11.9
+requests==2.34.2
+rich==15.0.0
+rich-toolkit==0.20.6
+rignore==0.8.1
+rpds-py==2026.9.1
+safetensors==0.8.0
+sentencepiece==0.2.3
+sentry-sdk==2.75.0
+setuptools==84.2.1
+shellingham==1.5.4
+sniffio==1.3.1
+starlette==1.10.0
+sympy==1.13.1
+tiktoken==0.14.0
+tokenizers==0.21.4
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+tqdm==4.70.1
+transformers==4.49.0
+triton==3.1.0
+truststore==0.10.5
+typer==0.29.1
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+uvicorn==0.54.0
+uvloop==0.23.0
+vllm==0.7.3
+watchfiles==1.3.0
+websockets==17.4
+xformers==0.0.28.post3
+xgrammar==0.1.11
+yarl==1.25.1
+zipp==4.1.2
+== venv python
+Python 3.11.18
+== venv torch
+torch 2.5.1+cu121 cuda 12.1 available True devices ['Tesla T4', 'Tesla T4'] capability (7, 5)
+== pip freeze (key)
+fastapi==0.162.2
+holistictraceanalysis==0.5.0
+httpx==0.28.1
+numpy==2.2.6
+nvidia-ml-py==13.615.71
+pandas==3.1.1
+sacrebleu==2.6.0
+tokenizers==0.22.2
+torch==2.5.1+cu121
+transformers==4.57.6
+uvicorn==0.54.0
+manifest sha256 ec374b594d4081682a8ce73c81ba567f06a3d907c434a1304188c875996c8c64
+stats -> results/workload/fleurs_en_hi_test.stats.json
+manifest sha256 34e596b6b6466c1b25aa1c8e893b391a7e20f3cf3cdf244a0a6e915157af91bf
+stats -> results/workload/fleurs_en_hi_dev.stats.json
+load pool: 1974 rows (265 with a test reference, 1709 load-only); per split {"test": 350, "dev": 148, "train": 1476}
+representativeness: pool mean prompt tokens 234.32 vs test 234.86 (-0.23 %, tolerance ±10 %): PASS
+manifest sha256 b3b96422db6ed14dae785c45f40a5f842f6682fc6232fa79ddfa5869476e8a7d
+== LLM-S weights (pinned revision) -> HF cache
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 12.52it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]Fetching 10 files: 100%|██████████| 10/10 [00:22<00:00,  2.26s/it]Fetching 10 files: 100%|██████████| 10/10 [00:22<00:00,  2.26s/it]
+weights meta-llama/Llama-3.2-3B-Instruct@0cb88a4f764b7a12671c53f0838cd831a0843b95 in 23 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+==== 19:52:45 !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+    all_kernel_df.rename(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+587 passed, 6 skipped, 10 deselected, 41 warnings in 350.89s (0:05:50)
+==== 19:58:38 !python platforms/kaggle/fetch_weights.py configs/models/llm_l.yaml
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:07<00:02,  1.02it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:20<00:07,  2.50s/it]Fetching 11 files:  82%|████████▏ | 9/11 [01:07<00:14,  7.45s/it]Fetching 11 files:  91%|█████████ | 10/11 [01:07<00:06,  6.73s/it]Fetching 11 files: 100%|██████████| 11/11 [01:15<00:00,  6.90s/it]Fetching 11 files: 100%|██████████| 11/11 [01:15<00:00,  6.90s/it]
+weights meta-llama/Llama-3.1-8B-Instruct@0e9e39f249a16976918f6564b8830bc894c89659 in 76 s -> /root/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+==== 19:59:55 roofs --exp-id p7e-roofs --phase 7 --sustained
+sustained test on cuda:0: 60 s of n=8192 matmuls ...
+sustained test on cuda:1: 60 s of n=8192 matmuls ...
+sustained cuda:0 (GPU-3f4f1871-01fe-53ca-d788-2f1c38d92ea8): 31.92 TFLOP/s over 60.4 s, SM clock p50 630.0 MHz, power p50 68.096 W, temp p50 69.0 C, throttle ['sw_power_cap']
+sustained cuda:1 (GPU-9e3f7810-5d60-4ada-e43d-cff771aa3c00): 32.38 TFLOP/s over 60.3 s, SM clock p50 645.0 MHz, power p50 68.249 W, temp p50 62.0 C, throttle ['sw_power_cap']
+roofs on Tesla T4: copy 232.7 GB/s, read 270.0 GB/s, FP16 matmul 42.40 TFLOP/s (n=2048) -> results/p7e-roofs/20261114T200001-8e7d14d
+==== 20:02:11 run --config configs/experiments/p7/p7e-l-fp16tp2-profile-r1.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2216.86it/s]
+[p7e-l-fp16tp2-profile-r1 rep 0] 20261114T200215-8e7d14d: trace text-r1-n24-s1-ec374b59 (24 requests @ 1 req/s)
+  server pid 1489 healthy after 143.0 s
+  waiting for the trace export (2 rank file(s)) before stopping the server ...
+  trace export: 1 file(s), 75.7 MB, 1201 s
+  profiler window bracketing the load: error trace export: 1 of 2 trace files settled within 1200 s
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz time = 23.35 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz backend=ParserBackend.JSON in 71.04 seconds; current PID:1466
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz in 81.88 seconds; current PID:1466
+leaving parse_multiple_ranks duration=84.08 seconds
+leaving parse_traces duration=84.08 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['7e48766ae070_1506.1794686750477569094.pt.trace.json.gz']; HTA ok
+  done: ok 4/4 measured, P95 TTFT 0.10266773245, P95 TPOT 0.04195222615264706, send-lag P99 1.07 ms, SLO PASS, relaxed PASS
+[p7e-l-fp16tp2-profile-r1 rep 1] 20261114T202717-8e7d14d: trace text-r1-n24-s1-ec374b59 (24 requests @ 1 req/s)
+  server pid 1793 healthy after 128.9 s
+  waiting for the trace export (2 rank file(s)) before stopping the server ...
+  trace export: 0 file(s), 0.0 MB, 1200 s
+  profiler window bracketing the load: error trace export: 0 of 2 trace files settled within 1200 s
+  profile: NO TRACE WRITTEN; HTA -
+  done: ok 4/4 measured, P95 TTFT 0.1230993653, P95 TPOT 0.041287974419882356, send-lag P99 1.72 ms, SLO PASS, relaxed PASS
+[p7e-l-fp16tp2-profile-r1 rep 2] 20261114T205006-8e7d14d: trace text-r1-n24-s1-ec374b59 (24 requests @ 1 req/s)
+  server pid 2054 healthy after 129.0 s
+  waiting for the trace export (2 rank file(s)) before stopping the server ...
+  trace export: 1 file(s), 70.5 MB, 1200 s
+  profiler window bracketing the load: error trace export: 1 of 2 trace files settled within 1200 s
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz time = 21.64 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz backend=ParserBackend.JSON in 66.69 seconds; current PID:1466
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz in 77.30 seconds; current PID:1466
+leaving parse_multiple_ranks duration=79.30 seconds
+leaving parse_traces duration=79.30 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  profile: ['7e48766ae070_2072.1794689596275177883.pt.trace.json.gz']; HTA ok
+  done: ok 4/4 measured, P95 TTFT 0.1283637031, P95 TPOT 0.04177818420341176, send-lag P99 1.20 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d
+  results/p7e-l-fp16tp2-profile-r1/20261114T202717-8e7d14d
+  results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d
+==== 21:14:45 run --config configs/experiments/p7/p7e-l-fp16tp2-profile-r4.yaml
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 145.21it/s]
+[p7e-l-fp16tp2-profile-r4 rep 0] 20261114T211450-8e7d14d: trace text-r4-n40-s1-ec374b59 (40 requests @ 4 req/s)
+  server pid 2331 healthy after 129.3 s
+  waiting for the trace export (2 rank file(s)) before stopping the server ...
+  trace export: 0 file(s), 0.0 MB, 1219 s
+  profiler window bracketing the load: error trace export: 0 of 2 trace files settled within 1200 s
+  profile: NO TRACE WRITTEN; HTA -
+  done: ok 20/20 measured, P95 TTFT 0.18552150335, P95 TPOT 0.05864566055165441, send-lag P99 1.16 ms, SLO PASS, relaxed PASS
+[p7e-l-fp16tp2-profile-r4 rep 1] 20261114T225740-8e7d14d: trace text-r4-n40-s1-ec374b59 (40 requests @ 4 req/s)
+  server pid 2585 healthy after 131.5 s
+  waiting for the trace export (2 rank file(s)) before stopping the server ...
+  trace export: 0 file(s), 0.0 MB, 1222 s
+  profiler window bracketing the load: error trace export: 0 of 2 trace files settled within 1200 s
+  profile: NO TRACE WRITTEN; HTA -
+  done: ok 20/20 measured, P95 TTFT 0.2122409158, P95 TPOT 0.06047083301599265, send-lag P99 1.50 ms, SLO PASS, relaxed PASS
+[p7e-l-fp16tp2-profile-r4 rep 2] 20261115T001809-8e7d14d: trace text-r4-n40-s1-ec374b59 (40 requests @ 4 req/s)
+  server pid 2839 healthy after 132.3 s
+  waiting for the trace export (2 rank file(s)) before stopping the server ...
+  trace export: 0 file(s), 0.0 MB, 1252 s
+  profiler window bracketing the load: error trace export: 0 of 2 trace files settled within 1200 s
+  profile: NO TRACE WRITTEN; HTA -
+  done: ok 20/20 measured, P95 TTFT 0.18969320705, P95 TPOT 0.061184955045098036, send-lag P99 1.22 ms, SLO PASS, relaxed PASS
+run directories:
+  results/p7e-l-fp16tp2-profile-r4/20261114T211450-8e7d14d
+  results/p7e-l-fp16tp2-profile-r4/20261114T225740-8e7d14d
+  results/p7e-l-fp16tp2-profile-r4/20261115T001809-8e7d14d
+==== 01:24:14 roofs --exp-id p7e-roofs --phase 7 --sustained
+sustained test on cuda:0: 60 s of n=8192 matmuls ...
+sustained test on cuda:1: 60 s of n=8192 matmuls ...
+sustained cuda:0 (GPU-3f4f1871-01fe-53ca-d788-2f1c38d92ea8): 30.63 TFLOP/s over 60.0 s, SM clock p50 585.0 MHz, power p50 67.704 W, temp p50 78.0 C, throttle ['sw_power_cap']
+sustained cuda:1 (GPU-9e3f7810-5d60-4ada-e43d-cff771aa3c00): 31.45 TFLOP/s over 60.1 s, SM clock p50 615.0 MHz, power p50 67.648 W, temp p50 69.0 C, throttle ['sw_power_cap']
+roofs on Tesla T4: copy 234.5 GB/s, read 269.1 GB/s, FP16 matmul 41.60 TFLOP/s (n=2048) -> results/p7e-roofs/20261115T012417-8e7d14d
+==== 01:26:27 analyze p7e-l-fp16tp2-profile-r1
+20261114T200215-8e7d14d: consistent; P95 TTFT 0.10266773245, P95 TPOT 0.04195222615264706, SLO PASS
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz time = 22.71 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz backend=ParserBackend.JSON in 71.76 seconds; current PID:3117
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz in 82.72 seconds; current PID:3117
+leaving parse_multiple_ranks duration=84.89 seconds
+leaving parse_traces duration=84.89 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['7e48766ae070_1506.1794686750477569094.pt.trace.json.gz']: GPU busy 0.70153486525286, HTA ok
+20261114T202717-8e7d14d: consistent; P95 TTFT 0.1230993653, P95 TPOT 0.041287974419882356, SLO PASS
+20261114T205006-8e7d14d: consistent; P95 TTFT 0.1283637031, P95 TPOT 0.04177818420341176, SLO PASS
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz time = 21.42 seconds 
+Rounding down ns resolution events due to issue with events overlapping. ts dtype = float64, dur dtype = float64.Please see https://github.com/pytorch/pytorch/pull/122425
+Parsed /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz backend=ParserBackend.JSON in 66.99 seconds; current PID:3117
+Overall parsing of /kaggle/working/capstone-llm-serving/results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz in 77.61 seconds; current PID:3117
+leaving parse_multiple_ranks duration=79.65 seconds
+leaving parse_traces duration=79.65 seconds
+ProfilerStep not found in the trace. The analysis result may not be accurate.
+  traces ['7e48766ae070_2072.1794689596275177883.pt.trace.json.gz']: GPU busy 0.6788472739505492, HTA ok
+aggregate -> results/p7e-l-fp16tp2-profile-r1/aggregate.json
+==== 01:30:21 analyze p7e-l-fp16tp2-profile-r4
+20261114T211450-8e7d14d: consistent; P95 TTFT 0.18552150335, P95 TPOT 0.05864566055165441, SLO PASS
+20261114T225740-8e7d14d: consistent; P95 TTFT 0.2122409158, P95 TPOT 0.06047083301599265, SLO PASS
+20261115T001809-8e7d14d: consistent; P95 TTFT 0.18969320705, P95 TPOT 0.061184955045098036, SLO PASS
+aggregate -> results/p7e-l-fp16tp2-profile-r4/aggregate.json
+==== 01:30:21 !du -k results/p7e-l-fp16tp2-profile-r*/*/traces/* 2>/dev/null
+73932	results/p7e-l-fp16tp2-profile-r1/20261114T200215-8e7d14d/traces/7e48766ae070_1506.1794686750477569094.pt.trace.json.gz
+68844	results/p7e-l-fp16tp2-profile-r1/20261114T205006-8e7d14d/traces/7e48766ae070_2072.1794689596275177883.pt.trace.json.gz
+==== 01:30:21 !cat results/p7e-l-fp16tp2-profile-r*/*/hta/comm_share.json 2>/dev/null | head -80
+{
+  "ranks": [
+    "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz"
+  ],
+  "per_rank": {
+    "7e48766ae070_1506.1794686750477569094.pt.trace.json.gz": {
+      "decode": {
+        "n": 505,
+        "comm_us_median": 1965.2140000000002,
+        "span_us_median": 40642.07470703125,
+        "share_median": 0.047360372225549494,
+        "share_of_total": 0.04831398669989165,
+        "all_reduces_per_forward_median": 75,
+        "decode_rows_median": 2
+      },
+      "mixed": {
+        "n": 20,
+        "comm_us_median": 18487.966,
+        "span_us_median": 74632.41796875,
+        "share_median": 0.2385536290880323,
+        "share_of_total": 0.16581493281724372,
+        "all_reduces_per_forward_median": 75.0,
+        "decode_rows_median": 4.0
+      },
+      "prefill": {
+        "n": 4,
+        "comm_us_median": 18145.232,
+        "span_us_median": 69769.81860351562,
+        "share_median": 0.2064713012666998,
+        "share_of_total": 0.03287950799929237,
+        "all_reduces_per_forward_median": 75.0,
+        "decode_rows_median": 0.0
+      }
+    }
+  },
+  "rule": "comm = NCCL / custom all-reduce kernel time inside each forward (includes waiting for the other rank); share = comm / forward GPU span"
+}
+{
+  "ranks": [
+    "7e48766ae070_2072.1794689596275177883.pt.trace.json.gz"
+  ],
+  "per_rank": {
+    "7e48766ae070_2072.1794689596275177883.pt.trace.json.gz": {
+      "decode": {
+        "n": 507,
+        "comm_us_median": 1614.329,
+        "span_us_median": 40123.08984375,
+        "share_median": 0.03990059191826405,
+        "share_of_total": 0.04039908876514336,
+        "all_reduces_per_forward_median": 75,
+        "decode_rows_median": 2
+      },
+      "mixed": {
+        "n": 19,
+        "comm_us_median": 16551.290000000005,
+        "span_us_median": 74862.87890625,
+        "share_median": 0.2109259078071432,
+        "share_of_total": 0.09433513162995344,
+        "all_reduces_per_forward_median": 75,
+        "decode_rows_median": 4
+      },
+      "prefill": {
+        "n": 4,
+        "comm_us_median": 24520.767999999996,
+        "span_us_median": 89818.21923828125,
+        "share_median": 0.1787774111037449,
+        "share_of_total": 0.036160538426986855,
+        "all_reduces_per_forward_median": 75.0,
+        "decode_rows_median": 0.0
+      }
+    }
+  },
+  "rule": "comm = NCCL / custom all-reduce kernel time inside each forward (includes waiting for the other rank); share = comm / forward GPU span"
+}
+==== batch p7e summary
+rc=0 353s  !python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+rc=0 77s  !python platforms/kaggle/fetch_weights.py configs/models/llm_l.yaml
+rc=0 136s  roofs --exp-id p7e-roofs --phase 7 --sustained
+rc=0 4354s  run --config configs/experiments/p7/p7e-l-fp16tp2-profile-r1.yaml
+rc=0 14969s  run --config configs/experiments/p7/p7e-l-fp16tp2-profile-r4.yaml
+rc=0 133s  roofs --exp-id p7e-roofs --phase 7 --sustained
+rc=0 234s  analyze p7e-l-fp16tp2-profile-r1
+rc=0 0s  analyze p7e-l-fp16tp2-profile-r4
+rc=0 0s  !du -k results/p7e-l-fp16tp2-profile-r*/*/traces/* 2>/dev/null
+rc=0 0s  !cat results/p7e-l-fp16tp2-profile-r*/*/hta/comm_share.json 2>/dev/null | head -80
+name, memory.used [MiB]
+Tesla T4, 0 MiB
+Tesla T4, 0 MiB

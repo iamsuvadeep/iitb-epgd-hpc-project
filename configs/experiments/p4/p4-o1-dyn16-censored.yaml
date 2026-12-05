@@ -1,0 +1,20 @@
+# P4-AC3: SPEC 7.3 (v1.4) censored strict test for the O1 setting dynamic(16, 0 ms): 3 runs on the P3 low-load trace
+# text-r0.05-n70-s1 (lambda = 0.05 req/s, about 2x the baseline's strict capacity). If the median P95 TTFT exceeds
+# 1.0 s the strict capacity is "< 0.05 req/s (< 0.5 users), censored"; if it meets the strict SLO a strict sweep or a
+# CR is needed. Run for both swept settings (student's choice in the P4 plan).
+exp_id: p4-o1-dyn16-censored
+phase: 4
+description: O1 dynamic(16, 0 ms), Llama-3.2-3B FP16 on 1x T4, censored strict test at 0.05 req/s (P4-AC3).
+backend: configs/backends/hf_batched_t4_dyn16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r0.05-n70-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+censored_strict: true
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10

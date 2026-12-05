@@ -1,0 +1,18 @@
+# P3-AC7c harness check (M1, fake backend): validation (b) of SPEC 7.5 step 3: one real open-loop run at the replay
+# capacity, rounded down to 0.001 req/s (rate and trace planned by results/p3-fake-replay/replay.json).
+exp_id: p3-fake-replay-b
+phase: 3
+description: Fake backend (hash lengths), one real run at the replay capacity 2.066 req/s, validation (b) for AC7c.
+backend: configs/backends/fake_replay.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r2.066-n120-s1-ec374b59.jsonl
+slo: text
+repeats: 1
+replay_validation: true
+loadgen:
+  request_timeout_s: 120
+telemetry:
+  enabled: true
+  hz: 10

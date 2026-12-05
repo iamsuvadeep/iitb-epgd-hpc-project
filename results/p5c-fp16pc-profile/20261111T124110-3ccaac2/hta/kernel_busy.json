@@ -1,0 +1,116 @@
+{
+  "f41013c7aafd_1252.1794400954622666263.pt.trace.json.gz": {
+    "has_gpu_events": true,
+    "gpu_span_us": 1926988.3032226562,
+    "gpu_busy_us": 1401567.0717773438,
+    "gpu_idle_us": 525421.2314453125,
+    "busy_frac": 0.7273355367198604,
+    "time_by_category_us": {
+      "gpu_memcpy": 1930.970000000006,
+      "kernel": 1397879.5269999944,
+      "gpu_memset": 1756.534999999984
+    },
+    "n_kernels": 10524,
+    "kernel_dur_us_mean": 132.82777717597818,
+    "kernel_dur_us_median": 15.872,
+    "n_gaps": 13396,
+    "gap_us_median": 0.92822265625,
+    "gap_us_total": 525421.2314453125,
+    "n_kernel_launch_calls": 3649,
+    "launch_cpu_us_total": 49541.028000000144,
+    "launch_cpu_us_mean": 13.57660400109623,
+    "top_kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn",
+        "count": 917,
+        "total_us": 553059.8330000008,
+        "share_of_busy": 0.39460104631215337
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn",
+        "count": 2660,
+        "total_us": 511598.4819999995,
+        "share_of_busy": 0.365018907979363
+      },
+      {
+        "name": "void vllm::paged_attention_v1_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false>(unsigned short*, unsigned short const*, unsigned short const*, unsigned short con",
+        "count": 588,
+        "total_us": 117657.88799999995,
+        "share_of_busy": 0.08394738316076204
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        "count": 196,
+        "total_us": 49057.48699999999,
+        "share_of_busy": 0.035001883240442865
+      },
+      {
+        "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half ",
+        "count": 12,
+        "total_us": 35853.448000000004,
+        "share_of_busy": 0.025580971986259513
+      },
+      {
+        "name": "_fwd_kernel",
+        "count": 364,
+        "total_us": 26023.782999999974,
+        "share_of_busy": 0.01856763299026347
+      },
+      {
+        "name": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, c10::Half*, c10::Half const*, float, int, int)",
+        "count": 1904,
+        "total_us": 15320.63,
+        "share_of_busy": 0.010931071590153532
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn",
+        "count": 28,
+        "total_us": 15282.064,
+        "share_of_busy": 0.010903555247356542
+      },
+      {
+        "name": "void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",
+        "count": 952,
+        "total_us": 14091.27399999998,
+        "share_of_busy": 0.010053941965210889
+      },
+      {
+        "name": "void vllm::reshape_and_cache_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, int, int, ",
+        "count": 952,
+        "total_us": 10083.307000000004,
+        "share_of_busy": 0.007194309286399861
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+        "count": 34,
+        "total_us": 9715.441,
+        "share_of_busy": 0.006931841647563634
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::LogSoftMaxForwardEpilogue>(float*, float const*, int)",
+        "count": 34,
+        "total_us": 9324.141000000001,
+        "share_of_busy": 0.006652654152452332
+      },
+      {
+        "name": "void vllm::rotary_embedding_kernel<c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, int, int, int)",
+        "count": 952,
+        "total_us": 5619.426999999992,
+        "share_of_busy": 0.00400938857166067
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> > >(at::TensorIteratorBase&, at::n",
+        "count": 34,
+        "total_us": 4647.942999999999,
+        "share_of_busy": 0.0033162472874779286
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<lon",
+        "count": 34,
+        "total_us": 4567.401,
+        "share_of_busy": 0.0032587816109349832
+      }
+    ],
+    "convention": "times in microseconds; span = first GPU event start to last GPU event end; busy = union of kernel/memcpy/memset intervals"
+  }
+}

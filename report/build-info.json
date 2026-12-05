@@ -1,0 +1,29 @@
+{
+  "source": "report/report.md",
+  "source_sha256": "2ff3a240eb2da055797af3b566623e5db2e97d9c86f413e57e32a711a5bf82d0",
+  "html": "report/report.html",
+  "html_bytes": 3510338,
+  "main_text_words": 9858,
+  "figures": [
+    "figures/F1_batch_p4-batchbench_20261110t065224-7af9183.png",
+    "figures/F2_latency_kaggle_meta-llama-llama-3-2-3b-instruct_p7.png",
+    "figures/F3_capacity_kaggle_meta-llama-llama-3-2-3b-instruct.png",
+    "figures/F4_memory_p5.png",
+    "figures/F5_waterfall.png",
+    "figures/F6_hta_temporal.png",
+    "figures/F7_multigpu.png",
+    "figures/F8_speech_stages.png",
+    "figures/Fq_quality.png",
+    "figures/HoL_p7a-o1-dyn16-recheck_20261112t214942-8b850d0.png",
+    "figures/R_roofline_p3.png",
+    "figures/R_roofline_p4.png",
+    "figures/R_roofline_p5.png",
+    "figures/R_roofline_p6.png",
+    "figures/R_roofline_p7a.png",
+    "figures/R_roofline_p7b.png"
+  ],
+  "pdf": "report/report.pdf",
+  "pdf_pages_total": 32,
+  "pdf_pages_main_text": 28,
+  "chrome": "Google Chrome"
+}

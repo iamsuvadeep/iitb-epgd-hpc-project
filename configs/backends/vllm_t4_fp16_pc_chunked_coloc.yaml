@@ -1,0 +1,17 @@
+# P6: the best LLM-S configuration (SPEC 6.2 v1.6: vLLM FP16, prefix caching ON, chunked prefill ON, 512-token budget) for CO-LOCATION
+# with the Whisper ASR server on one T4. Only gpu_memory_utilization differs from vllm_t4_fp16_pc_chunked.yaml: 0.70 instead of 0.90,
+# so ~4.5 GB stay free for Whisper (FP16 weights ~1.6 GB + activations + its CUDA context). Prediction: KV cache ~1 400 blocks
+# instead of 3 428 (P5 used 4-11 % of 3 428 at capacity, docs/analysis/P5-engine-quant.md). Student-approved (P6 plan). The vLLM
+# server starts BEFORE the ASR server, so its memory profiling sees an otherwise empty card.
+name: vllm
+host: 127.0.0.1
+port: 8133
+model: configs/models/llm_s.yaml
+device: cuda
+python: .venv-vllm/bin/python
+max_model_len: 2048
+max_num_seqs: 256
+gpu_memory_utilization: 0.70
+enable_prefix_caching: true
+enable_chunked_prefill: true
+max_num_batched_tokens: 512

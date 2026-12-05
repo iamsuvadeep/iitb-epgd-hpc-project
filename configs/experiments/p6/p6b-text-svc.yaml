@@ -1,0 +1,22 @@
+# P6-AC2 (batch p6b): the text-mode reference for the end-to-end chrF++ comparison, same session and card as p6b-speech-svc: the same
+# LLM-S configuration (best, SPEC 6.2 v1.6, at gpu_memory_utilization 0.70), the same 265 test samples, gold English transcripts
+# instead of ASR text. Back to back (service-time runs, never a load test).
+exp_id: p6b-text-svc
+phase: 6
+description: Text mode back to back, full test manifest; best LLM-S at gmu 0.70 (reference for the speech chrF++ delta).
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r1-n265-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  mode: back_to_back
+  warmup_split: dev
+  warmup_n: 20
+  warmup_seed: 1
+  request_timeout_s: 300
+telemetry:
+  enabled: true
+  hz: 10

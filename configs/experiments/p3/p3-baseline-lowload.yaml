@@ -1,0 +1,19 @@
+# P3-AC3(a): baseline at low load on the T4, real open-loop runs. lambda = 0.05 req/s, 70 requests = 20 warm-up +
+# 50 measured (SPEC 7.1 exception for low-load latency points named in PHASES), ~23 min per repeat.
+# Also replay validation check (a) (SPEC 7.5 step 3).
+exp_id: p3-baseline-lowload
+phase: 3
+description: Baseline hf_sequential, Llama-3.2-3B FP16 on 1x T4, low load 0.05 req/s (AC3a).
+series: p3-t4-hf_sequential
+backend: configs/backends/hf_sequential_t4.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r0.05-n70-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10

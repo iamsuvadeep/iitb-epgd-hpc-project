@@ -1,0 +1,115 @@
+{
+  "serving.pt.trace.json.gz": {
+    "has_gpu_events": true,
+    "gpu_span_us": 3001432.5307617188,
+    "gpu_busy_us": 1312270.521484375,
+    "gpu_idle_us": 1689162.0092773438,
+    "busy_frac": 0.4372147326434622,
+    "time_by_category_us": {
+      "kernel": 1311926.6440000697,
+      "gpu_memcpy": 344.3180000000006
+    },
+    "n_kernels": 64840,
+    "kernel_dur_us_mean": 20.233291856879546,
+    "kernel_dur_us_median": 2.784,
+    "n_gaps": 65119,
+    "gap_us_median": 21.72802734375,
+    "gap_us_total": 1689162.0092773438,
+    "n_kernel_launch_calls": 64840,
+    "launch_cpu_us_total": 517349.9970000004,
+    "launch_cpu_us_mean": 7.9788710209747125,
+    "top_kernels": [
+      {
+        "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half ",
+        "count": 7880,
+        "total_us": 1048976.6080000037,
+        "share_of_busy": 0.7993600334887152
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()(",
+        "count": 2240,
+        "total_us": 49540.551999999865,
+        "share_of_busy": 0.03775178302714753
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::AUnary",
+        "count": 2320,
+        "total_us": 41346.454999999645,
+        "share_of_busy": 0.031507569760258425
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::de",
+        "count": 5720,
+        "total_us": 23750.279000000446,
+        "share_of_busy": 0.018098615042525922
+      },
+      {
+        "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float, float, float, float, false, true, false, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<float con",
+        "count": 1120,
+        "total_us": 21217.129999999957,
+        "share_of_busy": 0.016168259251911104
+      },
+      {
+        "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float, float, float, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<float cons",
+        "count": 1120,
+        "total_us": 17738.053000000025,
+        "share_of_busy": 0.01351707038266441
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 128, 1>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::n",
+        "count": 2240,
+        "total_us": 16347.679000000036,
+        "share_of_busy": 0.012457552564320623
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c10::Half)#1}, a",
+        "count": 4600,
+        "total_us": 13932.077000000145,
+        "share_of_busy": 0.01061677205416523
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float> > >(at::TensorI",
+        "count": 4480,
+        "total_us": 11401.653999999937,
+        "share_of_busy": 0.008688493579131042
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, flo",
+        "count": 2280,
+        "total_us": 9711.989000000085,
+        "share_of_busy": 0.007400904646562027
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::",
+        "count": 2240,
+        "total_us": 6849.39700000007,
+        "share_of_busy": 0.005219500772030125
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::Half>, at::detail::Array<char*, 3>)",
+        "count": 4480,
+        "total_us": 6046.90699999983,
+        "share_of_busy": 0.004607972899642576
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::neg_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#8}::operator()() const:",
+        "count": 2240,
+        "total_us": 5507.64900000002,
+        "share_of_busy": 0.004197037813339008
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<bool, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::op",
+        "count": 1160,
+        "total_us": 5087.310000000011,
+        "share_of_busy": 0.0038767235236264394
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3> >(int, at::na",
+        "count": 3400,
+        "total_us": 4825.30899999998,
+        "share_of_busy": 0.003677068806317337
+      }
+    ],
+    "convention": "times in microseconds; span = first GPU event start to last GPU event end; busy = union of kernel/memcpy/memset intervals"
+  }
+}

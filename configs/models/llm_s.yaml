@@ -1,0 +1,12 @@
+# LLM-S (SPEC 4.4 primary). Gated on Hugging Face: needs access approval.
+id: meta-llama/Llama-3.2-3B-Instruct
+revision: 0cb88a4f764b7a12671c53f0838cd831a0843b95  # main on 2026-11-09 (P2): tokenizer verified; weights in P3
+role: llm_s
+dtype: float16
+tokenizer: meta-llama/Llama-3.2-3B-Instruct
+# Ungated byte-copy of the tokenizer, used ONLY for offline token counting while access is pending.
+tokenizer_mirror: unsloth/Llama-3.2-3B-Instruct
+# The Llama 3.x chat template inserts today's date into the system header unless date_string is given; that would
+# change the "shared" prefix every day. Pin it to the template's own fallback value.
+chat_template_kwargs:
+  date_string: "26 Jul 2024"

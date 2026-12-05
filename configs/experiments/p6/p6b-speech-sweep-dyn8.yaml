@@ -1,0 +1,28 @@
+# P6-AC4/AC5 (batch p6b): speech capacity at the speech SLO (SPEC 5.3: P95 TTFT_speech <= 1.5 s, P95 TPOT <= 100 ms, success >= 99 %),
+# ASR dynamic batching (up to 8 queued utterances per Whisper call, no extra wait; the P6-AC5 improvement) + the best LLM-S configuration (SPEC 6.2 v1.6) at gpu_memory_utilization 0.70, co-located on one T4.
+# 60 s window rule (SPEC 7.1 v1.6): n_measured >= max(200, ceil(60 x rate)); speech traces come from the 265 test utterances only
+# (SPEC 4.1), so the largest valid probe is ~3.96 req/s (runner limit). If the SLO still holds there the result is an open upper
+# bracket (a CR would be needed to go higher). The none/dyn8 pair runs in one session on one card (SPEC 7.2 v1.5).
+exp_id: p6b-speech-sweep-dyn8
+phase: 6
+series: p6b-speech-dyn8
+description: Speech capacity sweep, ASR dynamic batching (up to 8 queued utterances per Whisper call, no extra wait; the P6-AC5 improvement), best LLM-S at gmu 0.70, one T4 (P6-AC4/AC5).
+backend: configs/backends/vllm_t4_fp16_pc_chunked_coloc.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: speech
+  trace: results/traces/speech-r2-n223-s1-ec374b59.jsonl
+slo: speech
+repeats: 3
+loadgen:
+  request_timeout_s: 600
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 2
+  window_s: 60
+  seed: 1
+speech:
+  asr: configs/backends/asr_whisper_t4_dyn8.yaml
+  gateway_port: 8150

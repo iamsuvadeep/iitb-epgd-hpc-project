@@ -1,0 +1,4 @@
+rank,stream,idle_category,idle_time,idle_time_ratio
+0,7,host_wait,360091.0,0.83
+0,7,kernel_wait,74151.0,0.17
+0,7,other,0.0,0.0

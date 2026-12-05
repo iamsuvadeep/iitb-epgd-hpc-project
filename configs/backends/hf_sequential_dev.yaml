@@ -1,0 +1,8 @@
+# Baseline backend (SPEC 6.1) with the dev model on the M1 GPU (MPS). Dev-only numbers.
+name: hf_sequential
+host: 127.0.0.1
+port: 8102
+model: configs/models/dev.yaml
+device: mps
+# eager attention: on macOS 13.2 the MPS SDPA path crashes inside MPSGraph (see docs/notes/P2-baseline-harness.md).
+attn_implementation: eager

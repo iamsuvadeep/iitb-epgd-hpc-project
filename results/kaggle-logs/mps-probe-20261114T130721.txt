@@ -1,0 +1,38 @@
+== date
+2026-11-14T13:07:21Z
+== which nvidia-cuda-mps-control
+/opt/bin/nvidia-cuda-mps-control
+== compute mode
+0, Default
+1, Default
+== id
+uid=0(root) gid=0(root) groups=0(root)
+== start
+MPS: control daemon up (pipe /tmp/nvidia-mps, GPUs 0)
+== two CUDA client processes (FP16 matmul each), then the server list
+5377
+client 2 ok
+client 1 ok
+== mps log tail
+[2026-11-14 13:07:24.370 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.370 Control  5361] User did not send valid credentials
+[2026-11-14 13:07:24.370 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.371 Control  5361] NEW CLIENT 5368 from user 0: Server is not ready, push client to pending list
+[2026-11-14 13:07:24.371 Control  5377] Starting new server 5377 for user 0
+[2026-11-14 13:07:24.377 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.630 Control  5361] NEW SERVER 5377: Ready
+[2026-11-14 13:07:24.630 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.630 Control  5361] User did not send valid credentials
+[2026-11-14 13:07:24.631 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.631 Control  5361] NEW CLIENT 5367 from user 0: Server already exists
+[2026-11-14 13:07:24.722 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.722 Control  5361] NEW UI
+[2026-11-14 13:07:24.722 Control  5361] Cmd:get_server_list
+[2026-11-14 13:07:24.722 Control  5361] 5377
+[2026-11-14 13:07:24.723 Control  5361] UI closed
+[2026-11-14 13:07:24.756 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.756 Control  5361] NEW CLIENT 5368 from user 0: Server already exists
+[2026-11-14 13:07:24.760 Control  5361] Accepting connection...
+[2026-11-14 13:07:24.760 Control  5361] NEW CLIENT 5367 from user 0: Server already exists
+MPS: stopped
+RESULT: MPS usable

@@ -1,0 +1,116 @@
+{
+  "ca9d14f11a16_5944.1794345667433256726.pt.trace.json.gz": {
+    "has_gpu_events": true,
+    "gpu_span_us": 1947970.5776367188,
+    "gpu_busy_us": 1593502.353515625,
+    "gpu_idle_us": 354468.22412109375,
+    "busy_frac": 0.8180320441229995,
+    "time_by_category_us": {
+      "gpu_memcpy": 2195.5470000000005,
+      "kernel": 1589020.0870000052,
+      "gpu_memset": 2286.7110000000025
+    },
+    "n_kernels": 11577,
+    "kernel_dur_us_mean": 137.256637038957,
+    "kernel_dur_us_median": 15.872,
+    "n_gaps": 14589,
+    "gap_us_median": 1.02392578125,
+    "gap_us_total": 354468.22412109375,
+    "n_kernel_launch_calls": 2925,
+    "launch_cpu_us_total": 34036.68699999995,
+    "launch_cpu_us_mean": 11.63647418803417,
+    "top_kernels": [
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn",
+        "count": 997,
+        "total_us": 584865.7679999986,
+        "share_of_busy": 0.36703163111723874
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn",
+        "count": 2884,
+        "total_us": 577325.4210000013,
+        "share_of_busy": 0.36229969772325177
+      },
+      {
+        "name": "void vllm::paged_attention_v1_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false>(unsigned short*, unsigned short const*, unsigned short const*, unsigned short con",
+        "count": 756,
+        "total_us": 156853.09699999995,
+        "share_of_busy": 0.0984329245915117
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        "count": 196,
+        "total_us": 57931.66399999999,
+        "share_of_busy": 0.03635492842052583
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x64_ldg8_f2f_stages_32x1_tn",
+        "count": 10,
+        "total_us": 39928.634,
+        "share_of_busy": 0.025057154080700566
+      },
+      {
+        "name": "_fwd_kernel",
+        "count": 280,
+        "total_us": 25845.597,
+        "share_of_busy": 0.016219365439265776
+      },
+      {
+        "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half ",
+        "count": 8,
+        "total_us": 23980.444,
+        "share_of_busy": 0.015048891485534201
+      },
+      {
+        "name": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, c10::Half*, c10::Half const*, float, int, int)",
+        "count": 2072,
+        "total_us": 17341.125000000036,
+        "share_of_busy": 0.010882396854790713
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn",
+        "count": 28,
+        "total_us": 16852.795,
+        "share_of_busy": 0.010575946099369692
+      },
+      {
+        "name": "void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",
+        "count": 1036,
+        "total_us": 14801.068000000023,
+        "share_of_busy": 0.009288387913168458
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+        "count": 37,
+        "total_us": 10226.357000000005,
+        "share_of_busy": 0.006417534920760148
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::LogSoftMaxForwardEpilogue>(float*, float const*, int)",
+        "count": 37,
+        "total_us": 10127.318,
+        "share_of_busy": 0.006355383145595522
+      },
+      {
+        "name": "void vllm::reshape_and_cache_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, int, int, ",
+        "count": 1036,
+        "total_us": 9671.179000000002,
+        "share_of_busy": 0.006069133803701767
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_tn",
+        "count": 56,
+        "total_us": 6813.0970000000025,
+        "share_of_busy": 0.004275548752701103
+      },
+      {
+        "name": "void vllm::rotary_embedding_kernel<c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, int, int, int)",
+        "count": 1036,
+        "total_us": 6754.341000000005,
+        "share_of_busy": 0.004238676513466333
+      }
+    ],
+    "convention": "times in microseconds; span = first GPU event start to last GPU event end; busy = union of kernel/memcpy/memset intervals"
+  }
+}

@@ -1,0 +1,18 @@
+# needs-vllm
+# P6 session A (Kaggle, GPU T4 x1, ONE session, ONE card): P6-AC0(c), the v1.6 re-check of the four P5 vLLM capacities under the 60 s
+# steady-state window (SPEC 7.1 v1.6, ADR-013), traces with n > 265 from the text load pool (built by setup.sh). Each sweep starts from its
+# P5 session-2 bracket (3 runs per point) and continues the SPEC 7.3 search only if the capacity moved. Same backend configs and client
+# (aiohttp, 2 workers) as P5. Predicted ~1.5 GPU-h (24 runs x ~140 s + setup; a prediction, docs/notes/P6-speech.md). Order: the P5 pairs
+# adjacent (prefix off/on, FP16/INT4), the best configuration last; roofs at both ends.
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+!python platforms/kaggle/fetch_weights.py configs/models/llm_s_int4.yaml
+roofs --exp-id p6a-roofs --phase 6
+sweep --config configs/experiments/p6/p6a-fp16-recheck.yaml
+sweep --config configs/experiments/p6/p6a-fp16pc-recheck.yaml
+sweep --config configs/experiments/p6/p6a-int4pc-recheck.yaml
+sweep --config configs/experiments/p6/p6a-fp16pc-chk-recheck.yaml
+roofs --exp-id p6a-roofs --phase 6
+analyze p6a-fp16-recheck
+analyze p6a-fp16pc-recheck
+analyze p6a-int4pc-recheck
+analyze p6a-fp16pc-chk-recheck

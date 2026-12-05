@@ -1,0 +1,12 @@
+# P3 batch A (Kaggle, GPU T4 x1). Predicted ~2.4 GPU-h (a prediction, see PROGRESS). One command per line.
+# default test suite on Kaggle (P2 verifier note 6, figures fix 42ef3d1); output kept in the log
+!python -m pytest -q -p no:cacheprovider 2>&1 | tail -5
+roofs --exp-id p3-roofs
+run --config configs/experiments/p3/p3-baseline-svc.yaml
+run --config configs/experiments/p3/p3-baseline-lowload.yaml
+run --config configs/experiments/p3/p3-baseline-profile.yaml
+analyze p3-baseline-svc
+analyze p3-baseline-lowload
+analyze p3-baseline-profile
+replay --config configs/experiments/p3/p3-baseline-replay.yaml
+!bash platforms/kaggle/vllm_probe.sh

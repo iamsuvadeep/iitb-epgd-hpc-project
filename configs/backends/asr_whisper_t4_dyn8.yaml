@@ -1,0 +1,14 @@
+# P6-AC5 ASR-side improvement: dynamic request batching. When the GPU becomes free, every queued utterance (up to 8) goes into ONE
+# Whisper encoder + decoder call; no extra waiting (max_wait_ms 0), so an utterance arriving at an idle server is never delayed.
+# Only the batching differs from asr_whisper_t4.yaml (the same-session pair, SPEC 7.2).
+name: whisper
+host: 127.0.0.1
+port: 8140
+model: configs/models/asr_whisper_turbo.yaml
+device: cuda
+attn_implementation: sdpa
+batching:
+  kind: dynamic
+  max_batch: 8
+  max_wait_ms: 0
+max_new_tokens: 128

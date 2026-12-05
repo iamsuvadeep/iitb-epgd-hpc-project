@@ -1,0 +1,11 @@
+# P3-AC7c: fake sequential backend with a deterministic per-sample output length (20..60 tokens):
+# S = 10 + (k - 1) * 8 ms, mean ~ 0.32 s. Long enough that the ~5 ms client<->server overhead inside a client-side
+# E2E is a small share of S, as on the T4 (docs/notes/P3-gpu-baseline.md). Harness check only, never a model result.
+name: fake
+host: 127.0.0.1
+port: 8103
+prefill_ms: 10
+per_token_ms: 8
+output_tokens: 60
+length_mode: hash
+output_tokens_min: 20

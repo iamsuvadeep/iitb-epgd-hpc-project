@@ -1,0 +1,17 @@
+# P2-AC9: one fake-backend experiment on a Kaggle T4 notebook (platforms/kaggle/smoke.sh). Checks that the harness
+# installs and runs there (server + loadgen + NVML telemetry + quality + validation). Harness check, not a result.
+exp_id: p2-kaggle-smoke
+phase: 2
+description: Kaggle smoke test, fake backend S = 100 ms, 60 requests at 5 req/s, 3 repeats.
+backend: configs/backends/fake_sweep.yaml
+model: configs/models/fake.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r5-n60-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 60
+telemetry:
+  enabled: true
+  hz: 5

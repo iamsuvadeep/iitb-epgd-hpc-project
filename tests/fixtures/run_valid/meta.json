@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "run_id": "20261110T093000-294e4ce",
+  "exp_id": "p1-fake-example",
+  "repeat": 0,
+  "git_commit": "294e4ce",
+  "git_dirty": false,
+  "config_path": "configs/experiments/p1/fake_example.yaml",
+  "config": {
+    "exp_id": "p1-fake-example"
+  },
+  "platform": "mac",
+  "hardware": {
+    "gpu_name": null,
+    "gpu_count": 0,
+    "driver": null,
+    "cuda": null,
+    "cpu": "Apple M1",
+    "memory_gb": 8.0
+  },
+  "versions": {
+    "python": "3.11.1",
+    "torch": "2.5.1",
+    "transformers": "4.57.6",
+    "llmserve": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "fake",
+      "revision": null,
+      "role": "fake"
+    }
+  ],
+  "trace_id": "text-r0.5-n300-s1-0123abcd",
+  "seed": 1,
+  "start_utc": "2026-11-10T09:30:00Z",
+  "end_utc": "2026-11-10T09:40:00Z",
+  "backend_state": {
+    "method": "restart",
+    "detail": "fresh server process for this run",
+    "server_pid": 4242
+  }
+}

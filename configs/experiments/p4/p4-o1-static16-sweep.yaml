@@ -1,0 +1,25 @@
+# P4-AC3: real SPEC 7.3 capacity sweep at the RELAXED tier (P95 TTFT <= 5 s, TPOT <= 100 ms; SPEC 5.3 v1.4) for the
+# O1 setting static(16, 2 s). n = 225 per probe (warm-up 23, 202 measured >= 200); one run per probe, 3 at the two
+# bracketing points (SPEC 7.1). start_rps 0.2 from the simulator's predicted path (note §5.2, a prediction): it keeps
+# the first doublings below the predicted knee, so a slower-than-predicted GPU still brackets cleanly.
+exp_id: p4-o1-static16-sweep
+phase: 4
+series: p4-o1-static16
+description: O1 static(16, 2 s), Llama-3.2-3B FP16 on 1x T4, relaxed-tier capacity sweep (P4-AC3).
+backend: configs/backends/hf_batched_t4_static16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r0.2-n225-s1-ec374b59.jsonl   # the sweep's start point; probes make their own traces
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+telemetry:
+  enabled: true
+  hz: 10
+sweep:
+  start_rps: 0.2
+  n_requests: 225
+  seed: 1
+  tier: relaxed

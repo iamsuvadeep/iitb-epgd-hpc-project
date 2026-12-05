@@ -1,0 +1,225 @@
+{
+  "run_id": "20261112T191616-8b850d0",
+  "exp_id": "p7a-roofs",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "dtype": "float16",
+  "repeats": 3,
+  "warmup_iters": 5,
+  "memory": {
+    "copy": {
+      "bytes_per_iter": 2147483648,
+      "size_bytes": 1073741824,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.008964420000000927,
+          0.009231379900001002,
+          0.009233686449999823
+        ],
+        "median": 0.009231379900001002,
+        "min": 0.008964420000000927,
+        "max": 0.009233686449999823
+      },
+      "gbps": {
+        "repeats": [
+          239.55634028746735,
+          232.62867212297988,
+          232.57056210740632
+        ],
+        "median": 232.62867212297988,
+        "min": 232.57056210740632,
+        "max": 239.55634028746735
+      },
+      "rule": "bytes moved = 2 x size (each byte read once and written once)"
+    },
+    "read": {
+      "bytes_per_iter": 1073741824,
+      "size_bytes": 1073741824,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.00398150620000024,
+          0.00398203500000136,
+          0.003979784000000564
+        ],
+        "median": 0.00398150620000024,
+        "min": 0.003979784000000564,
+        "max": 0.00398203500000136
+      },
+      "gbps": {
+        "repeats": [
+          269.68231871645344,
+          269.6465058693942,
+          269.79902024829687
+        ],
+        "median": 269.68231871645344,
+        "min": 269.6465058693942,
+        "max": 269.79902024829687
+      },
+      "rule": "bytes moved = size (src.sum(): one streaming read)"
+    }
+  },
+  "matmul": {
+    "2048": {
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "flops_per_iter": 17179869184,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.00039646135000452886,
+          0.00039622069999722953,
+          0.0004690721000031317
+        ],
+        "median": 0.00039646135000452886,
+        "min": 0.00039622069999722953,
+        "max": 0.0004690721000031317
+      },
+      "tflops": {
+        "repeats": [
+          43.33302397271197,
+          43.35934287158678,
+          36.62522069397284
+        ],
+        "median": 43.33302397271197,
+        "min": 36.62522069397284,
+        "max": 43.35934287158678
+      }
+    },
+    "4096": {
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "flops_per_iter": 137438953472,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.00685711014999697,
+          0.006232970749999822,
+          0.006232250500005421
+        ],
+        "median": 0.006232970749999822,
+        "min": 0.006232250500005421,
+        "max": 0.00685711014999697
+      },
+      "tflops": {
+        "repeats": [
+          20.04327631692787,
+          22.050312601259026,
+          22.05286091627422
+        ],
+        "median": 22.050312601259026,
+        "min": 20.04327631692787,
+        "max": 22.05286091627422
+      }
+    },
+    "8192": {
+      "m": 8192,
+      "n": 8192,
+      "k": 8192,
+      "flops_per_iter": 1099511627776,
+      "iters": 20,
+      "s_per_iter": {
+        "repeats": [
+          0.048877583500001265,
+          0.049094756850001885,
+          0.049429116250001924
+        ],
+        "median": 0.049094756850001885,
+        "min": 0.048877583500001265,
+        "max": 0.049429116250001924
+      },
+      "tflops": {
+        "repeats": [
+          22.495212509349432,
+          22.395703702847808,
+          22.244209712650026
+        ],
+        "median": 22.395703702847808,
+        "min": 22.244209712650026,
+        "max": 22.495212509349432
+      }
+    }
+  },
+  "roofs": {
+    "bandwidth_gbps": 232.62867212297988,
+    "bandwidth_rule": "median over repeats of the large-copy bandwidth (primary roof)",
+    "read_bandwidth_gbps": 269.68231871645344,
+    "fp16_tflops": 43.33302397271197,
+    "fp16_tflops_size": 2048,
+    "fp16_rule": "best matrix size, median over repeats",
+    "ridge_flop_per_byte": 186.2755075599788
+  },
+  "nominal": {
+    "bandwidth_gbps": 320.0,
+    "fp16_tflops": 65.0
+  },
+  "torch_cuda_peak_allocated_mb": 2048.0166015625,
+  "gpu": {
+    "source": "nvml",
+    "n_samples": 1269,
+    "achieved_hz": 9.994340843141464,
+    "window_samples": 52,
+    "devices": [
+      "0"
+    ],
+    "gpu_util_mean_pct": 82.5,
+    "mem_util_mean_pct": 41.94230769230769,
+    "mem_used_peak_mb": 2631.1875,
+    "power_mean_w": 62.64557692307692,
+    "sm_clock_mean_mhz": 774.8076923076923,
+    "cpu_util_mean_pct": null,
+    "proc_rss_peak_mb": null,
+    "mps_alloc_peak_mb": null,
+    "mps_driver_peak_mb": null,
+    "temp_mean_c": 58.15384615384615,
+    "temp_peak_c": 60.0,
+    "throttle_share": {
+      "sw_power_cap": 0.8461538461538461
+    }
+  },
+  "sustained": [
+    {
+      "device": "cuda:0",
+      "uuid": "GPU-3de20c73-1fea-1875-1447-9f52c15ea6c3",
+      "duration_s": 60.124640961,
+      "tflops": 30.28361128639615,
+      "n": 8192,
+      "dtype": "float16",
+      "iters": 1656,
+      "n_samples": 601,
+      "sm_clock_mhz_p50": 585.0,
+      "power_w_p50": 66.71,
+      "temp_c_p50": 70.0,
+      "throttle_reasons": [
+        "sw_power_cap"
+      ],
+      "throttle_share": {
+        "sw_power_cap": 1.0
+      },
+      "rule": "medians over the telemetry samples of this GPU inside the synchronised matmul window; reasons active in > 50 % of samples"
+    },
+    {
+      "device": "cuda:1",
+      "uuid": "GPU-d1f50dd3-e900-91cc-851d-52df50acdbfd",
+      "duration_s": 60.161948272,
+      "tflops": 31.142073479064543,
+      "n": 8192,
+      "dtype": "float16",
+      "iters": 1704,
+      "n_samples": 602,
+      "sm_clock_mhz_p50": 600.0,
+      "power_w_p50": 67.704,
+      "temp_c_p50": 59.0,
+      "throttle_reasons": [
+        "sw_power_cap"
+      ],
+      "throttle_share": {
+        "sw_power_cap": 0.9983388704318937
+      },
+      "rule": "medians over the telemetry samples of this GPU inside the synchronised matmul window; reasons active in > 50 % of samples"
+    }
+  ]
+}

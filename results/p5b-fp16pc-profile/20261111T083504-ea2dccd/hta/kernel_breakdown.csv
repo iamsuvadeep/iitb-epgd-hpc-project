@@ -1,0 +1,18 @@
+name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+_fwd_kernel,22249.0,22249.0,22249.0,0.0,22249.0,COMPUTATION,0
+others,54539.0,9578.0,21.0,3061.5051356862577,3408.6875,COMPUTATION,0
+"std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",32821.0,32821.0,32821.0,0.0,32821.0,COMPUTATION,0
+"std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, c10::Half*, c10::Half const*, float, int, int)",10792.0,10792.0,10792.0,0.0,10792.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn,17275.0,17275.0,17275.0,0.0,17275.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn,534041.0,534041.0,534041.0,0.0,534041.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn,15754.0,15754.0,15754.0,0.0,15754.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x64_ldg8_f2f_stages_32x1_tn,87466.0,87466.0,87466.0,0.0,87466.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn,553963.0,553963.0,553963.0,0.0,553963.0,COMPUTATION,0
+turing_fp16_s1688gemm_fp16_64x64_sliced1x4_ldg8_f2f_tn,46918.0,46918.0,46918.0,0.0,46918.0,COMPUTATION,0
+"void vllm::paged_attention_v1_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false>(unsigned short*, unsigned short const*, unsigned short const*, unsigned short const*, int, float, int const*, int const*, int, float const*, int, int, int, float const*, float const*, int, int, int, int, int)",104983.0,104983.0,104983.0,0.0,104983.0,COMPUTATION,0
+Memcpy DtoD (Device -> Device),654.0,4.0,0.0,0.8577972621062165,1.4034334763948497,MEMORY,0
+Memcpy DtoH (Device -> Pageable),8.0,1.0,0.0,0.41734179538380056,0.21621621621621623,MEMORY,0
+Memcpy HtoD (Pageable -> Device),81.0,16.0,-1.0,2.905456680218428,2.1315789473684212,MEMORY,0
+Memcpy HtoD (Pinned -> Device),31.0,2.0,-1.0,0.7930962513424905,0.051580698835274545,MEMORY,0
+Memset (Device),-70.0,3.0,-1.0,0.5513902773621708,-0.043859649122807015,MEMORY,0
+Memset (Unknown),2.0,1.0,0.0,0.1872563351797078,0.03571428571428571,MEMORY,0

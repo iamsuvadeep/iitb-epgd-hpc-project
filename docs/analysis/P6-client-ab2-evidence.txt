@@ -1,0 +1,31 @@
+P6-AC0(b) client A/B (ab2): trace text-r2-n223-s1-ec374b59, server configs/backends/fake_stepped_ab.yaml (M1, fake backend)
+criterion: |median(aiohttp) - median(httpx)| <= max(2 % of httpx, 1 ms) for P50/P95 TTFT and TPOT; the medians use the runs with valid send lag (>= 3 per client)
+
+httpx: 6 runs
+  20261111T150839-855e4f3: TTFT P50 66.18 P95 72.00 ms; TPOT P50 33.01 P95 35.19 ms; send lag P99 12.69 ms (INVALID); ok 200/200; max loop stall 90.97 ms; drift P95 TPOT 35.53 -> 34.39 ms
+  20261111T151441-855e4f3: TTFT P50 66.78 P95 71.11 ms; TPOT P50 33.02 P95 35.15 ms; send lag P99 8.84 ms (valid); ok 200/200; max loop stall 369.8 ms; drift P95 TPOT 35.58 -> 34.41 ms
+  20261111T151641-855e4f3: TTFT P50 66.67 P95 69.87 ms; TPOT P50 33.03 P95 35.17 ms; send lag P99 3.94 ms (valid); ok 200/200; max loop stall 39.28 ms; drift P95 TPOT 35.57 -> 34.36 ms
+  20261111T165011-6122eef: TTFT P50 67.17 P95 71.59 ms; TPOT P50 33.10 P95 35.25 ms; send lag P99 4.13 ms (valid); ok 200/200; max loop stall 63.89 ms; drift P95 TPOT 35.59 -> 34.38 ms
+  20261111T165210-6122eef: TTFT P50 66.46 P95 71.37 ms; TPOT P50 33.17 P95 35.28 ms; send lag P99 10.69 ms (INVALID); ok 200/200; max loop stall 379.19 ms; drift P95 TPOT 35.64 -> 34.61 ms
+  20261111T165813-6122eef: TTFT P50 67.14 P95 70.43 ms; TPOT P50 33.02 P95 35.23 ms; send lag P99 2.16 ms (valid); ok 200/200; max loop stall 17.66 ms; drift P95 TPOT 35.62 -> 34.41 ms
+  valid runs: 4 (invalid runs are kept and listed, never used: SPEC 7.1)
+aiohttp: 6 runs
+  20261111T151039-855e4f3: TTFT P50 63.91 P95 67.75 ms; TPOT P50 33.07 P95 35.16 ms; send lag P99 17.11 ms (INVALID); ok 200/200; max loop stall 296.25 ms; drift P95 TPOT 35.49 -> 34.37 ms
+  20261111T151240-855e4f3: TTFT P50 64.14 P95 70.36 ms; TPOT P50 33.09 P95 35.18 ms; send lag P99 21.36 ms (INVALID); ok 200/200; max loop stall 225.64 ms; drift P95 TPOT 35.58 -> 34.34 ms
+  20261111T151841-855e4f3: TTFT P50 64.25 P95 68.11 ms; TPOT P50 33.02 P95 35.10 ms; send lag P99 3.57 ms (valid); ok 200/200; max loop stall 156.78 ms; drift P95 TPOT 35.58 -> 34.30 ms
+  20261111T164810-6122eef: TTFT P50 64.55 P95 69.66 ms; TPOT P50 33.10 P95 35.13 ms; send lag P99 14.33 ms (INVALID); ok 200/200; max loop stall 224.69 ms; drift P95 TPOT 35.55 -> 34.38 ms
+  20261111T165411-6122eef: TTFT P50 63.85 P95 67.87 ms; TPOT P50 33.11 P95 35.17 ms; send lag P99 4.43 ms (valid); ok 200/200; max loop stall 166.41 ms; drift P95 TPOT 35.55 -> 34.38 ms
+  20261111T165612-6122eef: TTFT P50 64.02 P95 67.55 ms; TPOT P50 33.10 P95 35.16 ms; send lag P99 8.63 ms (valid); ok 200/200; max loop stall 203.8 ms; drift P95 TPOT 35.59 -> 34.36 ms
+  valid runs: 3 (invalid runs are kept and listed, never used: SPEC 7.1)
+
+TTFT P50: httpx 66.960 ms, aiohttp 64.015 ms, diff -2.944 ms (-4.40 %), tolerance ±1.339 ms -> OUTSIDE
+TTFT P95: httpx 70.770 ms, aiohttp 67.867 ms, diff -2.903 ms (-4.10 %), tolerance ±1.415 ms -> OUTSIDE
+TPOT P50: httpx 33.026 ms, aiohttp 33.102 ms, diff +0.076 ms (+0.23 %), tolerance ±1.000 ms -> within
+TPOT P95: httpx 35.198 ms, aiohttp 35.159 ms, diff -0.038 ms (-0.11 %), tolerance ±1.000 ms -> within
+
+VERDICT: FAIL (report and explain the gap)
+
+Impact on P2-P5 verdicts: 249 P2-P5 run summaries scanned (P95 against the SPEC 5.3 bounds; an M1 fake-backend gap, applied as is)
+  P95 TTFT vs 1 s: largest A/B gap 2.944 ms; runs within it: 0; closest run p5b-fp16pc-chk-sweep-strict/20261111T071848-ea2dccd at 0.9826 s (17.4 ms away)
+  P95 TTFT vs 5 s: largest A/B gap 2.944 ms; runs within it: 0; closest run p2-fake-sweep/20261109T110236-5af3e63 at 5.0272 s (27.2 ms away)
+  P95 TPOT vs 0.1 s: largest A/B gap 0.076 ms; runs within it: 0; closest run p5-fp16-sweep-strict/20261110T203659-6560bd0 at 0.0996 s (0.4 ms away)

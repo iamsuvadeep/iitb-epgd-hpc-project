@@ -1,0 +1,20 @@
+# P4 Kaggle batch A: bring-up check of the O1 server on the T4 (a diagnostic before the batch B sweeps, not a
+# reported point: 50 measured requests, below the 200 a GPU point needs). dynamic(16, 0 ms) at 0.4 req/s (4 users),
+# above the baseline's saturation rate 1/E[S] = 0.36 req/s (P3). It checks that the batcher serves real load end to
+# end and gives the simulator a calibration point (batch sizes, prefill and step times under load).
+exp_id: p4-o1-bringup
+phase: 4
+description: O1 dynamic(16, 0 ms), Llama-3.2-3B FP16 on 1x T4, bring-up check at 0.4 req/s (diagnostic).
+backend: configs/backends/hf_batched_t4_dyn16.yaml
+model: configs/models/llm_s.yaml
+workload:
+  mode: text
+  trace: results/traces/text-r0.4-n70-s1-ec374b59.jsonl
+slo: text
+repeats: 3
+loadgen:
+  request_timeout_s: 900
+  early_stop_ttft_s: 25.0
+telemetry:
+  enabled: true
+  hz: 10

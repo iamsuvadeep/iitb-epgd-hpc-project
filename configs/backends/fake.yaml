@@ -1,0 +1,8 @@
+# Fake backend: deterministic, sequential. Service time S = prefill_ms + (output_tokens - 1) * per_token_ms
+# = 50 + 31 * 20 = 670 ms per request, one request at a time (src/llmserve/backends/fake.py).
+name: fake
+host: 127.0.0.1
+port: 8100
+prefill_ms: 50
+per_token_ms: 20
+output_tokens: 32
